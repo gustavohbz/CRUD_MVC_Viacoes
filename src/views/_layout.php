@@ -22,6 +22,8 @@ $flash = View::pullFlash();var_dump($flash);
     <nav>
         <a href="/tasks">Viações</a>
         | <a href="/tasks/create">Adicionar Viações</a>
+        | <a href="/brands">Marcas de café</a>
+        | <a href="/brands/create">Nova marca</a>
     </nav>
 </header>
 

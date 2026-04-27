@@ -10,8 +10,6 @@ use App\Models\Task;
 
 <h1>Controle de Viações</h1>
 
-<p><a href="/tasks/create">Adicionar Viações</a></p>
-
 <?php if (count($tasks) === 0): ?>
     <p>Nenhuma Viação Encontrada.Adicione Agora!</p>
 <?php else: ?>
@@ -19,9 +17,13 @@ use App\Models\Task;
         <thead>
         <tr>
             <th>ID</th>
-            <th>Título</th>
+            <th>Logo</th>
+            <th>Nome da Viação</th>
+            <th>Cidade de Criação</th>
+            <th>URL</th>
             <th>Status</th>
             <th>Criada em</th>
+            <th>Data de Alteração</th>
             <th>Ações</th>
         </tr>
         </thead>
@@ -29,9 +31,13 @@ use App\Models\Task;
         <?php foreach ($tasks as $task): ?>
             <tr>
                 <td><?= (int) $task->id ?></td>
-                <td><?= htmlspecialchars($task->title, ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= $task->isDone ? 'Inativa' : 'Ativa' ?></td>
-                <td><?= htmlspecialchars($task->createdAt, ENT_QUOTES, 'UTF-8') ?></td>
+                <td class="logo"></td>
+                <td class="nome_da_viacao"><?= htmlspecialchars($task->nome, ENT_QUOTES, 'UTF-8') ?></td>
+                <td>Cidade de Criação</td>
+                <td>URL</td>
+                <td><?= $task->isDone ? 'Ativa' : 'Inativa' ?></td>
+                <td><?= htmlspecialchars($task->data_criacao, ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($task->data_de_alteracao ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                 <td>
                     <span class="actions">
                         <a href="/tasks/<?= (int) $task->id ?>/edit">Editar</a>
@@ -46,3 +52,14 @@ use App\Models\Task;
         </tbody>
     </table>
 <?php endif; ?>
+<div class="container-dos-redirects">
+    <div class="botao-redirect">
+        <p><a href="/tasks/create">Adicionar Viações</a></p>
+    </div>
+    <div class="botao-redirect">
+        <p><a href="http://localhost:8080/historico.php">Histórico de Alterações</a></p>
+    </div>
+    <div class="botao-redirect">
+        <p><a href="http://localhost:8080/landing/index2.php">Página da QueroPassagem</a></p>
+    </div>
+</div>
