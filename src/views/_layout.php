@@ -20,10 +20,10 @@ $flash = View::pullFlash();var_dump($flash);
 <body>
 <header>
     <nav>
-        <a href="/tasks">Viações</a>
-        | <a href="/tasks/create">Adicionar Viações</a>
-        | <a href="/brands">Marcas de café</a>
-        | <a href="/brands/create">Nova marca</a>
+        <a href="/tasks">Task</a>
+        | <a href="/tasks/create">Adicionar task</a>
+        | <a href="/viacoes">Index Viações</a>
+        | <a href="/viacoes/create">Nova Viação</a>
     </nav>
 </header>
 

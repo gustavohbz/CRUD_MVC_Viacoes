@@ -8,7 +8,7 @@ use App\Core\View;
 use App\Services\CoffeeBrandService;
 
 /** Controla o fluxo HTTP de marcas e delega persistencia ao CoffeeBrandService. */
-final class CoffeeBrandsController
+final class ViacaoController
 {
     /** Service usado para consultar e alterar marcas. */
     private CoffeeBrandService $coffeeBrandService;
@@ -24,8 +24,8 @@ final class CoffeeBrandsController
     {
         $brands = $this->coffeeBrandService->all();
 
-        View::render('brands/index', [
-            'title' => 'Marcas de café',
+        View::render('viacoes/index_viacoes', [
+            'title_da_pagina' => 'Viações',
             'brands' => $brands,
         ]);
     }
@@ -33,13 +33,14 @@ final class CoffeeBrandsController
     /** Exibe o formulario de criacao. */
     public function create(): void
     {
-        View::render('brands/create', [
-            'title' => 'Criar marca',
+        View::render('viacoes/create_viacoes', [
+            'title' => 'Adicionar Viação',
             'errors' => [],
             'old' => [
-                'brand' => '',
-                'description' => '',
-                'is_imported' => false,
+                'nome'   => '', // Antes era 'brand'
+                'cidade' => '',
+                'url'    => '',
+                'status' => '1',
             ],
         ]);
     }
@@ -47,18 +48,18 @@ final class CoffeeBrandsController
     /** Processa o POST de criacao com PRG (Post Redirect Get). */
     public function store(): void
     {
-        $brandName = trim((string) ($_POST['brand'] ?? ''));
+        $nomedaViacao = trim((string) ($_POST['brand'] ?? ''));
         $description = trim((string) ($_POST['description'] ?? ''));
         $isImported = isset($_POST['is_imported']) && (string) $_POST['is_imported'] === '1';
 
-        $errors = $this->validate($brandName);
+        $errors = $this->validate($nomedaViacao);
 
         if ($errors !== []) {
-            View::render('brands/create', [
+            View::render('viacoes/edit_viacoes.php', [
                 'title' => 'Criar marca',
                 'errors' => $errors,
                 'old' => [
-                    'brand' => $brandName,
+                    'brand' => $nomedaViacao,
                     'description' => $description,
                     'is_imported' => $isImported,
                 ],
@@ -67,13 +68,13 @@ final class CoffeeBrandsController
         }
 
         $id = $this->coffeeBrandService->create(
-            $brandName,
+            $nomedaViacao,
             $description !== '' ? $description : null,
             $isImported
         );
 
-        View::flash('success', 'Marca criada com sucesso (#' . $id . ').');
-        View::redirect('/brands');
+        View::flash('success', 'Viação Adicionada com sucesso(#' . $id . ').');
+        View::redirect('/viacoes');
     }
 
     /** Exibe o formulario de edicao de uma marca. */
@@ -83,18 +84,19 @@ final class CoffeeBrandsController
 
         if ($brand === null) {
             http_response_code(404);
-            echo 'Marca não encontrada.';
+            echo 'Viação não encontrada.';
             return;
         }
 
-        View::render('brands/edit', [
-            'title' => 'Editar marca',
-            'marca' => $brand,
+        View::render('viacoes/edit_viacoes', [
+            'title' => 'Editar Viação',
+            'marca' => $brand, // Passando o objeto completo
             'errors' => [],
             'old' => [
-                'brand' => $brand->brand,
-                'description' => $brand->description ?? '',
-                'is_imported' => $brand->isImported,
+                'nome'   => $brand->nome,   // Antes era $brand->brand
+                'cidade' => $brand->cidade,
+                'url'    => $brand->url,
+                'status' => $brand->status,
             ],
         ]);
     }
@@ -102,29 +104,31 @@ final class CoffeeBrandsController
     /** Processa o POST de atualizacao. */
     public function update(int $id): void
     {
-        $brand = $this->coffeeBrandService->find($id);
+        $viacao = $this->coffeeBrandService->find($id);
 
-        if ($brand === null) {
+        if ($viacao === null) {
             http_response_code(404);
             echo 'Marca não encontrada.';
             return;
         }
 
-        $brandName = trim((string) ($_POST['brand'] ?? ''));
-        $description = trim((string) ($_POST['description'] ?? ''));
-        $isImported = isset($_POST['is_imported']) && (string) $_POST['is_imported'] === '1';
+        $NomedaViacao = trim((string) ($_POST['nome'] ?? ''));
+        $cidade = trim((string) ($_POST['cidade'] ?? ''));
+        $url = trim((string) ($_POST['url'] ?? ''));
+        $status = isset($_POST['status']) && (string) $_POST['status'] === '1';
 
-        $errors = $this->validate($brandName);
+        $errors = $this->validate($NomedaViacao);
 
         if ($errors !== []) {
-            View::render('brands/edit', [
+            View::render('viacoes/edit_viacoes.php', [
                 'title' => 'Editar marca',
-                'marca' => $brand,
+                'marca' => $viacao,
                 'errors' => $errors,
                 'old' => [
-                    'brand' => $brandName,
-                    'description' => $description,
-                    'is_imported' => $isImported,
+                    'nome'   => $NomedaViacao,   // Antes era $brand->brand
+                    'cidade' => $cidade,
+                    'url'    => $url,
+                    'status' => $status
                 ],
             ]);
             return;
@@ -132,13 +136,14 @@ final class CoffeeBrandsController
 
         $this->coffeeBrandService->update(
             $id,
-            $brandName,
-            $description !== '' ? $description : null,
-            $isImported
+            $NomedaViacao,
+            $cidade !== '' ? $cidade : null,
+            $url,
+            $status
         );
 
-        View::flash('success', 'Marca atualizada com sucesso.');
-        View::redirect('/brands');
+        View::flash('success', 'Viação atualizada com sucesso.');
+        View::redirect('/viacoes');
     }
 
     /** Remove uma marca via POST para evitar delete por GET. */
@@ -154,21 +159,21 @@ final class CoffeeBrandsController
 
         $this->coffeeBrandService->delete($id);
 
-        View::flash('success', 'Marca removida com sucesso.');
-        View::redirect('/brands');
+        View::flash('success', 'Viação removida com sucesso.');
+        View::redirect('/viacoes');
     }
 
     /** @return list<string> Retorna erros de validacao do nome da marca. */
-    private function validate(string $brandName): array
+    private function validate(string $NomedaViacao): array
     {
         $errors = [];
 
-        if ($brandName === '') {
-            $errors[] = 'O nome da marca é obrigatório.';
+        if ($NomedaViacao === '') {
+            $errors[] = 'O nome da Viação é obrigatório.';
         }
 
-        if (strlen($brandName) > 255) {
-            $errors[] = 'O nome da marca deve ter no máximo 255 caracteres.';
+        if (strlen($NomedaViacao) > 255) {
+            $errors[] = 'O nome da Viação deve ter no máximo 255 caracteres.';
         }
 
         return $errors;

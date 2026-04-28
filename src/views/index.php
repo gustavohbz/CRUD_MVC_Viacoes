@@ -28,7 +28,7 @@ use App\Models\Task;
         </tr>
         </thead>
         <tbody>
-        <?php foreach ($tasks as $task): ?>
+        <?php foreach ($coffe_brands as $coffe): ?>
             <tr>
                 <td><?= (int) $task->id ?></td>
                 <td class="logo"></td>

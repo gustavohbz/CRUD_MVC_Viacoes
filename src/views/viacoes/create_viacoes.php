@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 ?>
 
-<h1>Criar marca</h1>
+<h1>Criar Viação</h1>
 
 <?php if ($errors !== []): ?>
     <div class="alert alert--danger">
@@ -20,7 +20,7 @@ declare(strict_types=1);
     </div>
 <?php endif; ?>
 
-<form method="post" action="/brands">
+<form method="post" action="/viacoes">
     <div>
         <label for="brand">Nome da marca</label><br>
         <input

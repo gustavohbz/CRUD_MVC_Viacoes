@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Models\CoffeeBrands;
+use App\Models\Viacao;
 use PDO;
 
-/** Concentra operacoes de CRUD e mapeamento de CoffeeBrands. */
+/** Concentra operacoes de CRUD e mapeamento de Viacao. */
 final class CoffeeBrandService
 {
     private PDO $pdo;
@@ -18,24 +18,24 @@ final class CoffeeBrandService
         $this->pdo = $pdo ?? \getPdo();
     }
 
-    /** @return list<CoffeeBrands> Retorna todas as marcas, da mais nova para a mais antiga. */
+    /** @return list<Viacao> Retorna todas as marcas, da mais nova para a mais antiga. */
     public function all(): array
     {
-        $stmt = $this->pdo->query('SELECT * FROM coffee_brands ORDER BY id DESC');
+        $stmt = $this->pdo->query('SELECT * FROM viacoes_table ORDER BY id DESC');
         $rows = $stmt->fetchAll();
 
         $brands = [];
         foreach ($rows as $row) {
-            $brands[] = CoffeeBrands::fromRow($row);
+            $brands[] = Viacao::fromRow($row);
         }
 
         return $brands;
     }
 
-    /** @return CoffeeBrands|null Retorna null quando o id nao existe. */
-    public function find(int $id): ?CoffeeBrands
+    /** @return Viacao|null Retorna null quando o id nao existe. */
+    public function find(int $id): ?Viacao
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM coffee_brands WHERE id = :id');
+        $stmt = $this->pdo->prepare('SELECT * FROM viacoes_table WHERE id = :id');
         $stmt->execute(['id' => $id]);
 
         $row = $stmt->fetch();
@@ -43,14 +43,14 @@ final class CoffeeBrandService
             return null;
         }
 
-        return CoffeeBrands::fromRow($row);
+        return Viacao::fromRow($row);
     }
 
     /** Cria uma marca e retorna o id gerado. */
     public function create(string $brand, ?string $description, bool $isImported): int
     {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO coffee_brands (brand, description, is_imported) VALUES (:brand, :description, :is_imported)'
+            'INSERT INTO viacoes_table (brand, description, is_imported) VALUES (:brand, :description, :is_imported)'
         );
 
         $stmt->execute([
@@ -63,16 +63,17 @@ final class CoffeeBrandService
     }
 
     /** Atualiza os campos de uma marca existente. */
-    public function update(int $id, string $brand, ?string $description, bool $isImported): void
+    public function update(int $id, string $nome, string $url, ?string $cidade, bool $isImported): void
     {
         $stmt = $this->pdo->prepare(
-            'UPDATE coffee_brands SET brand = :brand, description = :description, is_imported = :is_imported WHERE id = :id'
+            'UPDATE viacoes_table SET nome = :brand, cidade = :description,url = :url , status= :is_imported WHERE id = :id'
         );
 
         $stmt->execute([
             'id' => $id,
-            'brand' => $brand,
-            'description' => $description,
+            'brand' => $nome,
+            'url' => $url,
+            'description' => $cidade,
             'is_imported' => $isImported ? 1 : 0,
         ]);
     }
@@ -80,7 +81,7 @@ final class CoffeeBrandService
     /** Remove uma marca pelo id. */
     public function delete(int $id): void
     {
-        $stmt = $this->pdo->prepare('DELETE FROM coffee_brands WHERE id = :id');
+        $stmt = $this->pdo->prepare('DELETE FROM viacoes_table WHERE id = :id');
         $stmt->execute(['id' => $id]);
     }
 }
