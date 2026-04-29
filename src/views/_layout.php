@@ -7,7 +7,7 @@ use App\Core\View;
 /** @var string $content */
 /** @var string|null $title */
 
-$flash = View::pullFlash();var_dump($flash);
+$flash = View::pullFlash();
 ?>
 <!doctype html>
 <html lang="pt-BR">

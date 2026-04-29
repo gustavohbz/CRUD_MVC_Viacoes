@@ -47,34 +47,38 @@ final class CoffeeBrandService
     }
 
     /** Cria uma marca e retorna o id gerado. */
-    public function create(string $brand, ?string $description, bool $isImported): int
+    public function create(string $nome, string $url, ?string $cidade, bool $status): int
     {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO viacoes_table (brand, description, is_imported) VALUES (:brand, :description, :is_imported)'
+            'INSERT INTO viacoes_table (nome, url, cidade, status) 
+             VALUES (:nome, :url, :cidade, :status)'
         );
 
         $stmt->execute([
-            'brand' => $brand,
-            'description' => $description,
-            'is_imported' => $isImported ? 1 : 0,
+            'nome'   => $nome,
+            'url'    => $url,
+            'cidade' => $cidade,
+            'status' => $status ? 1 : 0, // Converte true/false para 1/0
         ]);
 
         return (int) $this->pdo->lastInsertId();
     }
 
     /** Atualiza os campos de uma marca existente. */
-    public function update(int $id, string $nome, string $url, ?string $cidade, bool $isImported): void
+    public function update(int $id, string $nome, string $url, ?string $cidade, bool $status): void
     {
         $stmt = $this->pdo->prepare(
-            'UPDATE viacoes_table SET nome = :brand, cidade = :description,url = :url , status= :is_imported WHERE id = :id'
+            'UPDATE viacoes_table 
+             SET nome = :nome, url = :url, cidade = :cidade, status = :status 
+             WHERE id = :id'
         );
 
         $stmt->execute([
-            'id' => $id,
-            'brand' => $nome,
-            'url' => $url,
-            'description' => $cidade,
-            'is_imported' => $isImported ? 1 : 0,
+            'id'     => $id,
+            'nome'   => $nome,
+            'url'    => $url,
+            'cidade' => $cidade,
+            'status' => $status ? 1 : 0, // Converte true/false para 1/0
         ]);
     }
 

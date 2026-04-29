@@ -32,10 +32,11 @@ use App\Models\Viacao;
             name="nome"
             value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
             required
-            maxlength="255"
-        >
+            maxlength="100"
+        > required
     </div>
-    <div>
+
+    <div class="label">
         <label for="brand2">Cidade de Criação</label><br>
         <input
                 id="brand2"
@@ -48,16 +49,22 @@ use App\Models\Viacao;
     </div>
     <div>
         <label for="description">Url</label><br>
-        <input id="description" name="url" value="<?= htmlspecialchars($old['url']
+        <input id="brand3" name="url" value="<?= htmlspecialchars($old['url']
                 ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
     </div>
 
     <div>
         <label>
-            <input type="checkbox" name="status" value="1" <?= !empty($old['status']) ? 'checked' : '' ?>>
-            Ativa
+            <input type="checkbox"
+                   name="status"
+                   value="1"
+                    <?= ($old['status'] ?? $marca->status) ? 'checked' : '' ?>>
+            Viação Ativa
         </label>
     </div>
 
     <button type="submit">Salvar alterações</button>
 </form>
+<div class="container-Redirects">
+
+</div>

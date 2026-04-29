@@ -1,10 +1,8 @@
 <?php
 
 declare(strict_types=1);
-
 /** @var list<string> $errors */
-/** @var array{brand: string, description: string, is_imported: bool} $old */
-
+/** @var array{nome: string, url: string, cidade: string, status: bool} $old */
 ?>
 
 <h1>Criar Viação</h1>
@@ -22,28 +20,48 @@ declare(strict_types=1);
 
 <form method="post" action="/viacoes">
     <div>
-        <label for="brand">Nome da marca</label><br>
+        <label for="brand">Nome da Viação</label><br>
         <input
-            id="brand"
-            type="text"
-            name="brand"
-            value="<?= htmlspecialchars($old['brand'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-            required
-            maxlength="255"
+                id="nome"
+                type="text"
+                name="nome"
+                value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                required
+                maxlength="255"
         >
     </div>
 
     <div>
-        <label for="description">Descrição</label><br>
-        <textarea id="description" name="description" rows="4" cols="60"><?= htmlspecialchars($old['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+        <label for="url">URL (Logotipo/Site)</label><br>
+        <input
+                id="url"
+                type="url"
+                name="url"
+                value="<?= htmlspecialchars($old['url'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                maxlength="255"
+        >
+    </div>
+
+    <div>
+        <label for="cidade">Cidade</label><br>
+        <input
+                id="cidade"
+                type="text"
+                name="cidade"
+                value="<?= htmlspecialchars($old['cidade'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                maxlength="255"
+        >
     </div>
 
     <div>
         <label>
-            <input type="checkbox" name="is_imported" value="1" <?= !empty($old['is_imported']) ? 'checked' : '' ?>>
-            Importada (marca estrangeira)
+            <input type="checkbox" name="status" value="1" <?= !empty($old['status']) ? 'checked' : '' ?>>
+            Viação Ativa
         </label>
     </div>
 
-    <button type="submit">Salvar</button>
+    <div style="margin-top: 20px;">
+        <button type="submit">Salvar</button>
+        <a href="/viacoes">Cancelar</a>
+    </div>
 </form>

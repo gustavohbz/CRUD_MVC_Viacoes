@@ -40,7 +40,7 @@ final class ViacaoController
                 'nome'   => '', // Antes era 'brand'
                 'cidade' => '',
                 'url'    => '',
-                'status' => '1',
+                'status' => '0',
             ],
         ]);
     }
@@ -48,33 +48,35 @@ final class ViacaoController
     /** Processa o POST de criacao com PRG (Post Redirect Get). */
     public function store(): void
     {
-        $nomedaViacao = trim((string) ($_POST['brand'] ?? ''));
-        $description = trim((string) ($_POST['description'] ?? ''));
-        $isImported = isset($_POST['is_imported']) && (string) $_POST['is_imported'] === '1';
+        // 1. Captura e normalização dos dados
+        $nome   = trim((string) ($_POST['nome'] ?? ''));
+        $url    = trim((string) ($_POST['url'] ?? ''));
+        $cidade = trim((string) ($_POST['cidade'] ?? ''));
+        $status = isset($_POST['status']); // True se marcado, False se não
 
-        $errors = $this->validate($nomedaViacao);
+        // 2. Validação
+        $errors = $this->validate($nome);
 
         if ($errors !== []) {
-            View::render('viacoes/edit_viacoes.php', [
-                'title' => 'Criar marca',
+            View::render('viacoes/create_viacoes', [
+                'title'  => 'Adicionar Viação',
                 'errors' => $errors,
-                'old' => [
-                    'brand' => $nomedaViacao,
-                    'description' => $description,
-                    'is_imported' => $isImported,
-                ],
+                'old'    => compact('nome', 'url', 'cidade', 'status'),
             ]);
             return;
         }
 
+        // 3. Execução no Service (Aqui definimos o $id que estava faltando)
         $id = $this->coffeeBrandService->create(
-            $nomedaViacao,
-            $description !== '' ? $description : null,
-            $isImported
+            $nome,
+            $url,
+            $cidade !== '' ? $cidade : null,
+            $status
         );
 
-        View::flash('success', 'Viação Adicionada com sucesso(#' . $id . ').');
-        View::redirect('/viacoes');
+        // 4. Redirecionamento após o sucesso
+        header('Location: /viacoes');
+        exit;
     }
 
     /** Exibe o formulario de edicao de uma marca. */
@@ -104,46 +106,36 @@ final class ViacaoController
     /** Processa o POST de atualizacao. */
     public function update(int $id): void
     {
-        $viacao = $this->coffeeBrandService->find($id);
-
-        if ($viacao === null) {
-            http_response_code(404);
-            echo 'Marca não encontrada.';
-            return;
-        }
-
-        $NomedaViacao = trim((string) ($_POST['nome'] ?? ''));
+        // 1. Captura dos dados (Exatamente como no store)
+        $nome   = trim((string) ($_POST['nome'] ?? ''));
+        $url    = trim((string) ($_POST['url'] ?? ''));
         $cidade = trim((string) ($_POST['cidade'] ?? ''));
-        $url = trim((string) ($_POST['url'] ?? ''));
-        $status = isset($_POST['status']) && (string) $_POST['status'] === '1';
+        $status = isset($_POST['status']); // O segredo está aqui
 
-        $errors = $this->validate($NomedaViacao);
+        // 2. Validação
+        $errors = $this->validate($nome);
 
         if ($errors !== []) {
-            View::render('viacoes/edit_viacoes.php', [
-                'title' => 'Editar marca',
-                'marca' => $viacao,
+            View::render('viacoes/edit_viacoes', [
+                'title'  => 'Editar Viação',
                 'errors' => $errors,
-                'old' => [
-                    'nome'   => $NomedaViacao,   // Antes era $brand->brand
-                    'cidade' => $cidade,
-                    'url'    => $url,
-                    'status' => $status
-                ],
+                'viacao' => $this->coffeeBrandService->find($id), // Recarrega os dados originais
             ]);
             return;
         }
 
+        // 3. Atualização no Service
         $this->coffeeBrandService->update(
             $id,
-            $NomedaViacao,
-            $cidade !== '' ? $cidade : null,
+            $nome,
             $url,
+            $cidade !== '' ? $cidade : null,
             $status
         );
 
-        View::flash('success', 'Viação atualizada com sucesso.');
-        View::redirect('/viacoes');
+        // 4. Redirecionamento
+        header('Location: /viacoes');
+        exit;
     }
 
     /** Remove uma marca via POST para evitar delete por GET. */
@@ -164,15 +156,15 @@ final class ViacaoController
     }
 
     /** @return list<string> Retorna erros de validacao do nome da marca. */
-    private function validate(string $NomedaViacao): array
+    private function validate(string $nome): array
     {
         $errors = [];
 
-        if ($NomedaViacao === '') {
+        if ($nome=== '') {
             $errors[] = 'O nome da Viação é obrigatório.';
         }
 
-        if (strlen($NomedaViacao) > 255) {
+        if (strlen($nome) > 255) {
             $errors[] = 'O nome da Viação deve ter no máximo 255 caracteres.';
         }
 
