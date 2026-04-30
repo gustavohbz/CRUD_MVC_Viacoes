@@ -33,7 +33,7 @@ use App\Models\Viacao;
             value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
             required
             maxlength="100"
-        > required
+        >
     </div>
 
     <div class="label">
@@ -55,7 +55,9 @@ use App\Models\Viacao;
 
     <div>
         <label>
-            <input type="checkbox"
+            <input
+                    required
+                    type="checkbox"
                    name="status"
                    value="1"
                     <?= ($old['status'] ?? $marca->status) ? 'checked' : '' ?>>

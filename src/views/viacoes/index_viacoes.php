@@ -7,13 +7,17 @@ use App\Models\Viacao;
 /** @var list<Viacao> $brands */
 
 ?>
-
-<h1>Viações</h1>
+<div class="title">
+    <h1>Viações</h1>
+</div>
 
 <?php if (count($brands) === 0): ?>
-    <p>Nenhuma viação cadastrada.</p>
+    <div class="container">
+        <p>Nenhuma viação cadastrada.</p>
+    </div>
 <?php else: ?>
-    <table border="1" cellpadding="6" cellspacing="0">
+<div class="container-content">
+    <table>
         <thead>
         <tr>
             <th>ID</th>
@@ -29,36 +33,48 @@ use App\Models\Viacao;
         </thead>
         <tbody>
         <?php foreach ($brands as $brand): ?>
+        <?php
+        $busca = glob("../public/uploads/" . $brand->id . "/*.jpg");
+        $logo = !empty($busca) ? $busca[0] : "uploads/default.jpg";
+        ?>
             <tr>
                 <td><?= (int) $brand->id ?></td>
                 <td class="nome_da_viacao"><?= htmlspecialchars($brand->nome, ENT_QUOTES, 'UTF-8') ?></td>
-                <td class="logo">loguinhos</td>
+                <td class="logo">
+                    <img src="<?=($brand ->logo) ?>" width="110" height="44"</td>
                 <td><?= htmlspecialchars($brand->cidade, ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($brand->url, ENT_QUOTES, 'UTF-8') ?></td>
 
                 <td>
-                    <?= $brand->status ? 'Ativa' : 'Inativa' ?>
+                    <span class="status-badge <?= $brand->status ? 'ativo' : 'inativo' ?>">
+                        <?= $brand->status ? 'Ativa' : 'Inativa' ?>
+                    </span>
                 </td>
 
-                <td><?= htmlspecialchars($brand->data_de_alteracao ?? 'ble', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($brand->data_criacao ?? 'ble', ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($brand->data_de_alteracao ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($brand->data_criacao ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
 
                 <td>
-                    <span class="actions">
-                        <a href="/viacoes/<?= (int) $brand->id ?>/edit">Editar</a>
+                    <div class="div-btn" style="gap: 5px;">
+                        <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
+
                         <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Remover esta marca?');">
-                            <button type="submit">Excluir</button>
+                            <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 12px; cursor: pointer;">Excluir</button>
                         </form>
-                    </span>
+                    </div>
                 </td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
 <?php endif; ?>
-
-<div class="container-redirects">
-    <div class="botao-redirect">
-        <p><a href="/viacoes/create">Adicionar Viações</a></p>
-    </div>
 </div>
+<footer>
+
+    <div class="container-dos-redirects">
+        <div class="botao-redirect">
+            <p><a href="/viacoes/create">Adicionar Viações</a></p>
+        </div>
+    </div>
+
+</footer>

@@ -10,7 +10,6 @@ use App\Core\View;
 $flash = View::pullFlash();
 ?>
 <!doctype html>
-<html lang="pt-BR">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,14 +17,6 @@ $flash = View::pullFlash();
     <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<header>
-    <nav>
-        <a href="/tasks">Task</a>
-        | <a href="/tasks/create">Adicionar task</a>
-        | <a href="/viacoes">Index Viações</a>
-        | <a href="/viacoes/create">Nova Viação</a>
-    </nav>
-</header>
 
 <?php if ($flash !== null): ?>
     <div class="flash">
@@ -40,4 +31,12 @@ $flash = View::pullFlash();
     <?= $content ?>
 </main>
 </body>
+<footer>
+    <nav>
+        <a href="/tasks">Task</a>
+        | <a href="/tasks/create">Adicionar task</a>
+        | <a href="/viacoes">Index Viações</a>
+        | <a href="/viacoes/create">Nova Viação</a>
+    </nav>
+</footer>
 </html>

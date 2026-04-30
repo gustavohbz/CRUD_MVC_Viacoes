@@ -28,7 +28,7 @@ use App\Models\Task;
         </tr>
         </thead>
         <tbody>
-        <?php foreach ($coffe_brands as $coffe): ?>
+        <?php foreach ($tasks as $task): ?>
             <tr>
                 <td><?= (int) $task->id ?></td>
                 <td class="logo"></td>
@@ -52,14 +52,3 @@ use App\Models\Task;
         </tbody>
     </table>
 <?php endif; ?>
-<div class="container-dos-redirects">
-    <div class="botao-redirect">
-        <p><a href="/tasks/create">Adicionar Viações</a></p>
-    </div>
-    <div class="botao-redirect">
-        <p><a href="http://localhost:8080/historico.php">Histórico de Alterações</a></p>
-    </div>
-    <div class="botao-redirect">
-        <p><a href="http://localhost:8080/landing/index2.php">Página da QueroPassagem</a></p>
-    </div>
-</div>

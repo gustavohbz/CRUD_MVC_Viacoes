@@ -25,7 +25,7 @@ final class TaskController
         $tasks = $this->tasks->all();
 
         View::render('index', [
-            'title' => 'Viações',
+            'title' => 'Tasks',
             'tasks' => $tasks,
         ]);
     }

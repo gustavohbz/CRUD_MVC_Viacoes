@@ -31,7 +31,7 @@ final class ViacaoController
     }
 
     /** Exibe o formulario de criacao. */
-    public function create(): void
+    public function create(): void //mostro o formulario
     {
         View::render('viacoes/create_viacoes', [
             'title' => 'Adicionar Viação',
@@ -46,15 +46,15 @@ final class ViacaoController
     }
 
     /** Processa o POST de criacao com PRG (Post Redirect Get). */
-    public function store(): void
+    public function store(): void //aqui salva as infos
     {
-        // 1. Captura e normalização dos dados
         $nome   = trim((string) ($_POST['nome'] ?? ''));
         $url    = trim((string) ($_POST['url'] ?? ''));
         $cidade = trim((string) ($_POST['cidade'] ?? ''));
-        $status = isset($_POST['status']); // True se marcado, False se não
+        $status = isset($_POST['status']);
 
-        // 2. Validação
+        $file = $_FILES['logo'] ?? null;
+
         $errors = $this->validate($nome);
 
         if ($errors !== []) {
@@ -66,15 +66,14 @@ final class ViacaoController
             return;
         }
 
-        // 3. Execução no Service (Aqui definimos o $id que estava faltando)
-        $id = $this->coffeeBrandService->create(
+        $this->coffeeBrandService->create(
             $nome,
             $url,
             $cidade !== '' ? $cidade : null,
-            $status
+            $status,
+            $file
         );
 
-        // 4. Redirecionamento após o sucesso
         header('Location: /viacoes');
         exit;
     }
@@ -104,13 +103,14 @@ final class ViacaoController
     }
 
     /** Processa o POST de atualizacao. */
-    public function update(int $id): void
+    public function update(int $id): void //aqui eu edito
     {
         // 1. Captura dos dados (Exatamente como no store)
         $nome   = trim((string) ($_POST['nome'] ?? ''));
         $url    = trim((string) ($_POST['url'] ?? ''));
         $cidade = trim((string) ($_POST['cidade'] ?? ''));
         $status = isset($_POST['status']); // O segredo está aqui
+        $file = $_FILES['logo'] ?? null;
 
         // 2. Validação
         $errors = $this->validate($nome);
@@ -169,5 +169,17 @@ final class ViacaoController
         }
 
         return $errors;
+    }
+    private function uploadFile(array $file): string
+    {
+        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+
+        $nomenovo = uniqid() . '.' . $extension;
+
+        $path = __DIR__ . '/../public/uploads/' . $nomenovo;
+
+        move_uploaded_file($file['tmp_name'], $path);
+
+        return $nomenovo;
     }
 }
