@@ -8,7 +8,7 @@ use App\Core\View;
 use App\Services\CoffeeBrandService;
 
 /** Controla o fluxo HTTP de marcas e delega persistencia ao CoffeeBrandService. */
-final class ViacaoController
+final class ViacaoController //final class é pq ela nao será mais modificada de modo alguma tal qual uma const
 {
     /** Service usado para consultar e alterar marcas. */
     private CoffeeBrandService $coffeeBrandService;
@@ -20,14 +20,19 @@ final class ViacaoController
     }
 
     /** Lista marcas e renderiza a tela principal. */
-    public function index(): void
+
+        public function index(): void
     {
         $brands = $this->coffeeBrandService->all();
 
-        View::render('viacoes/index_viacoes', [
-            'title_da_pagina' => 'Viações',
-            'brands' => $brands,
-        ]);
+        View::render(
+            'viacoes/index_viacoes',
+            [
+                'title_da_pagina' => 'Viações',
+                'brands' => $brands,
+            ],
+            'viacoes/_layout_viacoes'
+        );
     }
 
     /** Exibe o formulario de criacao. */
@@ -37,12 +42,13 @@ final class ViacaoController
             'title' => 'Adicionar Viação',
             'errors' => [],
             'old' => [
-                'nome'   => '', // Antes era 'brand'
+                'nome'   => '',
                 'cidade' => '',
                 'url'    => '',
                 'status' => '0',
             ],
-        ]);
+                'viacoes/_layout_viacoes']
+        );
     }
 
     /** Processa o POST de criacao com PRG (Post Redirect Get). */
@@ -105,14 +111,14 @@ final class ViacaoController
     /** Processa o POST de atualizacao. */
     public function update(int $id): void //aqui eu edito
     {
-        // 1. Captura dos dados (Exatamente como no store)
+        // Captura dos dados,igual no store
         $nome   = trim((string) ($_POST['nome'] ?? ''));
         $url    = trim((string) ($_POST['url'] ?? ''));
         $cidade = trim((string) ($_POST['cidade'] ?? ''));
-        $status = isset($_POST['status']); // O segredo está aqui
+        $status = isset($_POST['status']);
         $file = $_FILES['logo'] ?? null;
 
-        // 2. Validação
+        //Validação
         $errors = $this->validate($nome);
 
         if ($errors !== []) {
@@ -124,7 +130,7 @@ final class ViacaoController
             return;
         }
 
-        // 3. Atualização no Service
+        // Atualização no Service
         $this->coffeeBrandService->update(
             $id,
             $nome,
@@ -133,7 +139,7 @@ final class ViacaoController
             $status
         );
 
-        // 4. Redirecionamento
+        // Redirecionamento
         header('Location: /viacoes');
         exit;
     }
@@ -164,8 +170,8 @@ final class ViacaoController
             $errors[] = 'O nome da Viação é obrigatório.';
         }
 
-        if (strlen($nome) > 255) {
-            $errors[] = 'O nome da Viação deve ter no máximo 255 caracteres.';
+        if (strlen($nome) > 150) {
+            $errors[] = 'O nome da Viação deve ter no máximo 150 caracteres.';
         }
 
         return $errors;
@@ -178,7 +184,7 @@ final class ViacaoController
 
         $path = __DIR__ . '/../public/uploads/' . $nomenovo;
 
-        move_uploaded_file($file['tmp_name'], $path);
+        move_uploaded_file($file['tmp_name'], $path); //
 
         return $nomenovo;
     }

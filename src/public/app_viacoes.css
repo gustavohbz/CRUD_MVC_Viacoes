@@ -1,0 +1,159 @@
+body {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    min-width: 1200px;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    font-weight: bold;
+    color: black;
+}
+
+.title {
+    display: grid;
+    background: #234071;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    color: snow;
+    font-weight: bold;
+    padding: 20px 0;
+    margin-bottom: 10px;
+    gap: 15px;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+th, td, .tdindex {
+    padding: 12px;
+    border-bottom: 3px solid #ddd;
+    box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+th {
+    background-color: #0D2240;
+    color: white;
+    padding: 10px 12px;
+    font-size: 18px;
+}
+
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+}
+
+.status-badge.editado { background-color: #0a6df8; color: white; }
+.status-badge.ativo { background-color: #00a82c; color: #ffffff; }
+.status-badge.inativo { background-color: #708090; color: white; }
+
+
+.botao-delete, .botao-delete2, .botao-editar, .botao-editar2, .btn-site, .btn-site2 {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    width: 110px;
+    border: none;
+    cursor: pointer;
+}
+
+.botao-delete, .botao-delete2 { background-color: #ff0000; color: whitesmoke; }
+.botao-editar, .botao-editar2 { background-color: #FF8C00; color: whitesmoke; border: 1px solid #c3e6cb; }
+.btn-site, .btn-site2 { background-color: #234071; color: whitesmoke; }
+.botao-delete-exclusao{
+    background-color: red;
+    color: white;
+    border-radius: 9px;
+    border:transparent;
+    font-weight: bold;
+}
+.div-do-exclusao{
+    display:grid;
+    justify-content: center;
+    height: 50px;
+    border-radius: 9px;
+}
+
+
+.form {
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    align-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.botao-enviar {
+    background: #FF8C00;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+}
+
+
+.container-de-redirects, .container-de-redirects2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.div-btn, .div-btn1, .div-btn2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.btn-redirect, .btn-redirect2, .botao-voltar-inicio {
+    justify-content: center;
+    background-color: #234071;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.botao-voltar-inicio {
+    justify-content: center;
+    text-align: center;
+    height: 40px;
+    width: 200px;
+    margin-top: 12px;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+.container {
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+}
+
+footer { background: #cccccc; }

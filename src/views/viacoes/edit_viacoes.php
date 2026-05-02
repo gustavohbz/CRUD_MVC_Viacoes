@@ -9,7 +9,9 @@ use App\Models\Viacao;
 /** @var array{nome: string,url: string, cidade: string, status: bool} $old */
 
 ?>
-
+<link rel="stylesheet" href="/app_viacoes.css"> <!-- aqui é o direcionamento que antes
+estava no layout que receberia um valor nulo e carregaria o layout da task raiisa,
+mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
 <h1>Editar Viação #<?= (string) $marca->nome ?></h1>
 
 <?php if ($errors !== []): ?>

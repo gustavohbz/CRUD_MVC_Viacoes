@@ -14,7 +14,8 @@ $flash = View::pullFlash();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'Viações', ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="/src/public/app_viacoes.css">
+    <link rel="stylesheet" href="/app_viacoes.css">
+    <!--files com src/... nao funcionam pois prcisam estar em public para serem acessados !-->
 </head>
 <body>
 
