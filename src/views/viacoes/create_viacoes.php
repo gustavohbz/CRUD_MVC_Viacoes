@@ -65,7 +65,7 @@ declare(strict_types=1);
         </div>
         <div class="div-btn">
             <label style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                <input required type="checkbox" name="status" value="1" <?= !empty($old['status']) ? 'checked' : '' ?>>
+                <input type="checkbox" name="status" value="1" <?= !empty($old['status']) ? 'checked' : '' ?>>
                 Viação Ativa
             </label>
         </div>

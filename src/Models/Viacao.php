@@ -11,7 +11,7 @@ final class Viacao
     public function __construct(
         public int $id,
         public string $nome,
-        public ?string $logo,
+        public string $logo,
         public string $url,
         public string $cidade,
         public bool $status,

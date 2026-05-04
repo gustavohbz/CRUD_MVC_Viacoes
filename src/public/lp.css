@@ -1,0 +1,606 @@
+/*A parte a,abbr...garante que seja bem renderizado em todos os navegadores e dispositivos,logo são as ESPECIFICIDADES de aplicação*/
+/*parte de fonte e etc tem que ser no body,já que ele contém a totalidade do conteudo*/
+/* a estrela é um seletor universal*/
+body {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    min-width: 1200px;
+    margin: 0;
+    padding:0;
+    background-color: #f0f0f0;
+}
+header{
+    display:flex;
+    justify-content: center;
+
+}
+#headerpadrao{
+    display: flex;
+    width: 100%;
+    height: 100px;
+    gap: 2px;
+    align-items: center;
+    font-size: 20px;
+    margin-top:10px;
+}
+.container-do-header {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    gap:10px;
+    justify-content: space-between;
+    height:100% ;
+    margin-left: 100px;
+    margin-top: 20px;
+    align-items: center;
+}
+div.img-onEhot{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 10px;
+    text-decoration: none;
+    gap:10px;
+}
+a.mini-icones{
+    text-decoration: none;
+    color: #0D2240;
+    font-size:14px;
+    font-weight: bold;
+}
+.novo{
+    display:flex;
+    justify-content: center;
+    align-content: center;
+    color: #F5F5F7;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: green;
+    border-radius: 6px;
+    height: 15px;
+    width: 45px;
+}
+.btn-entrar-conta{
+    border-radius: 4px;
+    font-size: 20px;
+    margin-left:15px;
+    padding:12px 24px;
+    color: #F5F5F7;
+    background: #2764C0;
+    border:none;
+    margin-bottom: 10px;
+    font-weight: bold;
+    display:flex;
+    align-items: center;
+}
+.btn-central-de-ajuda{
+    border-radius: 8px;
+    font-size: 20px;
+    font-stretch: expanded;
+    font-weight: bold;
+    display:inline-block;
+    padding:12px 24px;
+    color: #0D2240;
+    background: none;
+    white-space: nowrap;
+    border:none;
+    margin-bottom: 10px;
+}
+div.group{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+    padding:20px 100px;
+    margin-right: 20px;
+}
+/*Final de Header---------------------*/
+/*início do banner--------------------------------*/
+.banner-por-sol {
+    background-image:url('https://assets.queropassagem.com.br/public/Upload/fundo/home_fundo_1.jpg?1775602515');">
+
+display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-size: cover;
+    margin: 0 0;
+}
+div.label{
+    display: flex;
+    border:none;
+    border-radius: 10px;
+    background: white;
+    margin-bottom: 10px;
+    margin-left:40px;
+    margin-right:5px;
+    width: 500px;
+    height: 40px;
+    align-items: center;
+}
+input{
+    border:none;
+    background-color:transparent;
+    outline: none;
+}
+div.container {
+    display: flex;
+    height: 420px;
+    position: relative;
+    width: 1884px;
+    padding-top: 47px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    margin-left:100px;
+}
+.titulo-search{
+    font-size: 10px;
+    background-color: #0D2240;
+    display: flex;
+    justify-content: center;
+    justify-items:center;
+    align-items: center;
+    margin-bottom: 0;
+    height:12px;
+}
+div.search {
+    height: 330px;
+    width: 600px;
+    border-radius: 10px;
+    background-color: #0D2240;
+    display:grid;
+    color: white;
+    padding-top: 20px;
+    margin-top: 40px;
+}
+div.form-buscador{
+    height:190px;
+    margin-left: 11px;
+}
+div.btn-buscar{
+    display:flex;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    margin-left:50px;
+    margin-right:50px;
+    border-radius: 12px;
+    background: #2764C0;
+}
+.btn-passagem{
+    color:white;
+    border:none;
+    font-weight: bold;
+    font-size: 20px;
+    background: #2764C0;
+    text-shadow: 1px 1px 1px 1px;
+}
+
+/*container de baixo-----------------------------------------*/
+
+div.container-cinza {
+    height:70px;
+    width:100%;
+    background-color: #f7f7f700;
+    display: inline-flex;
+    justify-items: center;
+    justify-content: center;
+    margin-left: 0;
+    border-right: 90px;
+}
+div.imagem{
+    display:flex;
+    align-items:center;
+    align-content: space-between;
+}
+.uil-trophy,.uil-shield-check,.uil-credit-card{ /* como é uma librarie eu trato como se fosse fonte*/
+    font-size: 36px;
+    color:lightslategrey;
+}
+div.argumento{
+    display: grid;
+    margin-left: 5px;
+    align-items:center;
+    width: 300px;
+}
+div.argumento-titulo{
+    font-size:14px;
+    font-weight: bold;
+    border-right:40px;
+}
+div.argumento-info{
+    font-size: 12px;
+}
+/*Logos de Viações---------------------------------*/
+h3.nome-viacoes{
+    font-size:12px;
+    font-weight: lighter;
+}
+div.tudo-de-viacao{
+    display: grid;
+    gap:8px;
+    justify-items: center;
+    justify-content: center;
+    background-color: #F5F5F7;
+}
+div.titulo-viacoes{
+    font-size: 16px;
+    height:24px;
+    display:grid;
+    justify-items: center;
+    justify-content: center;
+}
+
+div.logos-das-viacoes {
+    display: grid;
+    grid-template-columns: repeat(4, 2fr);/*aqui é 5 colunas com 2 itens cada(fr)*/
+    gap:15px;
+    height: 100%;
+}
+div .wrapper{
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    border-radius: 6px;
+    border: 2px solid lightgrey ;
+}
+
+div.btn-mostremais{
+    margin-top:15px;
+    margin-left: 560px;
+    display:flex;
+    color: #2764C0;
+    margin-bottom: 15px;
+}
+a.mostrememaisviacoes{
+    color: #2f7de1;
+    text-decoration: none;
+    font-size:15px;
+    font-weight: bold;
+}
+/* Escolha seu Destino*------------------------*/
+.DestinosdoFundo{
+    text-decoration: none;
+}
+.titulo-escolha-destino{
+    background-color: #f0f0f0;
+    display:grid;
+    justify-items: center;
+    margin-top: 15px;
+    margin-bottom:30px;
+}
+div.swippergrande{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap:10px;
+    border-radius: 10px;
+    text-decoration: none;
+    background-color: #f0f0f0;
+    padding:4px;
+}
+.swiper-singular{
+    width: 420px;
+    margin-bottom:40px;
+    border-radius: 14px;
+    box-shadow:5px 5px 5px 5px rgba(0,0,0,0.3);
+    font-size:14px;
+    text-align: start;
+    text-align-all: center;
+    padding:4px;
+}
+h3{
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 2px lightgrey;
+}
+a{
+    color:black;
+    text-decoration: none;
+    text-align: start;
+}
+.title-span{
+    display:flex;
+    margin-right: 20px;
+    margin-left:20px;
+    margin-bottom:10px;
+    justify-content: space-between;
+    text-align: start;
+    justify-items: center;
+}
+.Curitiba,.Rio_de_Janeiro{
+    height: 400px;
+    display:flex;
+    align-items: center;
+    border-radius: 6px;
+}
+img.lazyloaded{
+    border-radius: 6px;
+}
+/*Bannerapp-------------------------------*/
+.imagem-banner{
+    position: relative;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    height: 600px;
+    border:0;
+    padding:0;
+    margin:0;
+    border-radius: 10px;
+    border: transparent;
+    width: 100%;
+}
+.banner-image{
+    width: 2036px;
+    height: 600px;
+}
+/*Parceiros imagem*/
+.espaco{
+    height:80px;
+    background-color: #F5F5F7;
+}
+.container-parceiro{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    justify-content: center;
+    border-radius: 20px;
+    background-color: #F5F5F7;
+    margin-top: 50px;
+    margin-right:120px;
+    width: auto;
+    overflow-wrap: break-word;
+}
+.parceiro-img{
+    margin-left: 200px;
+}
+.direita-dos-parceiros{
+    align-content: start;
+    justify-content: center;
+    margin-left: 30px;
+    overflow-wrap: break-word;
+}
+.agencia{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    width: 300px;
+    overflow-wrap: break-word;
+}
+.img-agencia,.img-ota{
+    height: 10px;
+    width: 10px;
+    margin-top: 10px;
+    justify-content: center;
+}
+.agencia-texto,.ota-texto{
+    text-align: start;
+    width: 500px;
+    margin-left: 60px;
+    text-wrap: wrap;
+}
+p.parceiro{
+    text-align: start;
+}
+h3.agencia-h,.ota-h{
+    text-align: start;
+    font-size:16px;
+    font-family:Sora,sans-serif;
+}
+.ota{
+    align-content: center;
+}
+.saber-mais{
+    color: #F5F5F7;
+    background-color: #2764C0;
+    border-right:30px;
+    display:flex;
+    justify-content: center;
+    margin-top:20px;
+    margin-left: 16px;
+    margin-right:300px;
+    border-radius: 4px;
+    width: 263px;
+    height: 44px;
+
+}
+.btn-Saber{
+    justify-content: center;
+    color: #F5F5F7;
+    border:none;
+    background-color: #2764C0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/*Newsletter-------------*/
+.formulario-newsletter{
+    display:flex;
+    justify-content: center;
+    align-content: center;
+}
+.newsletter{
+    align-items: center;
+    justify-items: center;
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-left: 320px;
+    width: 100%;
+}
+h3.news{
+    text-align: center;
+}
+.formulario{
+    margin-right: 55px;
+}
+.btn-inscreva{
+    margin-right: 180px;
+    display:flex;
+    justify-content: end;
+}
+.titulo-newsletter{
+    display:grid;
+    text-align: end;
+    justify-items: end;
+    margin-top: 15px;
+    margin-bottom:40px;
+    border: none;
+    height:20px;
+    margin-left: 60px;
+    width: 100%;
+}
+.titulo-escolha-destino1{
+    background-color: #F5F5F7;
+    display:grid;
+    text-align: center;
+    justify-items: center;
+    margin-top: 15px;
+    margin-bottom:30px;
+}
+h4,h3{
+    font-size:24px;
+}
+p.textoviajar{
+    text-align: center;
+    text-autospace: auto;
+}
+/*parte de cards-----------*/
+.cards{
+    align-items: center;
+    margin-left:50px;
+    justify-content: center;
+    display: flex;
+    gap:30px;
+    height: 100%;
+}
+.cards-singular{
+    box-shadow:2px 5px 5px 1px rgba(0,0,0,0.5);
+    font-size:14px;
+    width: 260px;
+    border-radius: 8px;
+}
+/*----------FAQ---------------*/
+div.faq{
+    background-color: rgb(211 211 211 / 0.3);
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    margin-top: 30px;
+    margin-bottom:0; /* margin sentido horário*/
+    margin-left:500px;
+    margin-right: 500px;
+    border-radius: 20px;
+    padding: 15px; /*pesquisar box-model para problemas de alinhamento e posicionamento*/
+}
+details {
+    border: 1px solid rgb(170 170 170 / 0.14);
+    border-radius: 4px;
+    padding: 0.5em 0.5em 0;
+}
+
+summary {
+    border: none;
+    font-weight: bold;
+    margin: -0.5em -0.5em 0;
+    padding: 0.5em;
+
+}
+
+details[open] {
+    padding: 0.5em;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #aaaaaa;
+    margin-bottom: 0.5em;
+    height: 30px;
+}
+/*FOOTER ----------------------*/
+footer{
+    text-align: center;
+}
+.container-coluna{
+    display:grid;
+    margin-top: 25px;
+    justify-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    background-color:#0e2240;
+    color:whitesmoke;
+}
+.coluna{
+    margin-bottom:15px;
+    margin-top:15px ;
+    font-size:14px;
+    width: 260px;
+    border-radius: 8px;
+    align-items: start;
+    justify-content: space-between;
+    padding: 1px;
+    color:black;
+}
+.titulo-top-viacoes{
+    font-size:18px;
+    font-weight: bold;
+    color: white;
+}
+ul{
+    text-align: start;
+}
+a.destinos{
+    color: white;
+    font-weight: bold;
+}
+div.titulo{
+    margin-left: 50px;
+    justify-content: center;
+}
+ul{
+    list-style:none;
+}
+div.colunas{
+    display:grid;
+    justify-content: center;
+}
+/*Parte de baixo mesmo---------------*/
+div.container-pai{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    margin-top: 50px;
+}
+.esquerda{
+    margin-left: 50px;
+    display:grid;
+    font-size:16px;
+}
+p.esquerda-texto{
+    align-items: start;
+    align-content: start;
+}
+.coluna2 {
+    display: flex;
+    font-size: 16px;
+}
+li{
+    padding:8px;
+}
+.container-grupoqp2{
+    display:grid;
+}
+.titulo-redes{
+    font-weight: bold;
+}
+.container-maior-grupo-e-seg{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    padding: 6px;
+    font-weight: bold;
+}
+.titulo-formas-de-pagamento{
+    height: 30px;
+    text-align: center;
+    margin-left:45px;
+}

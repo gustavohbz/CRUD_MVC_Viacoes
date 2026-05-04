@@ -172,4 +172,19 @@ final class CoffeeBrandService
 
         return $nomenovo;
     }
+    public function allAtivas(): array
+    {
+        $stmt = $this->pdo->query(
+            'SELECT * FROM viacoes_table WHERE status = 1 ORDER BY id DESC LIMIT 8'
+        );
+
+        $rows = $stmt->fetchAll();
+
+        $brands = [];
+        foreach ($rows as $row) {
+            $brands[] = Viacao::fromRow($row);
+        }
+
+        return $brands;
+    }
 }
