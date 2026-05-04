@@ -9,11 +9,13 @@ use App\Models\Viacao;
 /** @var array{nome: string,url: string, cidade: string, status: bool} $old */
 
 ?>
+<link rel="icon" type="image" href="../media/favicon.ico">
 <link rel="stylesheet" href="/app_viacoes.css"> <!-- aqui é o direcionamento que antes
 estava no layout que receberia um valor nulo e carregaria o layout da task raiisa,
 mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
-<h1>Editar Viação #<?= (string) $marca->nome ?></h1>
-
+<div class="title">
+    <h1>Editar Viação #<?= (string)$marca->nome ?></h1>
+</div>
 <?php if ($errors !== []): ?>
     <div class="alert alert--danger">
         <p><strong>Corrija os erros:</strong></p>
@@ -25,21 +27,28 @@ mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
     </div>
 <?php endif; ?>
 
-<form method="post" action="/viacoes/<?=(int) $marca->id ?>" >
-    <div>
+<div class="form">
+    <form method="post" action="/viacoes/<?= (int)$marca->id ?>" enctype="multipart/form-data">
         <label for="brand">Nome da Viação</label><br>
         <input
-            id="brand"
-            type="text"
-            name="nome"
-            value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-            required
-            maxlength="100"
+                id="brand"
+                type="text"
+                name="nome"
+                value="<?= htmlspecialchars($old['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                required
+                maxlength="100"
         >
-    </div>
-
-    <div class="label">
-        <label for="brand2">Cidade de Criação</label><br>
+        <br>
+        <label for="brand">Logo</label>
+        <br>
+        <input
+                type="file"
+                id="brand"
+                name= "logo"
+        >
+        <br>
+        <label for="brand2">Cidade de Criação</label>
+        <br>
         <input
                 id="brand2"
                 type="text"
@@ -47,28 +56,20 @@ mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
                 value="<?= htmlspecialchars($old['cidade'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                 required
                 maxlength="150"
-        >
-    </div>
-    <div>
+        ><br>
         <label for="description">Url</label><br>
         <input id="brand3" name="url" value="<?= htmlspecialchars($old['url']
                 ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-    </div>
-
-    <div>
-        <label>
+        <br>
+        <label>Viação Ativa  </label><br>
             <input
-                    required
                     type="checkbox"
-                   name="status"
-                   value="1"
+                    name="status"
+                    value="1"
                     <?= ($old['status'] ?? $marca->status) ? 'checked' : '' ?>>
-            Viação Ativa
-        </label>
-    </div>
+        <br>
 
-    <button type="submit">Salvar alterações</button>
-</form>
-<div class="container-Redirects">
-
+    <button class= "botao-enviar" type="submit"
+            onclick="return confirm('Os dados inseridos estão corretos?')">Salvar alterações</button>
+    </form>
 </div>

@@ -7,18 +7,15 @@ namespace App\Services;
 use App\Models\Viacao;
 use PDO;
 
-/** Concentra operacoes de CRUD e mapeamento de Viacao. */
 final class CoffeeBrandService
 {
     private PDO $pdo;
 
-    /** @param PDO|null $pdo Permite injetar a conexao em testes. */
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo ?? \getPdo();
     }
 
-    /** @return list<Viacao> Retorna todas as marcas, da mais nova para a mais antiga. */
     public function all(): array
     {
         $stmt = $this->pdo->query('SELECT * FROM viacoes_table ORDER BY id DESC');
@@ -32,7 +29,6 @@ final class CoffeeBrandService
         return $brands;
     }
 
-    /** @return Viacao|null Retorna null quando o id nao existe. */
     public function find(int $id): ?Viacao
     {
         $stmt = $this->pdo->prepare('SELECT * FROM viacoes_table WHERE id = :id');
@@ -46,7 +42,6 @@ final class CoffeeBrandService
         return Viacao::fromRow($row);
     }
 
-    /** Cria uma marca e retorna o id gerado. */
     public function create(
         string $nome,
         string $url,
@@ -57,16 +52,15 @@ final class CoffeeBrandService
 
         $logo = null;
 
-        // upload logic
         if ($file && isset($file['name']) && $file['name'] !== '') {
             $logo = $this->uploadFile($file);
         }
 
         $stmt = $this->pdo->prepare(
             'INSERT INTO viacoes_table 
-        (nome, url, cidade, status, logo)
-        VALUES
-        (:nome, :url, :cidade, :status, :logo)'
+            (nome, url, cidade, status, logo)
+            VALUES
+            (:nome, :url, :cidade, :status, :logo)'
         );
 
         $stmt->execute([
@@ -77,33 +71,95 @@ final class CoffeeBrandService
             'logo'   => $logo
         ]);
 
-        return (int) $this->pdo->lastInsertId();
+        $id = (int) $this->pdo->lastInsertId();
+
+        // 🔥 LOG CREATE
+        $this->logHistorico($nome, 'Criada');
+
+        return $id;
     }
 
-    /** Atualiza os campos de uma marca existente. */
-    public function update(int $id, string $nome, string $url, ?string $cidade, bool $status): void
-    {
-        $stmt = $this->pdo->prepare(
-            'UPDATE viacoes_table 
-             SET nome = :nome, url = :url, cidade = :cidade, status = :status 
-             WHERE id = :id'
-        );
+    public function update(
+        int $id,
+        string $nome,
+        string $url,
+        ?string $cidade,
+        bool $status,
+        ?string $logo = null,
+        bool $removerLogo = false
+    ): void {
 
-        $stmt->execute([
+        $sql = 'UPDATE viacoes_table 
+            SET nome = :nome, url = :url, cidade = :cidade, status = :status';
+
+        if ($removerLogo) {
+            $sql .= ', logo = NULL';
+        } elseif ($logo !== null) {
+            $sql .= ', logo = :logo';
+        }
+
+        $sql .= ' WHERE id = :id';
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $params = [
             'id'     => $id,
             'nome'   => $nome,
             'url'    => $url,
             'cidade' => $cidade,
-            'status' => $status ? 1 : 0, // Converte true/false para 1/0
+            'status' => $status ? 1 : 0,
+        ];
+
+        if (!$removerLogo && $logo !== null) {
+            $params['logo'] = $logo;
+        }
+
+        $stmt->execute($params);
+
+        // 🔥 LOG UPDATE
+        $this->logHistorico($nome, 'Editado');
+    }
+
+    public function delete(int $id): void
+    {
+        $viacao = $this->find($id);
+
+        $stmt = $this->pdo->prepare('DELETE FROM viacoes_table WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+
+
+        if ($viacao !== null) {
+            $this->logHistorico($viacao->nome, 'Deletado');
+        }
+    }
+    // 🔥 buscar histórico
+    public function historico(): array
+    {
+        $stmt = $this->pdo->query(
+            'SELECT * FROM historico ORDER BY id DESC'
+        );
+
+        return $stmt->fetchAll();
+    }
+
+    // 🔥 salvar histórico (simples)
+    private function logHistorico(
+        string $nome,
+        string $acao
+    ): void {
+
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO historico 
+        (nome, acao, data)
+        VALUES (:nome, :acao, NOW())'
+        );
+
+        $stmt->execute([
+            'nome' => $nome,
+            'acao' => $acao,
         ]);
     }
 
-    /** Remove uma marca pelo id. */
-    public function delete(int $id): void
-    {
-        $stmt = $this->pdo->prepare('DELETE FROM viacoes_table WHERE id = :id');
-        $stmt->execute(['id' => $id]);
-    }
     private function uploadFile(array $file): string
     {
         $extension = pathinfo($file['name'], PATHINFO_EXTENSION);

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /** @var array{nome: string, url: string, cidade: string, status: bool} $old */
 ?>
 <link rel="stylesheet" href="/app_viacoes.css">
-<div class="container">
     <h1 class="title">Criar Nova Viação</h1>
 
     <?php if ($errors !== []): ?>
@@ -19,6 +18,7 @@ declare(strict_types=1);
         </div>
     <?php endif; ?>
 
+<div class="form">
     <form method="post" action="/viacoes" class="form" enctype="multipart/form-data">
 
         <div class="div-btn">
@@ -38,7 +38,6 @@ declare(strict_types=1);
             <input
                     type="file"
                     name="logo"
-                    required
             >
         </div>
 

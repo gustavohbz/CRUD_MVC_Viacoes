@@ -24,6 +24,7 @@ require __DIR__ . '/../routes/api.php';
 require __DIR__ . '/../routes/routes_viacoes/web_viacoes.php';
 require __DIR__ . '/../routes/routes_viacoes/api_viacoes.php';
 
+
 $method = (string)($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 $router->dispatch($method, $uri);

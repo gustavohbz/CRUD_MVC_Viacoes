@@ -29,11 +29,7 @@ final class Viacao
             logo: $row['logo'] !== null ? (string) $row['logo'] : null,
             url: (string) $row['url'],
             cidade: (string) $row['cidade'],
-
-            // GARANTIA: Se o banco retornar 1, vira true. Caso contrário, false.
             status: (int)$row['status'] === 1,
-
-            // Ajuste das datas para o fuso horário correto e nomes certos
             data_de_alteracao: $row['data_de_alteracao'] !== null
                 ? (new \DateTime($row['data_de_alteracao']))->setTimezone(new \DateTimeZone('America/Sao_Paulo'))->format('d/m/Y H:i:s')
                 : null,

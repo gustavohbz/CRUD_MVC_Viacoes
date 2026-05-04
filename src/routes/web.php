@@ -20,6 +20,7 @@ $router->post('/tasks/{id}', [TaskController::class, 'update']);
 $router->post('/tasks/{id}/delete', [TaskController::class, 'destroy']);
 
 $router->get('/viacoes', [ViacaoController::class, 'index']);
+$router->get('/viacoes/historico', [ViacaoController::class, 'historico']);
 
 $router->get('/viacoes/create', [ViacaoController::class, 'create']);
 $router->post('/viacoes', [ViacaoController::class, 'store']);

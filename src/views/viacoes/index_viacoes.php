@@ -41,7 +41,8 @@ use App\Models\Viacao;
                 <td><?= (int) $brand->id ?></td>
                 <td class="nome_da_viacao"><?= htmlspecialchars($brand->nome, ENT_QUOTES, 'UTF-8') ?></td>
                 <td class="logo">
-                    <img src="<?=($brand ->logo) ?>" width="110" height="44"</td>
+                    <img src="/uploads/<?=($brand ->logo) ?>" width="110" height="44"
+                </td>
                 <td><?= htmlspecialchars($brand->cidade, ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($brand->url, ENT_QUOTES, 'UTF-8') ?></td>
 
@@ -69,12 +70,3 @@ use App\Models\Viacao;
     </table>
 <?php endif; ?>
 </div>
-<footer>
-
-    <div class="container-dos-redirects">
-        <div class="botao-redirect">
-            <p><a href="/viacoes/create">Adicionar Viações</a></p>
-        </div>
-    </div>
-
-</footer>
