@@ -183,7 +183,7 @@ use App\Models\Viacao;
         </div>
 
         <div class="btn-mostremais">
-            <a href="../index.php" class="mostrememaisviacoes">MOSTRE-ME MAIS VIAÇÕES</a>
+            <a href="/../viacoes" class="mostrememaisviacoes">MOSTRE-ME MAIS VIAÇÕES</a>
         </div>
 
     </div>

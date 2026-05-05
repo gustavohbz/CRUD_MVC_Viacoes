@@ -8,7 +8,14 @@ body {
     font-weight: bold;
     color: black;
 }
+nav{
+    background-color: green;
+    height: 80px;
+    border-radius: 12px;
+    text-align: center;
+    display: block;
 
+}
 .title {
     display: grid;
     background: #234071;

@@ -33,6 +33,7 @@ $flash = View::pullFlash();
 </main>
 </body>
 <footer>
+    <div class="container-do-nav">
     <nav>
         <a href="/tasks">Task</a>
         | <a href="/tasks/create">Adicionar task</a>
@@ -41,5 +42,6 @@ $flash = View::pullFlash();
         | <a href="/viacoes/historico">Historico</a>
         | <a href="/home">Home QP</a>
     </nav>
+    </div>
 </footer>
 </html>

@@ -5,27 +5,27 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\View;
-use App\Services\CoffeeBrandService;
+use App\Services\ViacaoService;
 
 final class ViacaoController
 {
-    private CoffeeBrandService $coffeeBrandService;
+    private ViacaoService $viacaoService;
 
-    public function __construct(?CoffeeBrandService $coffeeBrandService = null)
+    public function __construct(?ViacaoService $viacaoService2 = null)
     {
-        $this->coffeeBrandService = $coffeeBrandService ?? new CoffeeBrandService();
+        $this->viacaoService = $viacaoService2 ?? new ViacaoService();
     }
 
     // 🔹 LISTAGEM PRINCIPAL
     public function index(): void
     {
-        $brands = $this->coffeeBrandService->all();
+        $conteudoviacoes= $this->viacaoService->all();
 
         View::render(
             'viacoes/index_viacoes',
             [
                 'title_da_pagina' => 'Viações',
-                'brands' => $brands,
+                'brands' => $conteudoviacoes,
             ],
             'viacoes/_layout_viacoes'
         );
@@ -34,7 +34,7 @@ final class ViacaoController
     // 🔹 HISTÓRICO
     public function historico(): void
     {
-        $historico = $this->coffeeBrandService->historico();
+        $historico = $this->viacaoService->historico();
 
         View::render(
             'viacoes/historico_alteracoes',
@@ -89,7 +89,7 @@ final class ViacaoController
             return;
         }
 
-        $this->coffeeBrandService->create(
+        $this->viacaoService->create(
             $nome,
             $url,
             $cidade !== '' ? $cidade : null,
@@ -104,9 +104,9 @@ final class ViacaoController
     // 🔹 FORM EDIT
     public function edit(int $id): void
     {
-        $brand = $this->coffeeBrandService->find($id);
+        $conteudoviacoes = $this->viacaoService->find($id);
 
-        if ($brand === null) {
+        if ($conteudoviacoes === null) {
             http_response_code(404);
             echo 'Viação não encontrada.';
             return;
@@ -116,13 +116,13 @@ final class ViacaoController
             'viacoes/edit_viacoes',
             [
                 'title' => 'Editar Viação',
-                'marca' => $brand,
+                'marca' => $conteudoviacoes,
                 'errors' => [],
                 'old' => [
-                    'nome' => $brand->nome,
-                    'cidade' => $brand->cidade,
-                    'url' => $brand->url,
-                    'status' => $brand->status,
+                    'nome' => $conteudoviacoes->nome,
+                    'cidade' => $conteudoviacoes->cidade,
+                    'url' => $conteudoviacoes->url,
+                    'status' => $conteudoviacoes->status,
                 ],
             ],
             'viacoes/_layout_viacoes'
@@ -146,14 +146,14 @@ final class ViacaoController
                 [
                     'title' => 'Editar Viação',
                     'errors' => $errors,
-                    'viacao' => $this->coffeeBrandService->find($id),
+                    'viacao' => $this->viacaoService->find($id),
                 ],
                 'viacoes/_layout_viacoes'
             );
             return;
         }
 
-        $this->coffeeBrandService->update(
+        $this->viacaoService->update(
             $id,
             $nome,
             $url,
@@ -168,15 +168,15 @@ final class ViacaoController
     // 🔹 DELETE
     public function destroy(int $id): void
     {
-        $brand = $this->coffeeBrandService->find($id);
+        $conteudoviacoes = $this->viacaoService->find($id);
 
-        if ($brand === null) {
+        if ($conteudoviacoes === null) {
             http_response_code(404);
             echo 'Viação não encontrada.';
             return;
         }
 
-        $this->coffeeBrandService->delete($id);
+        $this->viacaoService->delete($id);
 
         View::flash('success', 'Viação removida com sucesso.');
         View::redirect('/viacoes');

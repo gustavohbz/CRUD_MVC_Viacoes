@@ -3,15 +3,15 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Services\CoffeeBrandService;
+use App\Services\ViacaoService;
 
 final class HomeController
 {
-private CoffeeBrandService $viacoes;
+private ViacaoService $viacoes;
 
-public function __construct(?CoffeeBrandService $viacoes = null)
+public function __construct(?ViacaoService $viacoes = null)
 {
-$this->viacoes = $viacoes ?? new CoffeeBrandService();
+$this->viacoes = $viacoes ?? new ViacaoService();
 }
 
 public function index(): void
@@ -22,7 +22,7 @@ $viacoesAtivas = $this->viacoes->allAtivas();
 $erroConexao = false;
 
 // chama view direto (sem View class)
-require __DIR__ . '/../views/viacoes/home/home.php';
+require __DIR__ . '/../views/viacoes/home/index.php';
 
 } catch (\Throwable $e) {
 
@@ -30,7 +30,7 @@ require __DIR__ . '/../views/viacoes/home/home.php';
 $viacoesAtivas = [];
 $erroConexao = true;
 
-require __DIR__ . '/../views/viacoes/home/home.php';
+require __DIR__ . '/../views/viacoes/home/index.php';
 }
 }
 }

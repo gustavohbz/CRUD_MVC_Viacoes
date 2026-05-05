@@ -236,7 +236,7 @@ div.titulo-viacoes{
 
 div.logos-das-viacoes {
     display: grid;
-    grid-template-columns: repeat(4, 2fr);/*aqui é 5 colunas com 2 itens cada(fr)*/
+    grid-template-columns: repeat(5, 2fr);/*aqui é 5 colunas com 2 itens cada(fr)*/
     gap:15px;
     height: 100%;
 }

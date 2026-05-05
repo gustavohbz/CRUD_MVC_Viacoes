@@ -7,7 +7,7 @@ namespace App\Services;
 use App\Models\Viacao;
 use PDO;
 
-final class CoffeeBrandService
+final class ViacaoService
 {
     private PDO $pdo;
 
@@ -21,12 +21,12 @@ final class CoffeeBrandService
         $stmt = $this->pdo->query('SELECT * FROM viacoes_table ORDER BY id DESC');
         $rows = $stmt->fetchAll();
 
-        $brands = [];
+        $nomeViacoes = [];
         foreach ($rows as $row) {
-            $brands[] = Viacao::fromRow($row);
+            $nomeViacoes[] = Viacao::fromRow($row);
         }
 
-        return $brands;
+        return $nomeViacoes;
     }
 
     public function find(int $id): ?Viacao
@@ -175,7 +175,7 @@ final class CoffeeBrandService
     public function allAtivas(): array
     {
         $stmt = $this->pdo->query(
-            'SELECT * FROM viacoes_table WHERE status = 1 ORDER BY id DESC LIMIT 8'
+            'SELECT * FROM viacoes_table WHERE status = 1 ORDER BY id ASC LIMIT 10 ' //esta ASC pois é de forma ascendente de ID
         );
 
         $rows = $stmt->fetchAll();
