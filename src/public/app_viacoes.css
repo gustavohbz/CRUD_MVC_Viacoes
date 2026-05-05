@@ -9,14 +9,16 @@ body {
     color: black;
 }
 nav{
-    background-color: lightslategrey;
-    height: 80px;
+    background-color:  #234071;
+    height: 60px;
     width: 100%;
-    border-radius: 12px;
     text-align: center;
-    display: block;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    font-size: 18px;
+    text-decoration: none;
 }
-.con
 .hover {
     background: #333;
     color: #fff;
@@ -31,7 +33,6 @@ nav{
     color: snow;
     font-weight: bold;
     padding: 20px 0;
-    margin-bottom: 10px;
     gap: 15px;
 }
 
@@ -46,6 +47,7 @@ th, td, .tdindex {
     border-bottom: 3px solid #ddd;
     box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.1);
     text-align: center;
+    color: black;
 }
 
 th {
@@ -168,5 +170,15 @@ th {
     justify-content: center;
     justify-items: center;
 }
-
+.container-do-title{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    margin-top: 24px;
+}
+h1{
+    font-size:22px;
+}
+.img-qp{
+   margin-left:615px;
+}
 footer { background: #cccccc; }

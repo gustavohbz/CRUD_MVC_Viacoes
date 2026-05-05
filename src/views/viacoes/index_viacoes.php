@@ -8,7 +8,9 @@ use App\Models\Viacao;
 
 ?>
 <div class="title">
-    <h1>Viações</h1>
+    <div class="img-qp">
+        <img src="/media/logo_nova_grande.png"
+    </div>
 </div>
 
 <?php if (count($brands) === 0): ?>
@@ -16,6 +18,7 @@ use App\Models\Viacao;
         <p>Nenhuma viação cadastrada.</p>
     </div>
 <?php else: ?>
+<br>
 <div class="container-content">
     <table>
         <thead>

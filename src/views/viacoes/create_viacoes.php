@@ -5,8 +5,9 @@ declare(strict_types=1);
 /** @var array{nome: string, url: string, cidade: string, status: bool} $old */
 ?>
 <link rel="stylesheet" href="/app_viacoes.css">
+<div class="title">
     <h1 class="title">Criar Nova Viação</h1>
-
+</div>
     <?php if ($errors !== []): ?>
         <div class="alert alert--danger" style="color: red; text-align: center; margin-bottom: 15px;">
             <p><strong>Corrija os erros:</strong></p>

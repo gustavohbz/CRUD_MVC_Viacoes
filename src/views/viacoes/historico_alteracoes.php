@@ -3,10 +3,11 @@
 declare(strict_types=1);
 
 ?>
-
-<h1 class="title">
+<div class="title">
+<h1>
     Histórico de Viações
 </h1>
+</div>
 <body>
 <table>
     <thead>
