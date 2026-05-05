@@ -17,11 +17,8 @@ use App\Models\Task;
         <thead>
         <tr>
             <th>ID</th>
-            <th>Logo</th>
-            <th>Nome da Viação</th>
-            <th>Cidade de Criação</th>
-            <th>URL</th>
-            <th>Status</th>
+            <th>Task</th>
+            <th>isDone</th>
             <th>Criada em</th>
             <th>Data de Alteração</th>
             <th>Ações</th>
@@ -31,13 +28,10 @@ use App\Models\Task;
         <?php foreach ($tasks as $task): ?>
             <tr>
                 <td><?= (int) $task->id ?></td>
-                <td class="logo"></td>
-                <td class="nome_da_viacao"><?= htmlspecialchars($task->nome, ENT_QUOTES, 'UTF-8') ?></td>
-                <td>Cidade de Criação</td>
-                <td>URL</td>
+                <td class="nome_da_viacao"><?= htmlspecialchars($task->title, ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= $task->isDone ? 'Ativa' : 'Inativa' ?></td>
-                <td><?= htmlspecialchars($task->data_criacao, ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($task->data_de_alteracao ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($task->createdAt, ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($task->updatedAt ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                 <td>
                     <span class="actions">
                         <a href="/tasks/<?= (int) $task->id ?>/edit">Editar</a>

@@ -56,7 +56,7 @@ use App\Models\Viacao;
                 <td><?= htmlspecialchars($brand->data_criacao ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
 
                 <td>
-                    <div class="div-btn" style="gap: 5px;">
+                    <div class="div-btn" onclick= "clicar()" style="gap: 5px;">
                         <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
 
                         <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Remover esta marca?');">
@@ -70,3 +70,4 @@ use App\Models\Viacao;
     </table>
 <?php endif; ?>
 </div>
+<script src="/script/script.js"></script>

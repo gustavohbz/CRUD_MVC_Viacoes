@@ -17,7 +17,6 @@ final class Task
         public ?string $updatedAt,
     ) {
     }
-
     /** @param array<string, mixed> $row Mapeia uma linha do PDO para Task. */
     public static function fromRow(array $row): self
     {

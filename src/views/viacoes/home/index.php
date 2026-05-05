@@ -418,7 +418,7 @@ use App\Models\Viacao;
                 </p>
             </div>
             <div class="cards-singular">
-                <img src="../media/cards/card_bilhetes.png" alt="bilhetes">
+                <img src="../media/cards/card_bilhetes.png" alt="bilhetes" style="background-color:lightblue">
                 <p class="textoviajar">Na Quero Passagem, você escolhe o horário, o assento e a empresa favorita para
                     viajar.
                     Finalize

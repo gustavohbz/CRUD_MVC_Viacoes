@@ -73,3 +73,4 @@ mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
             onclick="return confirm('Os dados inseridos estão corretos?')">Salvar alterações</button>
     </form>
 </div>
+<script src="/script/script.js"></script>

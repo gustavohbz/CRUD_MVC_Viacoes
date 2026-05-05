@@ -76,3 +76,4 @@ declare(strict_types=1);
         </div>
     </form>
 </div>
+<script src="/script/script.js"></script>
