@@ -39,6 +39,7 @@ $flash = View::pullFlash();
         | <a href="/viacoes">Index Viações</a>
         | <a href="/viacoes/create">Nova Viação</a>
         | <a href="/viacoes/historico">Historico</a>
+        | <a href="/home">Home QP</a>
     </nav>
 </footer>
 </html>
