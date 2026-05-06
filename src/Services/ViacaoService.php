@@ -73,7 +73,7 @@ final class ViacaoService
 
         $id = (int) $this->pdo->lastInsertId();
 
-        // 🔥 LOG CREATE
+
         $this->logHistorico($nome, 'Criada');
 
         return $id;
@@ -132,7 +132,7 @@ final class ViacaoService
             $this->logHistorico($viacao->nome, 'Deletado');
         }
     }
-    // 🔥 buscar histórico
+
     public function historico(): array
     {
         $stmt = $this->pdo->query(
@@ -142,7 +142,7 @@ final class ViacaoService
         return $stmt->fetchAll();
     }
 
-    // 🔥 salvar histórico (simples)
+
     private function logHistorico(
         string $nome,
         string $acao

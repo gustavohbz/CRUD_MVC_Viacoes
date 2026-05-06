@@ -15,8 +15,6 @@ final class ViacaoController
     {
         $this->viacaoService = $viacaoService2 ?? new ViacaoService();
     }
-
-    // 🔹 LISTAGEM PRINCIPAL
     public function index(): void
     {
         $conteudoviacoes= $this->viacaoService->all();
@@ -31,7 +29,6 @@ final class ViacaoController
         );
     }
 
-    // 🔹 HISTÓRICO
     public function historico(): void
     {
         $historico = $this->viacaoService->historico();
@@ -46,7 +43,6 @@ final class ViacaoController
         );
     }
 
-    // 🔹 FORM CREATE
     public function create(): void
     {
         View::render(
@@ -65,7 +61,6 @@ final class ViacaoController
         );
     }
 
-    // 🔹 STORE
     public function store(): void
     {
         $nome = trim((string)($_POST['nome'] ?? ''));
@@ -101,7 +96,6 @@ final class ViacaoController
         exit;
     }
 
-    // 🔹 FORM EDIT
     public function edit(int $id): void
     {
         $conteudoviacoes = $this->viacaoService->find($id);
@@ -128,8 +122,6 @@ final class ViacaoController
             'viacoes/_layout_viacoes'
         );
     }
-
-    // 🔹 UPDATE
     public function update(int $id): void
     {
         $nome = trim((string)($_POST['nome'] ?? ''));
@@ -165,7 +157,6 @@ final class ViacaoController
         exit;
     }
 
-    // 🔹 DELETE
     public function destroy(int $id): void
     {
         $conteudoviacoes = $this->viacaoService->find($id);
@@ -182,7 +173,6 @@ final class ViacaoController
         View::redirect('/viacoes');
     }
 
-    // 🔹 VALIDAÇÃO
     private function validate(string $nome): array
     {
         $errors = [];
