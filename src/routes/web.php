@@ -28,6 +28,7 @@ $router->post('/viacoes', [ViacaoController::class, 'store']);
 $router->get('/viacoes/{id}/edit', [ViacaoController::class, 'edit']);
 $router->post('/viacoes/{id}', [ViacaoController::class, 'update']);
 $router->post('/viacoes/{id}/delete', [ViacaoController::class, 'destroy']);
+$router->get('/logs', [\App\Controllers\RegistroAtividadeController::class, 'index']);
 //o Router identifica que {id} é um valor dinâmico
 //Se acessado /tasks/5/edit, o Router captura o 5 e o passa como argumento válido para o metodo edit($id) do Controller
 //Update recebe o id e os novos dados para atualizar aquela tarefa em específico
