@@ -73,7 +73,7 @@ use App\Models\Viacao;
     </table>
 <?php endif; ?>
 </div>
-<a href="index.php?controller=RegistroAtividade&tabela=viacoes_table&id=<?= $viacao['id'] ?>">
+<a href="/logs">
     Ver Histórico
 </a>
 <script src="/script/script.js"></script>
