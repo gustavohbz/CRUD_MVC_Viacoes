@@ -24,30 +24,33 @@ declare(strict_types=1);
     <?php elseif (empty($historico)): ?>
         <p>Nenhum registro encontrado para este item.</p>
     <?php else: ?>
-        <table class="table-logs">
-            <thead>
+    <table class="table-logs">
+        <thead>
+        <tr>
+            <th>Data/Hora</th>
+            <th>ID Log</th>
+            <!--<th>ID Usuário</th>-->
+            <th>Nome Usuário</th>
+            <th>Tabela</th>
+            <th>ID da Tabela</th>
+            <th>Ação</th>
+            <th>Detalhes</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($historico as $log): ?>
             <tr>
-                <th>Data/Hora</th>
-                <th>Registro</th>
-                <th>Usuário</th>
-                <th>Tabela</th>
-                <th>Ação</th>
-                <th>Detalhes</th>
+                <td><?= $log->data ?></td>
+                <td><?= $log->id ?></td>
+                <!--<td><?= $log->usuarioId ?></td>-->
+                <td><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
+                <td><?= htmlspecialchars($log->tabela) ?></td>
+                <td><?= $log->registroId ?></td>
+                <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
+                <td><?= htmlspecialchars($log->detalhes ?? '') ?></td>
             </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($historico as $log): ?>
-                <tr>
-                    <td><?= date('d/m/Y H:i', strtotime($log->data)) ?></td>
-                    <td> <?= $log->id ?></td>
-                    <td>ID: <?= $log->usuarioId ?></td>
-                    <td> <?= $log->tabela ?></td>
-                    <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
-                    <td><?= htmlspecialchars($log->detalhes?? '') ?></td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+        <?php endforeach; ?>
+        </tbody>
     <?php endif; ?>
 
     <div style="margin-top: 20px;">

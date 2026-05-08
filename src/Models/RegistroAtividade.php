@@ -11,11 +11,12 @@ class RegistroAtividade
     public function __construct(
         public int $id,
         public int $registroId,
-        public int $usuarioId,
+        public ?int $usuarioId,//adicionei para que ele não receba nulo,já que é necessário para integridade
         public string $tabela,
         public string $acao,
         public ?string $detalhes,
         public string $data,
+        public ?string $nomeUsuario = null //aqui ficou um campo novo para o sevice ver
     ) {
     }
     /** @param array<string, mixed> $row Mapeia uma linha do PDO para Task. */

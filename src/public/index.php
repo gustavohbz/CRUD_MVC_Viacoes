@@ -9,6 +9,12 @@ $path = is_string($path) ? $path : '/';
 
 if (!str_starts_with($path, '/api')) {
 	session_start();
+    // SIMULAÇÃO: Força o login como Admin (ID 1 do seu banco)
+    // Isso é temporário até você criar o Controller de Login.
+    if (!isset($_SESSION['usuario_id'])) {
+        $_SESSION['usuario_id'] = 1;
+        $_SESSION['usuario_nivel'] = 'admin';
+    }
 }
 
 require_once __DIR__ . '/../../vendor/autoload.php';

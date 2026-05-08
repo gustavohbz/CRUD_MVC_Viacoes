@@ -76,4 +76,3 @@ use App\Models\Viacao;
 <a href="/logs">
     Ver Histórico
 </a>
-<script src="/script/script.js"></script>

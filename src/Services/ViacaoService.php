@@ -49,7 +49,6 @@ final class ViacaoService
         bool $status,
         ?array $file = null
     ): int {
-
         $logo = null;
 
         if ($file && isset($file['name']) && $file['name'] !== '') {
@@ -73,7 +72,7 @@ final class ViacaoService
 
         $id = (int) $this->pdo->lastInsertId();
 
-
+        // Log interno original
         $this->logHistorico($nome, 'Criada');
 
         return $id;
@@ -87,7 +86,7 @@ final class ViacaoService
         bool $status,
         ?string $logo = null,
         bool $removerLogo = false
-    ): void {
+    ): bool { // Ajustado para bool
 
         $sql = 'UPDATE viacoes_table 
             SET nome = :nome, url = :url, cidade = :cidade, status = :status';
@@ -114,44 +113,40 @@ final class ViacaoService
             $params['logo'] = $logo;
         }
 
-        $stmt->execute($params);
+        $sucesso = $stmt->execute($params);
 
-        // 🔥 LOG UPDATE
-        $this->logHistorico($nome, 'Editado');
+        if ($sucesso) {
+            $this->logHistorico($nome, 'Editado');
+        }
+
+        return $sucesso;
     }
 
-    public function delete(int $id): void
+    public function delete(int $id): bool // Ajustado para bool
     {
         $viacao = $this->find($id);
 
         $stmt = $this->pdo->prepare('DELETE FROM viacoes_table WHERE id = :id');
-        $stmt->execute(['id' => $id]);
+        $sucesso = $stmt->execute(['id' => $id]);
 
-
-        if ($viacao !== null) {
+        if ($sucesso && $viacao !== null) {
             $this->logHistorico($viacao->nome, 'Deletado');
         }
+
+        return $sucesso;
     }
 
     public function historico(): array
     {
-        $stmt = $this->pdo->query(
-            'SELECT * FROM historico ORDER BY id DESC'
-        );
-
+        // Busca da sua tabela original de logs
+        $stmt = $this->pdo->query('SELECT * FROM historico ORDER BY id DESC');
         return $stmt->fetchAll();
     }
 
-
-    private function logHistorico(
-        string $nome,
-        string $acao
-    ): void {
-
+    private function logHistorico(string $nome, string $acao): void
+    {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO historico 
-        (nome, acao, data)
-        VALUES (:nome, :acao, NOW())'
+            'INSERT INTO historico (nome, acao, data) VALUES (:nome, :acao, NOW())'
         );
 
         $stmt->execute([
@@ -163,19 +158,18 @@ final class ViacaoService
     private function uploadFile(array $file): string
     {
         $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-
         $nomenovo = uniqid() . '.' . $extension;
-
         $path = __DIR__ . '/../public/uploads/' . $nomenovo;
 
         move_uploaded_file($file['tmp_name'], $path);
 
         return $nomenovo;
     }
+
     public function allAtivas(): array
     {
         $stmt = $this->pdo->query(
-            'SELECT * FROM viacoes_table WHERE status = 1 ORDER BY id ASC LIMIT 10 ' //esta ASC pois é de forma ascendente de ID
+            'SELECT * FROM viacoes_table WHERE status = 1 ORDER BY id ASC LIMIT 10'
         );
 
         $rows = $stmt->fetchAll();
