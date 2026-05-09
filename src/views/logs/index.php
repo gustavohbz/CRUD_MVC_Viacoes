@@ -11,6 +11,13 @@ declare(strict_types=1);
     <meta charset="UTF-8">
     <title>Histórico de Atividades</title>
     <link rel="stylesheet" href="/app_viacoes.css">
+    <style>
+        /* Estilos rápidos para as setas e cores */
+        .diff-old { color: #d9534f; text-decoration: line-through; padding: 0 2px; }
+        .diff-new { color: #28a745; font-weight: bold; padding: 0 2px; }
+        .diff-arrow { color: #888; font-weight: bold; margin: 0 5px; }
+        .log-item { margin-bottom: 4px; display: block; font-size: 0.9em; }
+    </style>
 </head>
 <body>
 
@@ -24,33 +31,56 @@ declare(strict_types=1);
     <?php elseif (empty($historico)): ?>
         <p>Nenhum registro encontrado para este item.</p>
     <?php else: ?>
-    <table class="table-logs">
-        <thead>
-        <tr>
-            <th>Data/Hora</th>
-            <th>ID Log</th>
-            <!--<th>ID Usuário</th>-->
-            <th>Nome Usuário</th>
-            <th>Tabela</th>
-            <th>ID da Tabela</th>
-            <th>Ação</th>
-            <th>Detalhes</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($historico as $log): ?>
+        <table class="table-logs">
+            <thead>
             <tr>
-                <td><?= $log->data ?></td>
-                <td><?= $log->id ?></td>
-                <!--<td><?= $log->usuarioId ?></td>-->
-                <td><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
-                <td><?= htmlspecialchars($log->tabela) ?></td>
-                <td><?= $log->registroId ?></td>
-                <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
-                <td><?= htmlspecialchars($log->detalhes ?? '') ?></td>
+                <th>Data/Hora</th>
+                <th>ID Log</th>
+                <th>Nome Usuário</th>
+                <th>Tabela</th>
+                <th>ID da Tabela</th>
+                <th>Ação</th>
+                <th>Detalhes</th>
             </tr>
-        <?php endforeach; ?>
-        </tbody>
+            </thead>
+            <tbody>
+            <?php foreach ($historico as $log): ?>
+                <tr>
+                    <td><?= date('d/m/Y H:i', strtotime($log->data)) ?></td>
+                    <td><?= $log->id ?></td>
+                    <td><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
+                    <td><?= htmlspecialchars($log->tabela) ?></td>
+                    <td><?= $log->registroId ?></td>
+                    <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
+                    <td>
+                        <?php
+                        $detalhes = json_decode($log->detalhes ?? '', true);
+
+                        // Caso seja uma EDIÇÃO com o formato antes/depois
+                        if (is_array($detalhes) && isset($detalhes['antes'], $detalhes['depois'])): ?>
+                            <?php foreach ($detalhes['depois'] as $campo => $valorNovo):
+                                $valorAntigo = $detalhes['antes'][$campo] ?? 'N/A'; ?>
+                                <span class="log-item">
+                                <strong><?= ucfirst($campo) ?>:</strong>
+                                <span class="diff-old"><?= htmlspecialchars((string)$valorAntigo) ?></span>
+                                <span class="diff-arrow">&rarr;</span>
+                                <span class="diff-new"><?= htmlspecialchars((string)$valorNovo) ?></span>
+                            </span>
+                            <?php endforeach; ?>
+
+                        <?php // Caso seja uma EXCLUSÃO ou outro JSON simples
+                        elseif (is_array($detalhes)): ?>
+                            <small><?= htmlspecialchars(json_encode($detalhes, JSON_UNESCAPED_UNICODE)) ?></small>
+
+                        <?php // Caso seja apenas texto (CADASTRAR)
+                        else: ?>
+                            <?= htmlspecialchars($log->detalhes ?? '') ?>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
     <?php endif; ?>
 
     <div style="margin-top: 20px;">

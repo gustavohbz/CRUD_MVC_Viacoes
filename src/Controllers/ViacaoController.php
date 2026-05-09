@@ -37,7 +37,6 @@ final class ViacaoController
 
     public function historico(): void
     {
-        // Puxa todos os logs usando o Service de Atividades
         $historico = $this->registroAtividadeService->all();
 
         View::render(
@@ -45,6 +44,8 @@ final class ViacaoController
             [
                 'title_da_pagina' => 'Histórico de Alterações',
                 'historico' => $historico,
+                'erro' => false,
+                'mensagemErro' => null
             ],
             'viacoes/_layout_viacoes'
         );
@@ -79,24 +80,19 @@ final class ViacaoController
         $errors = $this->validate($nome);
 
         if ($errors !== []) {
-            View::render(
-                'viacoes/create_viacoes',
-                [
-                    'title' => 'Adicionar Viação',
-                    'errors' => $errors,
-                    'old' => compact('nome', 'url', 'cidade', 'status'),
-                ],
-                'viacoes/_layout_viacoes'
-            );
+            View::render('viacoes/create_viacoes', [
+                'title' => 'Adicionar Viação',
+                'errors' => $errors,
+                'old' => compact('nome', 'url', 'cidade', 'status'),
+            ], 'viacoes/_layout_viacoes');
             return;
         }
 
-        // Tenta criar e capturar o ID (Importante que o Service retorne o ID)
         $novoId = $this->viacaoService->create($nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
 
         if ($novoId) {
             $this->registroAtividadeService->registrar(
-                usuarioId: 1, // Camuflagem: ID fixo do Admin
+                usuarioId: 1,
                 tabela: 'viacoes',
                 registroId: (int)$novoId,
                 acao: 'CADASTRAR',
@@ -137,34 +133,52 @@ final class ViacaoController
 
     public function update(int $id): void
     {
+        $original = $this->viacaoService->find($id);
+        if (!$original) {
+            header('Location: /viacoes');
+            exit;
+        }
+
         $nome = trim((string)($_POST['nome'] ?? ''));
         $url = trim((string)($_POST['url'] ?? ''));
         $cidade = trim((string)($_POST['cidade'] ?? ''));
         $status = isset($_POST['status']);
 
         $errors = $this->validate($nome);
-
         if ($errors !== []) {
             View::render('viacoes/edit_viacoes', [
                 'title' => 'Editar Viação',
                 'errors' => $errors,
-                'viacao' => $this->viacaoService->find($id),
+                'marca' => $original,
             ], 'viacoes/_layout_viacoes');
             return;
         }
 
-        // 1. Executa a atualização
+        $antes = [];
+        $depois = [];
+
+        if ($original->nome !== $nome) {
+            $antes['nome'] = $original->nome;
+            $depois['nome'] = $nome;
+        }
+        if ($original->url !== $url) {
+            $antes['url'] = $original->url;
+            $depois['url'] = $url;
+        }
+        if ($original->cidade !== $cidade) {
+            $antes['cidade'] = $original->cidade ?? '';
+            $depois['cidade'] = $cidade;
+        }
+        if ((bool)$original->status !== $status) {
+            $antes['status'] = $original->status ? 'Ativo' : 'Inativo';
+            $depois['status'] = $status ? 'Ativo' : 'Inativo';
+        }
+
         $sucesso = $this->viacaoService->update($id, $nome, $url, $cidade !== '' ? $cidade : null, $status);
 
-        // 2. Se o Service retornou TRUE, gravamos o log
-        if ($sucesso) {
-            $this->registroAtividadeService->registrar(
-                usuarioId: 1, // Camuflado
-                tabela: 'viacoes',
-                registroId: $id,
-                acao: 'EDITAR',
-                detalhes: "Atualizou dados da viação: $nome"
-            );
+        if ($sucesso && !empty($antes)) {
+            $jsonDetalhes = json_encode(['antes' => $antes, 'depois' => $depois], JSON_UNESCAPED_UNICODE);
+            $this->registroAtividadeService->registrar(1, 'viacoes', $id, 'EDITAR', $jsonDetalhes);
         }
 
         header('Location: /viacoes');
@@ -173,44 +187,29 @@ final class ViacaoController
 
     public function destroy(int $id): void
     {
-        // 1. Busca os dados ANTES de deletar (para ter o nome no log)
         $viacao = $this->viacaoService->find($id);
+        if ($viacao === null) return;
 
-        if ($viacao === null) {
-            http_response_code(404);
-            return;
+        $dadosFinais = json_encode([
+            'nome' => $viacao->nome,
+            'cidade' => $viacao->cidade,
+            'url' => $viacao->url,
+            'status' => $viacao->status ? 'Ativo' : 'Inativo'
+        ], JSON_UNESCAPED_UNICODE);
+
+        if ($this->viacaoService->delete($id)) {
+            $this->registroAtividadeService->registrar(1, 'viacoes', $id, 'EXCLUIR', $dadosFinais);
         }
 
-        $nomeViacao = $viacao->nome;
-
-        // 2. Executa a deleção
-        $excluiu = $this->viacaoService->delete($id);
-
-        // 3. Se deletou com sucesso, registra o log
-        if ($excluiu) {
-            $this->registroAtividadeService->registrar(
-                usuarioId: 1,
-                tabela: 'viacoes',
-                registroId: $id,
-                acao: 'EXCLUIR',
-                detalhes: "Removeu a viação: $nomeViacao"
-            );
-        }
-
-        View::flash('success', 'Viação removida com sucesso.');
-        View::redirect('/viacoes');
+        header('Location: /viacoes');
+        exit;
     }
 
     private function validate(string $nome): array
     {
         $errors = [];
-        if ($nome === '') {
-            $errors[] = 'O nome da Viação é obrigatório.';
-        }
-        if (strlen($nome) > 150) {
-            $errors[] = 'O nome da Viação deve ter no máximo 150 caracteres.';
-        }
+        if ($nome === '') $errors[] = 'O nome da Viação é obrigatório.';
+        if (strlen($nome) > 150) $errors[] = 'O nome da Viação deve ter no máximo 150 caracteres.';
         return $errors;
     }
 }
-//aqui houveram mudanças para camuflar a parte de login,ja que nao sera usado

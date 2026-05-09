@@ -1,45 +1,66 @@
 <?php
-
 declare(strict_types=1);
 
+/** @var list<\App\Models\RegistroAtividade> $historico */
 ?>
 <div class="title">
-<h1>
-    Histórico de Viações
-</h1>
+    <h1>Histórico de Viações</h1>
 </div>
+
 <body>
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Viação</th>
+        <th>ID Log</th>
+        <th>Usuário</th>
+        <th>Viação (ID)</th>
         <th>Ação</th>
-        <th>Data</th>
+        <th>Detalhes da Mudança</th> <th>Data</th>
     </tr>
     </thead>
 
     <tbody>
     <?php if (empty($historico)): ?>
         <tr>
-            <td colspan="4">Nenhum histórico encontrado.</td>
+            <td colspan="6">Nenhum histórico encontrado.</td>
         </tr>
     <?php else: ?>
         <?php foreach ($historico as $h): ?>
             <?php
+            // Ajustando as classes para bater com o seu CSS
             $classe = '';
-            if ($h['acao'] == 'Criada') $classe = 'ativo'; //comparação de igualdade e retorna t ou f
-            if ($h['acao'] == 'Deletado') $classe = 'botao-delete2';
-            if ($h['acao'] == 'Editado') $classe = 'botao-editar2';
+            if ($h->acao == 'CADASTRAR') $classe = 'ativo';
+            if ($h->acao == 'EXCLUIR') $classe = 'botao-delete2';
+            if ($h->acao == 'EDITAR') $classe = 'botao-editar2';
             ?>
             <tr>
-                <td class="tdindex"><?= $h['id'] ?></td>
-                <td class="tdindex"><?= $h['nome'] ?></td>
+                <td class="tdindex"><?= $h->id ?></td>
+                <td class="tdindex"><?= htmlspecialchars($h->nomeUsuario ?? 'Admin') ?></td>
+                <td class="tdindex"><?= $h->registroId ?></td>
                 <td class="tdindex">
-                    <span class="status-badge <?= $classe ?>"><?= $h['acao'] ?>
-                    </span>
+                    <span class="status-badge <?= $classe ?>"><?= $h->acao ?></span>
                 </td>
-                <td class="tdindex"><?= date('d/m/Y H:i',strtotime($h['data'])) ?></td>
+
+                <td class="tdindex" style="text-align: left; font-size: 0.85em;">
+                    <?php
+                    $detalhes = json_decode($h->detalhes ?? '', true);
+
+                    if (is_array($detalhes) && isset($detalhes['antes'])): ?>
+                        <?php foreach ($detalhes['depois'] as $campo => $valorNovo):
+                            $valorAntigo = $detalhes['antes'][$campo] ?? 'N/A'; ?>
+                            <div>
+                                <strong><?= ucfirst($campo) ?>:</strong>
+                                <span style="color:red; text-decoration:line-through;"><?= $valorAntigo ?></span>
+                                →
+                                <span style="color:green; font-weight:bold;"><?= $valorNovo ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <?= htmlspecialchars($h->detalhes ?? '') ?>
+                    <?php endif; ?>
+                </td>
+
+                <td class="tdindex"><?= date('d/m/Y H:i', strtotime($h->data)) ?></td>
             </tr>
         <?php endforeach; ?>
     <?php endif; ?>
