@@ -19,6 +19,11 @@ use App\Models\Viacao;
     </div>
 <?php else: ?>
 <br>
+<?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+    <div style="background: gold; color: black; padding: 10px; text-align: center;">
+        <strong>MODO ADMINISTRADOR ATIVO</strong>
+    </div>
+<?php endif; ?>
 <div class="container-content">
     <table>
         <thead>
@@ -59,12 +64,14 @@ use App\Models\Viacao;
                 <td><?= htmlspecialchars($brand->data_criacao ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
 
                 <td>
-                    <div class="div-btn" onclick= "clicar()" style="gap: 5px;">
-                        <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
+                    <div class="div-btn" onclick="clicar()" style="gap: 5px; display: flex; align-items: center;">
+                        <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+                            <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
 
-                        <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Remover esta marca?');">
-                            <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 12px; cursor: pointer;">Excluir</button>
-                        </form>
+                            <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Remover esta marca?');">
+                                <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 12px; cursor: pointer;">Excluir</button>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </td>
             </tr>

@@ -8,6 +8,11 @@ declare(strict_types=1);
 </div>
 
 <body>
+<?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+    <div style="background: gold; color: black; padding: 10px; text-align: center;">
+        <strong>MODO ADMINISTRADOR ATIVO</strong>
+    </div>
+<?php endif; ?>
 <table>
     <thead>
     <tr>
@@ -51,7 +56,7 @@ declare(strict_types=1);
                             <div>
                                 <strong><?= ucfirst($campo) ?>:</strong>
                                 <span style="color:red; text-decoration:line-through;"><?= $valorAntigo ?></span>
-                                →
+                                -
                                 <span style="color:green; font-weight:bold;"><?= $valorNovo ?></span>
                             </div>
                         <?php endforeach; ?>

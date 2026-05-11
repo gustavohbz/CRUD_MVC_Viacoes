@@ -1,73 +1,51 @@
 <?php
 
-
-declare(strict_types=1);
-
 namespace App\Services;
 
-use App\Models\Usuarios;
 use PDO;
 
-final class UsuariosService
+class UsuariosService
 {
     private PDO $pdo;
 
-    /** @param PDO|null $pdo Permite injetar a conexao em testes. */
-    public function __construct(?PDO $pdo = null)
+    public function __construct(PDO $pdo)
     {
-        $this->pdo = $pdo ?? \getPdo();
+        $this->pdo = $pdo;
     }
 
-    /** @return list<Usuarios> Retorna todas as RegistroAtividade, da mais nova para a mais antiga. */
-    public function all(): array
+    public function login(string $email, string $senha): bool
     {
-        $stmt = $this->pdo->query('SELECT * FROM usuarios ORDER BY id DESC');
-        $rows = $stmt->fetchAll();
+        $stmt = $this->pdo->prepare("SELECT * FROM usuarios_table WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
 
-        $registros = [];
-        foreach ($rows as $row) {
-            $registros[] = Usuarios::fromRow($row);
+        // Verifica se usuário existe e se a senha (hash) bate
+        if ($user && password_verify($senha, $user['senha'])) {
+            if (session_status() === PHP_SESSION_NONE) session_start();
+
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_nome'] = $user['nome'];
+            $_SESSION['user_nivel'] = (int)$user['nivel']; // O "pulo do gato" está aqui
+
+            return true;
+        }
+        return false;
+    }
+
+    public function rebaixarParaComum(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) session_start();
+        $_SESSION['user_nivel'] = 0; // Altera apenas a sessão, não o banco
+    }
+
+    public function virarAdmin(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
         }
 
-        return $registros;
-    }
-
-    /**
-     * GRAVAR: Salva a ação no banco (Item 4 da sua lista)
-     */
-    public function registrar(int $id,string $nome,string $email,string $senha,string $data_criacao,int $admin): bool
-    {
-        $sql = "INSERT INTO usuarios (id, nome, email,senha, data_criacao, admin) 
-                VALUES (:id,:nome,:email, :senha, :data_criacao, :admin)";
-
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            ':id' => $id,
-            ':nome' => $nome,
-            ':email' => $email,
-            ':senha' => $senha,
-            ':data_criacao' => $data_criacao,
-            ':admin' => $admin
-        ]);
-    }
-
-    /**
-     * BUSCAR/FILTRAR: Puxa o histórico do banco (Item 5 da sua lista)
-     * Graças ao INDEX que criamos no banco, essa busca será instantânea.
-     */
-    public function buscarPorRegistro(string $tabela, int $registroId): array
-    {
-        $sql = "SELECT * FROM registro_atividades 
-            WHERE tabela = :tabela AND registro_id = :registro_id 
-            ORDER BY data DESC"; // Ajustado para 'data'
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([
-            ':tabela' => $tabela,
-            ':registro_id' => $registroId
-        ]);
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        // Forçamos o nível 1 na sessão atual
+        $_SESSION['user_nivel'] = 1;
+        $_SESSION['user_nome'] = 'Admin Temporário';
     }
 }

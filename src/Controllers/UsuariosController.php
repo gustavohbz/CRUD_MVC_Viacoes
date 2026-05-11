@@ -1,39 +1,51 @@
 <?php
 
-
-declare(strict_types=1);
-
 namespace App\Controllers;
-// Isso diz ao PHP onde a classe "mora"
 
-use App\Models\Usuarios;
-
-// Importa o seu Model novo
 use App\Services\UsuariosService;
-use Exception;
 
 class UsuariosController
 {
-    private UsuariosService $logger;
+    private UsuariosService $service;
 
-    public function __construct(?Usuarios $logger = null)
+    // Ajustamos para o service ser opcional no construtor
+    public function __construct()
     {
-        // Certifique-se que getPdo() está acessível globalmente ou use o namespace dele
-        $this->logger = $logger ?? new Usuarios(getPdo());
+        // Tente usar a função que o seu projeto usa para pegar o PDO
+        $pdo = \getPdo();
+        $this->service = new \App\Services\UsuariosService($pdo);
     }
 
-    public function index(): void
+    /**
+     * Processa o formulário de login (POST /login)
+     */
+    public function login(): void
     {
-        try {
-            $historico = $this->logger->all();
-            $erro = false;
+        $email = $_POST['email'] ?? '';
+        $senha = $_POST['senha'] ?? '';
 
-            require __DIR__ . '/../views/logs/index.php';
-        } catch (\Throwable $e) {
-            $historico = [];
-            $erro = true;
-            $mensagemErro = $e->getMessage();
-            require __DIR__ . '/../views/logs/index.php';
+        if ($this->service->login($email, $senha)) {
+            header('Location: /viacoes');
+        } else {
+            // Se falhar, volta para o login com um aviso
+            header('Location: /login?erro=1');
         }
+        exit;
+    }
+
+    /**
+     * Altera o nível do admin para comum (GET /rebaixar-acesso)
+     */
+    public function rebaixar(): void
+    {
+        $this->service->rebaixarParaComum();
+        header('Location: /viacoes');
+        exit;
+    }
+    public function promover(): void
+    {
+        $this->service->virarAdmin();
+        header('Location: /viacoes');
+        exit;
     }
 }

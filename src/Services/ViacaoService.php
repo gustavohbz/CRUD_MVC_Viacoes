@@ -84,39 +84,38 @@ final class ViacaoService
         string $url,
         ?string $cidade,
         bool $status,
-        ?string $logo = null,
+        ?array $logo = null,
         bool $removerLogo = false
-    ): bool { // Ajustado para bool
-
-        $sql = 'UPDATE viacoes_table 
-            SET nome = :nome, url = :url, cidade = :cidade, status = :status';
+    ): bool {
+        $original = $this->find($id);
+        $nomeLogoParaBanco = $original ? $original->logo : null;
 
         if ($removerLogo) {
-            $sql .= ', logo = NULL';
-        } elseif ($logo !== null) {
-            $sql .= ', logo = :logo';
+            $nomeLogoParaBanco = null;
+        } elseif ($logo !== null && isset($logo['tmp_name']) && $logo['name'] !== '') {
+            $nomeLogoParaBanco = $this->uploadFile($logo);
         }
 
-        $sql .= ' WHERE id = :id';
+        $stmt = $this->pdo->prepare(
+            'UPDATE viacoes_table 
+                SET nome = :nome, url = :url, cidade = :cidade, status = :status, logo = :logo
+                WHERE id = :id'
+        );
 
-        $stmt = $this->pdo->prepare($sql);
-
-        $params = [
+        $sucesso = $stmt->execute([
             'id'     => $id,
             'nome'   => $nome,
             'url'    => $url,
             'cidade' => $cidade,
-            'status' => $status ? 1 : 0,
-        ];
+            'status' => $status ? 1 : 0, // Garante 1 ou 0 para o banco
+            'logo'   => $nomeLogoParaBanco
+        ]);
 
-        if (!$removerLogo && $logo !== null) {
-            $params['logo'] = $logo;
-        }
-
-        $sucesso = $stmt->execute($params);
-
+        // Ação corretiva: Se a query foi disparada com sucesso, gravamos o log.
+        // O log deve registrar o estado atual do checkbox para você ver no JSON.
         if ($sucesso) {
-            $this->logHistorico($nome, 'Editado');
+            $labelStatus = $status ? ' (Ativo)' : ' (Inativo)';
+            $this->logHistorico($nome . $labelStatus, 'Editado');
         }
 
         return $sucesso;
@@ -157,15 +156,21 @@ final class ViacaoService
 
     private function uploadFile(array $file): string
     {
-        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-        $nomenovo = uniqid() . '.' . $extension;
+        // Forçar extensão minúscula para evitar BO no Linux
+        $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+        // Hash MD5 + Uniqid para garantir que o nome seja único e seguro
+        $nomenovo = md5(uniqid((string)rand(), true)) . '.' . $extension;
+
+        // Ajuste de caminho: verifique se a pasta existe
         $path = __DIR__ . '/../public/uploads/' . $nomenovo;
 
-        move_uploaded_file($file['tmp_name'], $path);
+        if (move_uploaded_file($file['tmp_name'], $path)) {
+            return $nomenovo;
+        }
 
-        return $nomenovo;
+        return ''; // Caso o upload falhe
     }
-
     public function allAtivas(): array
     {
         $stmt = $this->pdo->query(

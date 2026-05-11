@@ -45,14 +45,26 @@ $flash = View::pullFlash();
         <a href="/viacoes" style=" color:white;text-decoration: none;">Index Viações</a>
     </div>
     <div class="btn-redirect">
-        <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
-    </div>
-    <div class="btn-redirect">
         <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico</a>
     </div>
     <div class="btn-redirect">
         <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
     </div>
+        <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+        <div class="btn-redirect">
+            <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
+        </div>
+        <div class="btn-redirect">
+            <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do Modo Admin</a>
+        </div>
+        <?php endif; ?>
+            <div class="btn-redirect">
+        <a href="/virar-admin" style="color: green;">Virar Admin</a>
+            </div>
+                <div class="btn-redirect">
+
+        <a href="/rebaixar-acesso" style="color: red;">Virar Usuario Comum</a>
+                </div>
     </nav>
     </div>
 </footer>

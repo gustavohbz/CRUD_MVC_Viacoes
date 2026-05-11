@@ -190,9 +190,49 @@ final class ViacaoController
         }
 
         // 5. Comparação para o Histórico (Diff)
-        $antes = []; $depois = [];
-        if ($original->nome !== $nome) { $antes['nome'] = $original->nome; $depois['nome'] = $nome; }
-        // ... (restante das comparações de url, cidade, status que você já tem)
+        // 5. Comparação para o Histórico (Diff Completo)
+        $antes = [];
+        $depois = [];
+
+        if ($original->nome !== $nome) {
+            $antes['nome'] = $original->nome;
+            $depois['nome'] = $nome;
+        }
+
+        if ($original->url !== $url) {
+            $antes['url'] = $original->url;
+            $depois['url'] = $url;
+        }
+
+        if ($original->cidade !== ($cidade !== '' ? $cidade : null)) {
+            $antes['cidade'] = $original->cidade;
+            $depois['cidade'] = $cidade !== '' ? $cidade : null;
+        }
+
+        if ((bool)$original->status !== $status) {
+            $antes['status'] = $original->status ? 'Ativo' : 'Inativo';
+            $depois['status'] = $status ? 'Ativo' : 'Inativo';
+        }
+
+        // 6. Persistência
+        $sucesso = $this->viacaoService->update($id, $nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
+
+        // Só registra no log se houve de fato alguma mudança nos arrays de diff
+        if ($sucesso && !empty($antes)) {
+            $jsonDetalhes = json_encode([
+                'antes' => $antes,
+                'depois' => $depois
+            ], JSON_UNESCAPED_UNICODE);
+
+            $this->registroAtividadeService->registrar(
+                usuarioId: 1,
+                tabela: 'viacoes',
+                registroId: $id,
+                nomeViacao: $original->nome,
+                acao: 'EDITAR',
+                detalhes: $jsonDetalhes
+            );
+        }
 
         // 6. Persistência
         // Passamos o $file. O Service deve ser inteligente: se $file for nulo, mantém a imagem velha.

@@ -23,6 +23,11 @@ declare(strict_types=1);
 
 <main class="container">
     <h1>Histórico de Alterações</h1>
+    <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+        <div style="background: gold; color: black; padding: 10px; text-align: center;">
+            <strong>MODO ADMINISTRADOR ATIVO</strong>
+        </div>
+    <?php endif; ?>
 
     <?php if ($erro): ?>
         <div class="alert alert-danger">
