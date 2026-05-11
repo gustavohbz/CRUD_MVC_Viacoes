@@ -68,7 +68,7 @@ use App\Models\Viacao;
                         <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
                             <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
 
-                            <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Remover esta marca?');">
+                            <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Excluir essa Viação?');">
                                 <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 12px; cursor: pointer;">Excluir</button>
                             </form>
                         <?php endif; ?>

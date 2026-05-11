@@ -9,10 +9,12 @@ declare(strict_types=1);
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <div class="title">
     <title>Histórico de Atividades</title>
+    </div>
     <link rel="stylesheet" href="/app_viacoes.css">
     <style>
-        /* Estilos rápidos para as setas e cores */
+        /* Estilos rápidos para as setas e cores do json */
         .diff-old { color: #d9534f; text-decoration: line-through; padding: 0 2px; }
         .diff-new { color: #28a745; font-weight: bold; padding: 0 2px; }
         .diff-arrow { color: #888; font-weight: bold; margin: 0 5px; }
@@ -21,8 +23,10 @@ declare(strict_types=1);
 </head>
 <body>
 
-<main class="container">
-    <h1>Histórico de Alterações</h1>
+<main class="container-content">
+    <div class="title">
+    <h1 style="font-size: 28px">Histórico de Alterações</h1>
+    </div>
     <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
         <div style="background: gold; color: black; padding: 10px; text-align: center;">
             <strong>MODO ADMINISTRADOR ATIVO</strong>
@@ -36,6 +40,7 @@ declare(strict_types=1);
     <?php elseif (empty($historico)): ?>
         <p>Nenhum registro encontrado para este item.</p>
     <?php else: ?>
+    <div class="container-content">
         <table class="table-logs">
             <thead>
             <tr>
@@ -89,6 +94,7 @@ declare(strict_types=1);
             </tbody>
         </table>
     <?php endif; ?>
+    </div>
 
     <div style="margin-top: 20px;">
         <a href="../viacoes" class="btn">Voltar para Home</a>

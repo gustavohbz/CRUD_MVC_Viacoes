@@ -79,7 +79,7 @@ final class ViacaoController
                 // Isso impede que um arquivo .php seja renomeado para .jpg e enviado.
                 $finfo = new \finfo(FILEINFO_MIME_TYPE);
                 $mimeType = $finfo->file($file['tmp_name']);
-                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp','image/svg'];
+                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp','image/svg+xml'];
 
                 if (!in_array($mimeType, $allowedTypes)) {
                     $errors[] = "Ké rakía o cába é?";
