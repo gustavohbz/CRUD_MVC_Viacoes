@@ -38,7 +38,8 @@ declare(strict_types=1);
                 <th>ID Log</th>
                 <th>Nome Usuário</th>
                 <th>Tabela</th>
-                <th>ID da Tabela</th>
+                <th>ID da Viação</th>
+                <th> Nome da Viação </th>
                 <th>Ação</th>
                 <th>Detalhes</th>
             </tr>
@@ -51,6 +52,7 @@ declare(strict_types=1);
                     <td><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
                     <td><?= htmlspecialchars($log->tabela) ?></td>
                     <td><?= $log->registroId ?></td>
+                    <td><?= $log->nome_viacoes ?></td>
                     <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
                     <td>
                         <?php

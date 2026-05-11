@@ -18,7 +18,7 @@ mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
 </div>
 <?php if ($errors !== []): ?>
     <div class="alert alert--danger">
-        <p><strong>Corrija os erros:</strong></p>
+        <p><strong>Não tá facil,boy,dê uma olhada nisso:</strong></p>
         <ul>
             <?php foreach ($errors as $error): ?>
                 <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
