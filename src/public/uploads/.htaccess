@@ -1,0 +1,15 @@
+# 1. Impede a execução de qualquer script nesta pasta
+Options -ExecCGI
+SetHandler default-handler
+
+# 2. Impede que o PHP processe arquivos aqui
+<FilesMatch "\.(php|php5|phtml|py|pl|sh)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 3. Força o navegador a tratar arquivos como imagem ou download, nunca execução
+ForceType application/octet-stream
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|svgxml)$">
+    ForceType image/*
+</FilesMatch>
