@@ -34,9 +34,11 @@ use App\Models\Viacao;
             <th>Cidade de Criação</th>
             <th>URL</th>
             <th>Status</th>
-            <th>Data de Alteração</th>
+            <th>Data de Alteração
             <th>Criada em</th>
-            <th>Ações</th>
+            <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+                <th>Ações</th>
+            <?php endif; ?>
         </tr>
         </thead>
         <tbody>
@@ -80,6 +82,3 @@ use App\Models\Viacao;
     </table>
 <?php endif; ?>
 </div>
-<a href="/logs">
-    Ver Histórico
-</a>

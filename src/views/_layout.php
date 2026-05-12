@@ -14,7 +14,7 @@ $flash = View::pullFlash();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'Viações', ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/styles/app.css">
 </head>
 <body>
 

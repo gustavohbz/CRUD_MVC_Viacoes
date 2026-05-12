@@ -79,7 +79,7 @@ final class ViacaoController
                 // Isso impede que um arquivo .php seja renomeado para .jpg e enviado.
                 $finfo = new \finfo(FILEINFO_MIME_TYPE);
                 $mimeType = $finfo->file($file['tmp_name']);
-                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp','image/svg+xml'];
+                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp','image/svg+xml','text/xml'];
 
                 if (!in_array($mimeType, $allowedTypes)) {
                     $errors[] = "Ké rakía o cába é?";
@@ -171,7 +171,6 @@ final class ViacaoController
                 // Cast para (string) remove o alerta de tipo incerto do editor
                 $mimeType = $finfo->file((string)$file['tmp_name']);
 
-                // Corrigido para image/svg+xml (o padrão correto)
                 $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
 
                 if (!in_array($mimeType, $allowedTypes)) {
@@ -189,7 +188,6 @@ final class ViacaoController
             return;
         }
 
-        // 5. Comparação para o Histórico (Diff)
         // 5. Comparação para o Histórico (Diff Completo)
         $antes = [];
         $depois = [];
@@ -229,23 +227,6 @@ final class ViacaoController
                 tabela: 'viacoes',
                 registroId: $id,
                 nomeViacao: $original->nome,
-                acao: 'EDITAR',
-                detalhes: $jsonDetalhes
-            );
-        }
-
-        // 6. Persistência
-        // Passamos o $file. O Service deve ser inteligente: se $file for nulo, mantém a imagem velha.
-        $sucesso = $this->viacaoService->update($id, $nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
-
-        if ($sucesso && !empty($antes)) {
-            $jsonDetalhes = json_encode(['antes' => $antes, 'depois' => $depois], JSON_UNESCAPED_UNICODE);
-
-            $this->registroAtividadeService->registrar(
-                usuarioId: 1,
-                tabela: 'viacoes',
-                registroId: $id,
-                nomeViacao: $original->nome, // Usamos o nome antigo para identificar o alvo da mudança
                 acao: 'EDITAR',
                 detalhes: $jsonDetalhes
             );

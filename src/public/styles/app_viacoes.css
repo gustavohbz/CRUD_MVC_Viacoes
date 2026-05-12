@@ -8,22 +8,26 @@ body {
     font-weight: bold;
     color: black;
 }
-nav{
-    background-color:  #234071;
+
+nav {
+    background-color: #234071;
     height: 60px;
     width: 100%;
-    text-align: center;
     display: flex;
     justify-content: center;
+    align-items: center;
     padding: 10px;
     font-size: 18px;
     text-decoration: none;
+    gap: 20px; /* Adiciona o espaço exato entre os links/botões */
 }
+
 .hover {
     background: #333;
     color: #fff;
     transform: scale(1.05);
 }
+
 .title {
     display: grid;
     background: #234071;
@@ -32,18 +36,19 @@ nav{
     align-content: center;
     color: snow;
     font-weight: bold;
-    padding: 20px 0;
-    gap: 15px;
+    padding: 30px 0; /* Padding equilibrado */
+    gap: 10px;
 }
 
 table {
     width: 100%;
     background: white;
     border-collapse: collapse;
+    margin: 0 auto; /* Centraliza a tabela */
 }
 
 th, td, .tdindex {
-    padding: 12px;
+    padding: 15px 12px; /* Padding vertical levemente maior */
     border-bottom: 3px solid #ddd;
     box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.1);
     text-align: center;
@@ -53,17 +58,19 @@ th, td, .tdindex {
 th {
     background-color: #0D2240;
     color: white;
-    padding: 10px 12px;
+    padding: 12px;
     font-size: 18px;
+    text-align: center;
 }
 
-
 .status-badge {
-    padding: 5px 12px;
+    padding: 6px 12px;
     border-radius: 6px;
     font-size: 14px;
     font-weight: bold;
-    display: inline-block;
+    display: inline-flex; /* Melhor para alinhar conteúdo interno */
+    justify-content: center;
+    align-items: center;
     min-width: 100px;
     text-align: center;
     box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
@@ -73,8 +80,7 @@ th {
 .status-badge.ativo { background-color: #00a82c; color: #ffffff; }
 .status-badge.inativo { background-color: #708090; color: white; }
 
-
-.botao-delete, .botao-delete2, .botao-editar, .botao-editar2, .btn-site, .btn-site2 {
+.botao-delete, .botao-delete2, .botao-editar, .botao-editar2, .btn-site, .btn-site2, .btn-redirect {
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 14px;
@@ -83,25 +89,41 @@ th {
     width: 110px;
     border: none;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2px;
 }
 
+/* Cores específicas - Garantindo que o laranja volte */
 .botao-delete, .botao-delete2 { background-color: #ff0000; color: whitesmoke; }
 .botao-editar, .botao-editar2 { background-color: #FF8C00; color: whitesmoke; border: 1px solid #c3e6cb; }
-.btn-site, .btn-site2 { background-color: #234071; color: whitesmoke; }
-.botao-delete-exclusao{
-    background-color: red;
-    color: white;
-    border-radius: 9px;
-    border:transparent;
-    font-weight: bold;
-}
-.div-do-exclusao{
-    display:grid;
-    justify-content: center;
-    height: 50px;
-    border-radius: 9px;
+.btn-site, .btn-site2, .btn-redirect { background-color: #234071; color: whitesmoke; }
+
+/* Ajuste específico para o botão de editar que está usando a classe redirect no seu HTML */
+.div-btn a[href*="edit"] {
+    background-color: #FF8C00 !important;
+    color: whitesmoke !important;
 }
 
+.botao-delete-exclusao {
+    background-color: red;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 9px;
+    border: transparent;
+    font-weight: bold;
+}
+
+.div-do-exclusao {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    margin: 5px auto;
+    border-radius: 9px;
+}
 
 .form {
     display: grid;
@@ -109,76 +131,27 @@ th {
     justify-items: center;
     align-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 30px; /* Mais espaço para o formulário respirar */
     text-align: center;
+    gap: 10px;
 }
 
 .botao-enviar {
     background: #FF8C00;
     color: white;
-    padding: 10px 20px;
+    padding: 12px 24px;
     border-radius: 6px;
     font-weight: bold;
     border: none;
     cursor: pointer;
     box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
 }
-
 
 .container-de-redirects, .container-de-redirects2 {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
 }
-
-.div-btn, .div-btn1, .div-btn2 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 6px;
-}
-
-.btn-redirect, .btn-redirect2, .botao-voltar-inicio {
-    justify-content: center;
-    background-color: #234071;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: bold;
-    border: none;
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-block;
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.botao-voltar-inicio {
-    justify-content: center;
-    text-align: center;
-    height: 40px;
-    width: 200px;
-    margin-top: 12px;
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-.container {
-    display: grid;
-    justify-content: center;
-    justify-items: center;
-}
-.container-do-title{
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    margin-top: 24px;
-}
-h1{
-    font-size:22px;
-}
-.img-qp{
-   margin-left:615px;
-}
-footer { background: #cccccc; }
+.img-qp { display: block; margin: 0 auto; }

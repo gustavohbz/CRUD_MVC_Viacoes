@@ -12,7 +12,7 @@ declare(strict_types=1);
     <div class="title">
     <title>Histórico de Atividades</title>
     </div>
-    <link rel="stylesheet" href="/app_viacoes.css">
+    <link rel="stylesheet" href="/styles/app_viacoes.css">
     <style>
         /* Estilos rápidos para as setas e cores do json */
         .diff-old { color: #d9534f; text-decoration: line-through; padding: 0 2px; }
@@ -56,15 +56,24 @@ declare(strict_types=1);
             </thead>
             <tbody>
             <?php foreach ($historico as $log): ?>
+                <?php
+                // Ajustando as classes para bater com o seu CSS
+                $classe = '';
+                if ($log->acao == 'CADASTRAR') $classe = 'ativo';
+                if ($log->acao == 'EXCLUIR') $classe = 'botao-delete2';
+                if ($log->acao == 'EDITAR') $classe = 'botao-editar2';
+                ?>
                 <tr>
-                    <td><?= date('d/m/Y H:i', strtotime($log->data)) ?></td>
-                    <td><?= $log->id ?></td>
-                    <td><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
-                    <td><?= htmlspecialchars($log->tabela) ?></td>
-                    <td><?= $log->registroId ?></td>
-                    <td><?= $log->nome_viacoes ?></td>
-                    <td><strong><?= htmlspecialchars($log->acao) ?></strong></td>
-                    <td>
+                    <td class="tdindex"><?= date('d/m/Y H:i', strtotime($log->data)) ?></td>
+                    <td class="tdindex"><?= $log->id ?></td>
+                    <td class="tdindex"><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
+                    <td class="tdindex"><?= htmlspecialchars($log->tabela) ?></td>
+                    <td class="tdindex"><?= $log->registroId ?></td>
+                    <td class="tdindex"><?= $log->nome_viacoes ?></td>
+                    <td class="tdindex">
+                        <span class="status-badge <?= $classe ?>"><?= $log->acao ?></span>
+                    </td>
+                    <td class="tdindex">
                         <?php
                         $detalhes = json_decode($log->detalhes ?? '', true);
 
@@ -82,7 +91,7 @@ declare(strict_types=1);
 
                         <?php // Caso seja uma EXCLUSÃO ou outro JSON simples
                         elseif (is_array($detalhes)): ?>
-                            <small><?= htmlspecialchars(json_encode($detalhes, JSON_UNESCAPED_UNICODE)) ?></small>
+                            <small><?= htmlspecialchars(json_encode($detalhes,JSON_UNESCAPED_UNICODE)) ?></small>
 
                         <?php // Caso seja apenas texto (CADASTRAR)
                         else: ?>
@@ -96,7 +105,7 @@ declare(strict_types=1);
     <?php endif; ?>
     </div>
 
-    <div style="margin-top: 20px;">
+    <div class="btn-redirect" style="margin-top: 20px;">
         <a href="../viacoes" class="btn">Voltar para Home</a>
     </div>
 </main>

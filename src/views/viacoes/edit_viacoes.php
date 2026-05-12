@@ -10,16 +10,21 @@ use App\Models\Viacao;
 
 ?>
 <link rel="icon" type="image" href="../media/favicon.ico">
-<link rel="stylesheet" href="/app_viacoes.css"> <!-- aqui é o direcionamento que antes
+<link rel="stylesheet" href="/styles/app_viacoes.css"> <!-- aqui é o direcionamento que antes
 estava no layout que receberia um valor nulo e carregaria o layout da task raiisa,
 mas como eu coloquei algo ele carrega o meu app_viacoes.css-->
+<div class="title">
+    <div class="img-qp">
+        <img src="/media/logo_nova_grande.png"
+    </div>
+</div>
 <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-    <div style="background: gold; color: black; padding: 10px; text-align: center;">
+    <div style="background: gold; color: black; padding: 10px; text-align: center; width: 100%">
         <strong>MODO ADMINISTRADOR ATIVO</strong>
     </div>
 <?php endif; ?>
 <div class="title">
-    <h1>Editar Viação #<?= (string)$marca->nome ?></h1>
+    <h1>Editar Viação: <?= $marca->nome ?></h1>
 </div>
 <?php if ($errors !== []): ?>
     <div class="alert alert--danger">

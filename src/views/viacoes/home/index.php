@@ -16,7 +16,7 @@ use App\Models\Viacao;
 <head>
     <meta charset="UTF-8">
     <title>Quero Passagem: Passagem sem sair de casa</title>
-    <link rel="stylesheet" href="lp.css">
+    <link rel="stylesheet" href="/styles/lp.css">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.2.0/css/line.css">
     <link rel="icon" type="image" href="../media/favicon.ico">
     <!--tive que usar esse link para que alguns icones do container cinza funcionassem !-->

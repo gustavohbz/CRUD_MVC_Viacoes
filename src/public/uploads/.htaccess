@@ -10,6 +10,11 @@ SetHandler default-handler
 
 # 3. Força o navegador a tratar arquivos como imagem ou download, nunca execução
 ForceType application/octet-stream
-<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|svgxml)$">
-    ForceType image/*
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    ForceType image/auto
+</FilesMatch>
+
+# O ajuste principal para o SVG funcionar no seu modelo:
+<FilesMatch "\.(svg|svgz)$">
+    ForceType image/svg+xml
 </FilesMatch>

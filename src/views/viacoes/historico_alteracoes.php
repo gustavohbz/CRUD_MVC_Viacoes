@@ -4,8 +4,11 @@ declare(strict_types=1);
 /** @var list<\App\Models\RegistroAtividade> $historico */
 ?>
 <div class="title">
-    <h1>Histórico de Viações</h1>
+    <div class="img-qp">
+        <img src="/media/logo_nova_grande.png"
+    </div>
 </div>
+<link rel="stylesheet" href="/styles/app_viacoes.css">
 
 <body>
 <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
