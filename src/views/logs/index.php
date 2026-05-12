@@ -10,7 +10,9 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <div class="title">
-    <title>Histórico de Atividades</title>
+        <div class="img-qp">
+            <img src="/media/logo_nova_grande.png"
+        </div>
     </div>
     <link rel="stylesheet" href="/styles/app_viacoes.css">
     <style>
@@ -24,9 +26,7 @@ declare(strict_types=1);
 <body>
 
 <main class="container-content">
-    <div class="title">
-    <h1 style="font-size: 28px">Histórico de Alterações</h1>
-    </div>
+
     <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
         <div style="background: gold; color: black; padding: 10px; text-align: center;">
             <strong>MODO ADMINISTRADOR ATIVO</strong>
@@ -104,11 +104,47 @@ declare(strict_types=1);
         </table>
     <?php endif; ?>
     </div>
-
-    <div class="btn-redirect" style="margin-top: 20px;">
-        <a href="../viacoes" class="btn">Voltar para Home</a>
-    </div>
 </main>
 
 </body>
+<footer>
+    <div class="container-do-nav">
+        <nav>
+            <div class="btn-redirect">
+                <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/viacoes" style=" color:white;text-decoration: none;">Index Viações</a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(CRUD)</a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/logs" style=" color:white;text-decoration: none;">Historico(Join)
+                </a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
+            </div>
+            <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+                <div class="btn-redirect">
+                    <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do
+                        Modo Admin</a>
+                </div>
+            <?php endif; ?>
+            <div class="btn-redirect">
+                <a href="/virar-admin" style="color: yellow;">Virar Admin</a>
+            </div>
+            <div class="btn-redirect">
+                <a href="/rebaixar-acesso" style="color: slategrey;">Virar Usuario Comum</a>
+            </div>
+        </nav>
+    </div>
+</footer>
 </html>

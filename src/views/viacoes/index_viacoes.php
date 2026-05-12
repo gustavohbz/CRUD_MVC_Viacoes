@@ -35,7 +35,7 @@ use App\Models\Viacao;
             <th>URL</th>
             <th>Status</th>
             <th>Data de Alteração
-            <th>Criada em</th>
+            <th>Data de Criação</th>
             <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
                 <th>Ações</th>
             <?php endif; ?>
@@ -68,10 +68,10 @@ use App\Models\Viacao;
                 <td>
                     <div class="div-btn" onclick="clicar()" style="gap: 5px; display: flex; align-items: center;">
                         <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-                            <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 12px;">Editar</a>
+                            <a href="/viacoes/<?= (int) $brand->id ?>/edit" class="btn-redirect" style="padding: 5px 10px; font-size: 14px;width: 100px;">Editar</a>
 
                             <form method="post" action="/viacoes/<?= (int) $brand->id ?>/delete" style="display:inline;" onsubmit="return confirm('Excluir essa Viação?');">
-                                <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 12px; cursor: pointer;">Excluir</button>
+                                <button type="submit" class="botao-delete-exclusao" style="padding: 5px 10px; font-size: 14px; cursor: pointer; width: 100px;">Excluir</button>
                             </form>
                         <?php endif; ?>
                     </div>
