@@ -18,7 +18,7 @@ final class RegistroAtividadeService
 
     public function all(): array
     {
-        // Note que aqui o SQL agora busca também a coluna nome_viacao
+
         $sql = "SELECT r.*, u.nome AS nome_usuario 
                 FROM registro_atividades r
                 LEFT JOIN usuarios u ON r.usuario_id = u.id
@@ -48,14 +48,14 @@ final class RegistroAtividadeService
         string $acao,
         ?string $detalhes = null
     ): bool {
-        // Ajustado para bater com o nome da coluna no banco: nome_viacao
+
         $sql = "INSERT INTO registro_atividades (registro_id, usuario_id, tabela,nome_viacoes, acao, detalhes, data) 
                 VALUES (:registro_id, :usuario_id, :tabela,:nome_viacoes, :acao, :detalhes, NOW())";
 
         $stmt = $this->pdo->prepare($sql);
 
         return $stmt->execute([
-            ':registro_id' => $registroId, // A ponte termina aqui.
+            ':registro_id' => $registroId,
             ':usuario_id'  => $usuarioId,
             ':tabela'      => $tabela,
             ':nome_viacoes'        => $nomeViacao,

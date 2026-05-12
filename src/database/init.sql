@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS viacoes
     status         TINYINT      NOT NULL DEFAULT 0,
     data_criacao   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     data_alteracao DATETIME     NULL     DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb COLLATE = utf8mb4_unicode_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS registro_atividades (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -44,6 +44,6 @@ VALUES ('Viacao de teste', null, 'https://google.com.br', 'Curitibinhas', 1),
        ('Viacao de teste3', null, 'https://google.com.br', 'Curitibinhas', 1);
 
 INSERT INTO registro_atividades (id,usuario_id,tabela,registro_id, acao,data_hora)
-VALUES (1, 1, 'Editado'),
-       (2, 1, 'Cadastrado'),
-       (3, 1, 'Deletado');
+VALUES (1, 1, 'viacoes',1,'CRIADA',NOW()),
+       (2, 1, 'viacoes',2,'EDITADO',NOW()),
+       (3, 1, 'viacoes',3,'DELETADO',NOW())
