@@ -67,7 +67,7 @@ declare(strict_types=1);
                             <?= htmlspecialchars($h->detalhes ?? '') ?>
                         <?php endif; ?>
                     </td>
-                    <td class="tdindex"><?= date('d/m/Y H:i', strtotime($h->data)) ?></td>
+                    <td class="tdindex"><?= htmlspecialchars($h->data) ?></td>
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>

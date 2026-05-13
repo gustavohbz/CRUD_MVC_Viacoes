@@ -4,7 +4,7 @@ declare(strict_types=1);
 /** @var list<string> $errors */
 /** @var array{nome: string, url: string, cidade: string, status: bool} $old */
 ?>
-<link rel="stylesheet" href="/app_viacoes.css">
+<link rel="stylesheet" href="/styles/app_viacoes.css">
 <div class="title">
     <h1 class="title">Criar Nova Viação</h1>
 </div>

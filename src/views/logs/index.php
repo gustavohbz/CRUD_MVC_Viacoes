@@ -9,14 +9,14 @@ declare(strict_types=1);
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <title>Histórico de Logs</title>
     <div class="title">
         <div class="img-qp">
-            <img src="/media/logo_nova_grande.png"
+            <img src="/media/logo_nova_grande.png" alt="Logo">
         </div>
     </div>
     <link rel="stylesheet" href="/styles/app_viacoes.css">
     <style>
-        /* Estilos rápidos para as setas e cores do json */
         .diff-old { color: #d9534f; text-decoration: line-through; padding: 0 2px; }
         .diff-new { color: #28a745; font-weight: bold; padding: 0 2px; }
         .diff-arrow { color: #888; font-weight: bold; margin: 0 5px; }
@@ -38,75 +38,73 @@ declare(strict_types=1);
             <?= htmlspecialchars($mensagemErro ?? 'Erro ao carregar o histórico.') ?>
         </div>
     <?php elseif (empty($historico)): ?>
-        <p>Nenhum registro encontrado para este item.</p>
+        <p style="text-align: center; padding: 20px;">Nenhum registro encontrado para este item.</p>
     <?php else: ?>
-    <div class="container-content">
-        <table class="table-logs">
-            <thead>
-            <tr>
-                <th>Data/Hora</th>
-                <th>ID Log</th>
-                <th>Nome Usuário</th>
-                <th>Tabela</th>
-                <th>ID da Viação</th>
-                <th> Nome da Viação </th>
-                <th>Ação</th>
-                <th>Detalhes</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($historico as $log): ?>
-                <?php
-                // Ajustando as classes para bater com o seu CSS
-                $classe = '';
-                if ($log->acao == 'CADASTRAR') $classe = 'ativo';
-                if ($log->acao == 'EXCLUIR') $classe = 'botao-delete2';
-                if ($log->acao == 'EDITAR') $classe = 'botao-editar2';
-                ?>
+        <div class="container-content">
+            <table class="table-logs">
+                <thead>
                 <tr>
-                    <td class="tdindex"><?= date('d/m/Y H:i', strtotime($log->data)) ?></td>
-                    <td class="tdindex"><?= $log->id ?></td>
-                    <td class="tdindex"><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
-                    <td class="tdindex"><?= htmlspecialchars($log->tabela) ?></td>
-                    <td class="tdindex"><?= $log->registroId ?></td>
-                    <td class="tdindex"><?= $log->nome_viacoes ?></td>
-                    <td class="tdindex">
-                        <span class="status-badge <?= $classe ?>"><?= $log->acao ?></span>
-                    </td>
-                    <td class="tdindex">
-                        <?php
-                        $detalhes = json_decode($log->detalhes ?? '', true);
-
-                        // Caso seja uma EDIÇÃO com o formato antes/depois
-                        if (is_array($detalhes) && isset($detalhes['antes'], $detalhes['depois'])): ?>
-                            <?php foreach ($detalhes['depois'] as $campo => $valorNovo):
-                                $valorAntigo = $detalhes['antes'][$campo] ?? 'N/A'; ?>
-                                <span class="log-item">
-                                <strong><?= ucfirst($campo) ?>:</strong>
-                                <span class="diff-old"><?= htmlspecialchars((string)$valorAntigo) ?></span>
-                                <span class="diff-arrow">&rarr;</span>
-                                <span class="diff-new"><?= htmlspecialchars((string)$valorNovo) ?></span>
-                            </span>
-                            <?php endforeach; ?>
-
-                        <?php // Caso seja uma EXCLUSÃO ou outro JSON simples
-                        elseif (is_array($detalhes)): ?>
-                            <small><?= htmlspecialchars(json_encode($detalhes,JSON_UNESCAPED_UNICODE)) ?></small>
-
-                        <?php // Caso seja apenas texto (CADASTRAR)
-                        else: ?>
-                            <?= htmlspecialchars($log->detalhes ?? '') ?>
-                        <?php endif; ?>
-                    </td>
+                    <th>Data/Hora</th>
+                    <th>ID Log</th>
+                    <th>Nome Usuário</th>
+                    <th>Tabela</th>
+                    <th>ID da Viação</th>
+                    <th> Nome da Viação </th>
+                    <th>Ação</th>
+                    <th>Detalhes</th>
                 </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                <?php foreach ($historico as $log): ?>
+                    <?php
+                    $classe = '';
+                    if ($log->acao == 'CADASTRAR') $classe = 'ativo';
+                    if ($log->acao == 'EXCLUIR') $classe = 'botao-delete2';
+                    if ($log->acao == 'EDITAR') $classe = 'botao-editar2';
+                    ?>
+                    <tr>
+                        <!-- AJUSTE AQUI: O Model já entrega a data pronta -->
+                        <td class="tdindex"><?= htmlspecialchars($log->data) ?></td>
+
+                        <td class="tdindex"><?= $log->id ?></td>
+                        <td class="tdindex"><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
+                        <td class="tdindex"><?= htmlspecialchars($log->tabela) ?></td>
+                        <td class="tdindex"><?= $log->registroId ?></td>
+                        <td class="tdindex"><?= htmlspecialchars($log->nome_viacoes ?? '---') ?></td>
+                        <td class="tdindex">
+                            <span class="status-badge <?= $classe ?>"><?= $log->acao ?></span>
+                        </td>
+                        <td class="tdindex">
+                            <?php
+                            $detalhes = json_decode($log->detalhes ?? '', true);
+
+                            if (is_array($detalhes) && isset($detalhes['antes'], $detalhes['depois'])): ?>
+                                <?php foreach ($detalhes['depois'] as $campo => $valorNovo):
+                                    $valorAntigo = $detalhes['antes'][$campo] ?? 'N/A'; ?>
+                                    <span class="log-item">
+                                    <strong><?= ucfirst($campo) ?>:</strong>
+                                    <span class="diff-old"><?= htmlspecialchars((string)$valorAntigo) ?></span>
+                                    <span class="diff-arrow">&rarr;</span>
+                                    <span class="diff-new"><?= htmlspecialchars((string)$valorNovo) ?></span>
+                                </span>
+                                <?php endforeach; ?>
+
+                            <?php elseif (is_array($detalhes)): ?>
+                                <small><?= htmlspecialchars(json_encode($detalhes, JSON_UNESCAPED_UNICODE)) ?></small>
+
+                            <?php else: ?>
+                                <?= htmlspecialchars($log->detalhes ?? '') ?>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     <?php endif; ?>
-    </div>
+
 </main>
 
-</body>
 <footer>
     <div class="container-do-nav">
         <nav>
@@ -123,8 +121,7 @@ declare(strict_types=1);
                 <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(CRUD)</a>
             </div>
             <div class="btn-redirect">
-                <a href="/logs" style=" color:white;text-decoration: none;">Historico(Join)
-                </a>
+                <a href="/logs" style=" color:white;text-decoration: none;">Historico(Join)</a>
             </div>
             <div class="btn-redirect">
                 <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
@@ -134,17 +131,17 @@ declare(strict_types=1);
                     <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
                 </div>
                 <div class="btn-redirect">
-                    <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do
-                        Modo Admin</a>
+                    <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do Modo Admin</a>
                 </div>
             <?php endif; ?>
             <div class="btn-redirect">
-                <a href="/virar-admin" style="color: yellow;">Virar Admin</a>
+                <a href="/virar-admin" style="color: yellow; text-decoration: none;">Virar Admin</a>
             </div>
             <div class="btn-redirect">
-                <a href="/rebaixar-acesso" style="color: slategrey;">Virar Usuario Comum</a>
+                <a href="/rebaixar-acesso" style="color: slategrey; text-decoration: none;">Virar Usuario Comum</a>
             </div>
         </nav>
     </div>
 </footer>
+</body>
 </html>
