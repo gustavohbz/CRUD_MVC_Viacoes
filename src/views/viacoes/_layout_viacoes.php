@@ -34,41 +34,69 @@ $flash = View::pullFlash();
 </body>
 <footer>
     <div class="container-do-nav">
-        <nav>
-            <div class="btn-redirect">
-                <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/viacoes" style=" color:white;text-decoration: none;">Index Viações</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(CRUD)</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/logs" style=" color:white;text-decoration: none;">Historico(Join)
-                </a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
-            </div>
-            <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-                <div class="btn-redirect">
-                    <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
+        <nav class="container-organizacao">
+
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a style="margin-bottom: 14px;">Tasks App Main</a>
                 </div>
                 <div class="btn-redirect">
-                    <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do
-                        Modo Admin</a>
+                    <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
                 </div>
-            <?php endif; ?>
-            <div class="btn-redirect">
-                <a href="/virar-admin" style="color: yellow;">Virar Admin</a>
+                <div class="btn-redirect">
+                    <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
+                </div>
             </div>
-            <div class="btn-redirect">
-                <a href="/rebaixar-acesso" style="color: slategrey;">Virar Usuario Comum</a>
+
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a>Tabela Viações App</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/viacoes" style=" color:white;text-decoration: none;">Tabela Home</a>
+                </div>
+
             </div>
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a>Históricos</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(Simples)</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/logs" style=" color:white;text-decoration: none;">Histórico(Join)
+                    </a>
+                </div>
+            </div>
+
+            <div class="quadro-organização">
+                <a class="title-do-quadro">Redirecionamento à Página QP</a>
+                <div class="btn-redirect">
+                    <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
+                </div>
+            </div>
+            <div class="quadro-organização">
+                <a>Níveis de Acesso</a>
+                <div class="btn-redirect">
+                    <a href="/virar-admin" style="color: yellow;">Admin</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/rebaixar-acesso" style="color: slategrey;">Usuario Comum</a>
+                </div>
+            </div>
+                <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+            <div class="quadro-organização">
+                    <div class="btn-redirect">
+                        <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
+                    </div>
+                    <div class="btn-redirect">
+                        <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair
+                            do
+                            Modo Admin</a>
+                    </div>
+            </div>
+                <?php endif; ?>
         </nav>
     </div>
 </footer>

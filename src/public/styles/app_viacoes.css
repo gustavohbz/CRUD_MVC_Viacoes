@@ -82,7 +82,7 @@ th {
 .status-badge.ativo { background-color: #00a82c; color: #ffffff; }
 .status-badge.inativo { background-color: #708090; color: white; }
 
-.botao-delete, .botao-delete2, .botao-editar, .botao-editar2, .btn-site, .btn-site2, .btn-redirect {
+.botao-delete, .botao-delete2, .botao-editar, .botao-editar2, .btn-site, .btn-site2{
     padding: 5px 12px;
     border-radius: 8px;
     font-size: 14px;
@@ -152,9 +152,48 @@ th {
 }
 
 .container-de-redirects, .container-de-redirects2 {
-    display: flex;
+    display: grid;
     flex-direction: row;
     align-items: center;
     justify-content: center;
 }
-.img-qp { display: block; margin: 0 auto; }
+.img-qp { display: block; margin: 0 auto;
+}
+
+.container-organizacao{
+    display:flex;
+    height: 100%;
+}
+.quadro-organização{
+    color: white;
+    padding: 10px;
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    background-color: #0D2240;
+    width: 280px;
+    height: 200px;
+    align-items: center;
+    align-content: center;
+    border-radius: 10px;
+}
+.title-do-quadro{
+    margin-top: 10px;
+    margin-bottom: 22px;
+}
+.btn-redirect{
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    width: 110px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2px;
+    height: 50px;
+}

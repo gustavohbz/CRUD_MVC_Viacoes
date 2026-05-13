@@ -45,11 +45,11 @@ declare(strict_types=1);
                 <thead>
                 <tr>
                     <th>Data/Hora</th>
-                    <th>ID Log</th>
                     <th>Nome Usuário</th>
+                    <th>ID Log</th>
                     <th>Tabela</th>
-                    <th>ID da Viação</th>
-                    <th> Nome da Viação </th>
+                    <th>ID Viação</th>
+                    <th>Nome Viação</th>
                     <th>Ação</th>
                     <th>Detalhes</th>
                 </tr>
@@ -63,11 +63,9 @@ declare(strict_types=1);
                     if ($log->acao == 'EDITAR') $classe = 'botao-editar2';
                     ?>
                     <tr>
-                        <!-- AJUSTE AQUI: O Model já entrega a data pronta -->
                         <td class="tdindex"><?= htmlspecialchars($log->data) ?></td>
-
-                        <td class="tdindex"><?= $log->id ?></td>
                         <td class="tdindex"><?= htmlspecialchars($log->nomeUsuario ?? 'Sistema') ?></td>
+                        <td class="tdindex"><?= $log->id ?></td>
                         <td class="tdindex"><?= htmlspecialchars($log->tabela) ?></td>
                         <td class="tdindex"><?= $log->registroId ?></td>
                         <td class="tdindex"><?= htmlspecialchars($log->nome_viacoes ?? '---') ?></td>

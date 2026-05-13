@@ -5,7 +5,7 @@ declare(strict_types=1);
 ?>
 <div class="title">
     <div class="img-qp">
-        <img src="/media/logo_nova_grande.png"
+        <img src="/media/logo_nova_grande.png">
     </div>
 </div>
 <link rel="stylesheet" href="/styles/app_viacoes.css">
@@ -20,12 +20,12 @@ declare(strict_types=1);
     <table>
         <thead>
         <tr>
-            <th>ID Log</th>
+            <th>Data</th>
             <th>Usuário</th>
+            <th>ID Log</th>
             <th>Viação (ID)</th>
             <th>Ação</th>
-            <th>Detalhes da Mudança</th>
-            <th>Data</th>
+            <th>Detalhes</th>
         </tr>
         </thead>
 
@@ -43,13 +43,14 @@ declare(strict_types=1);
                 if ($h->acao == 'EDITAR') $classe = 'botao-editar2';
                 ?>
                 <tr>
-                    <td class="tdindex"><?= $h->id ?></td>
+                    <td class="tdindex"><?= htmlspecialchars($h->data) ?></td>
                     <td class="tdindex"><?= htmlspecialchars($h->nomeUsuario ?? 'Admin') ?></td>
+                    <td class="tdindex"><?= $h->id ?></td>
                     <td class="tdindex"><?= $h->registroId ?></td>
                     <td class="tdindex">
                         <span class="status-badge <?= $classe ?>"><?= $h->acao ?></span>
                     </td>
-                    <td class="tdindex" style="text-align: left; font-size: 0.85em;">
+                    <td class="tdindex" style="text-align: center; font-size: 0.85em;">
                         <?php
                         $detalhes = json_decode($h->detalhes ?? '', true);
 
@@ -59,7 +60,7 @@ declare(strict_types=1);
                                 <div>
                                     <strong><?= ucfirst($campo) ?>:</strong>
                                     <span style="color:red; text-decoration:line-through;"><?= $valorAntigo ?></span>
-                                    -
+                                    ->
                                     <span style="color:green; font-weight:bold;"><?= $valorNovo ?></span>
                                 </div>
                             <?php endforeach; ?>
@@ -67,7 +68,6 @@ declare(strict_types=1);
                             <?= htmlspecialchars($h->detalhes ?? '') ?>
                         <?php endif; ?>
                     </td>
-                    <td class="tdindex"><?= htmlspecialchars($h->data) ?></td>
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>
