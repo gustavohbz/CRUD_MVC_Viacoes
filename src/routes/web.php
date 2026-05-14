@@ -31,6 +31,6 @@ $router->post('/viacoes/{id}/delete', [ViacaoController::class, 'destroy']);
 $router->get('/logs', [\App\Controllers\RegistroAtividadeController::class, 'index']);
 
 // Autenticação e Nível de Acesso
-$router->post('/login', [UsuariosController::class, 'login']);
+$router->post('/login-do-botao', [UsuariosController::class, 'login']);
 $router->get('/rebaixar-acesso', [UsuariosController::class, 'rebaixar']);
 $router->get('/virar-admin', [UsuariosController::class, 'promover']); // Usando o Controller
