@@ -48,7 +48,9 @@ use App\Models\Viacao;
         <div style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
             <span>Olá! Para acessar as funções do sistema, por favor,
                 <a href="/login" style="font-weight: bold; color: white; text-decoration: underline;">clique aqui</a> para fazer o login.
+                E por favor não tente editar uma viação<a href = "/viacoes/106/edit"> clicando aqui</a>
             </span>
+
         </div>
     </div>
 <?php endif; ?>
@@ -96,10 +98,11 @@ use App\Models\Viacao;
 
                 <td>
                     <div class="div-btn" onclick="clicar()" style="gap: 5px; display: flex; align-items: center;">
-                        <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+                        <?php if (isset($_SESSION['user_nivel']) && in_array($_SESSION['user_nivel'], [0, 1])): ?>
                             <a href="/viacoes/<?= (int)$brand->id ?>/edit" class="botao-editar"
                                style="padding: 5px 10px; font-size: 14px;width: 100px;">Editar</a>
-
+                        <?php endif; ?>
+ <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
                             <form method="post" action="/viacoes/<?= (int)$brand->id ?>/delete" style="display:inline;"
                                   onsubmit="return confirm('Excluir essa Viação?');">
                                 <button type="submit" class="botao-delete-exclusao"

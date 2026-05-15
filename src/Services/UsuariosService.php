@@ -31,21 +31,4 @@ class UsuariosService
         }
         return false;
     }
-
-    public function rebaixarParaComum(): void
-    {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        $_SESSION['user_nivel'] = 0; // Altera apenas a sessão, não o banco
-    }
-
-    public function virarAdmin(): void
-    {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
-        // Forçamos o nível 1 na sessão atual
-        $_SESSION['user_nivel'] = 1;
-        $_SESSION['user_nome'] = 'Admin Temporário';
-    }
 }

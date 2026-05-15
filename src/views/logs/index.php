@@ -128,16 +128,7 @@ declare(strict_types=1);
                 <div class="btn-redirect">
                     <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
                 </div>
-                <div class="btn-redirect">
-                    <a href="/rebaixar-acesso" style=" color:white;text-decoration: none;" class="btn-danger">Sair do Modo Admin</a>
-                </div>
             <?php endif; ?>
-            <div class="btn-redirect">
-                <a href="/virar-admin" style="color: yellow; text-decoration: none;">Virar Admin</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/rebaixar-acesso" style="color: slategrey; text-decoration: none;">Virar Usuario Comum</a>
-            </div>
         </nav>
     </div>
 </footer>

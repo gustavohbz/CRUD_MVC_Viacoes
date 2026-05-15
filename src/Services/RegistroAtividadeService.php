@@ -18,7 +18,6 @@ final class RegistroAtividadeService
 
     public function all(): array
     {
-
         $sql = "SELECT r.*, u.nome AS nome_usuario 
                 FROM registro_atividades r
                 LEFT JOIN usuarios u ON r.usuario_id = u.id
@@ -30,7 +29,8 @@ final class RegistroAtividadeService
         $registros = [];
         foreach ($rows as $row) {
             $obj = RegistroAtividade::fromRow($row);
-            $obj->nomeUsuario = $row['nome_usuario'] ?? 'Admin';
+            // CORRIGIDO: Mudado de 'Admin' para 'Sistema' ou 'Desconhecido'
+            $obj->nomeUsuario = $row['nome_usuario'] ?? 'Sistema';
             $registros[] = $obj;
         }
 
