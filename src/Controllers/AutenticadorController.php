@@ -16,6 +16,13 @@ class AutenticadorController
 
     public function autenticador()
     {
+        // Pega a URL atual da requisição
+        $uri = $_SERVER['REQUEST_URI'] ?? '';
+
+        // Se a URL contiver 'usuario-nao-cadastrado', a variável vira true
+        $precisaLogarAviso = str_contains($uri, 'usuario-nao-cadastrado');
+
+        // Carrega a view. A variável $precisaLogarAviso vai junto para o login.php
         require_once __DIR__ . '/../views/login/login.php';
     }
 

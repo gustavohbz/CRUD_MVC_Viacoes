@@ -67,9 +67,7 @@ use App\Models\Viacao;
             <th>Status</th>
             <th>Data de Alteração
             <th>Data de Criação</th>
-            <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
                 <th>Ações</th>
-            <?php endif; ?>
         </tr>
         </thead>
         <tbody>

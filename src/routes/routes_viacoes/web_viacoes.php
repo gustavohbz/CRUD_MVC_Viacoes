@@ -16,8 +16,10 @@ $router->get('/home', [HomeController::class, 'index']);
 $router->get('/viacoes', [ViacaoController::class, 'index']);
 
 $router->get('/login', [AutenticadorController::class, 'autenticador']);
-$router->post('/login', [AutenticadorController::class, 'login']);
+$router->get('/usuario-nao-cadastrado', [AutenticadorController::class, 'autenticador']);
 $router->get('/logout', [AutenticadorController::class, 'logout']);
+
+$router->post('/login', [AutenticadorController::class, 'login']);
 
 $router->get('/viacoes/create', [ViacaoController::class, 'create']);
 $router->post('/viacoes', [ViacaoController::class, 'store']);

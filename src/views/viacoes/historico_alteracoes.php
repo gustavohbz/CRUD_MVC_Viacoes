@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Adicione isso no topo do index.php
-echo password_hash('senha_dojorginho', PASSWORD_DEFAULT);
-die();
-
 /** @var list<\App\Models\RegistroAtividade> $historico */
 ?>
 

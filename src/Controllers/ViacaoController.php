@@ -14,9 +14,10 @@ final class ViacaoController
     private RegistroAtividadeService $registroAtividadeService;
 
     public function __construct(
-        ?ViacaoService $viacaoService2 = null,
+        ?ViacaoService            $viacaoService2 = null,
         ?RegistroAtividadeService $registroAtividadeService = null
-    ) {
+    )
+    {
         $this->viacaoService = $viacaoService2 ?? new ViacaoService();
         $this->registroAtividadeService = $registroAtividadeService ?? new RegistroAtividadeService();
     }
@@ -56,11 +57,11 @@ final class ViacaoController
     {
         $this->autenticar(); // PROTEGIDO
 
-        $nome   = trim((string)($_POST['nome'] ?? ''));
-        $url    = trim((string)($_POST['url'] ?? ''));
+        $nome = trim((string)($_POST['nome'] ?? ''));
+        $url = trim((string)($_POST['url'] ?? ''));
         $cidade = trim((string)($_POST['cidade'] ?? ''));
         $status = isset($_POST['status']);
-        $file   = $_FILES['logo'] ?? null;
+        $file = $_FILES['logo'] ?? null;
 
         $errors = $this->validate($nome);
 
@@ -74,7 +75,7 @@ final class ViacaoController
 
                 $finfo = new \finfo(FILEINFO_MIME_TYPE);
                 $mimeType = $finfo->file($file['tmp_name']);
-                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp','image/svg+xml','text/xml'];
+                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'text/xml'];
 
                 if (!in_array($mimeType, $allowedTypes)) {
                     $errors[] = "Ké rakía o cába é?";
@@ -84,9 +85,9 @@ final class ViacaoController
 
         if ($errors !== []) {
             View::render('viacoes/create_viacoes', [
-                'title'  => 'Adicionar Viação',
+                'title' => 'Adicionar Viação',
                 'errors' => $errors,
-                'old'    => compact('nome', 'url', 'cidade', 'status'),
+                'old' => compact('nome', 'url', 'cidade', 'status'),
             ], 'viacoes/_layout_viacoes');
             return;
         }
@@ -141,11 +142,11 @@ final class ViacaoController
             exit;
         }
 
-        $nome   = trim((string)($_POST['nome'] ?? ''));
-        $url    = trim((string)($_POST['url'] ?? ''));
+        $nome = trim((string)($_POST['nome'] ?? ''));
+        $url = trim((string)($_POST['url'] ?? ''));
         $cidade = trim((string)($_POST['cidade'] ?? ''));
         $status = isset($_POST['status']);
-        $file   = $_FILES['logo'] ?? null;
+        $file = $_FILES['logo'] ?? null;
 
         $errors = $this->validate($nome);
 
@@ -169,9 +170,9 @@ final class ViacaoController
 
         if ($errors !== []) {
             View::render('viacoes/edit_viacoes', [
-                'title'  => 'Editar Viação',
+                'title' => 'Editar Viação',
                 'errors' => $errors,
-                'marca'  => $original,
+                'marca' => $original,
             ], 'viacoes/_layout_viacoes');
             return;
         }
@@ -255,13 +256,18 @@ final class ViacaoController
 
     protected function autenticar(): void
     {
+        // 1. Garante que a sessão está ativa
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
+        // 2. Se NÃO existir o ID do usuário na sessão...
         if (!isset($_SESSION['usuario_id'])) {
-            $_SESSION['erro_login'] = "Você precisa estar logado para acessar essa página.";
-            header('Location: /login');
+
+            // 3. Redireciona para a rota de aviso que configuramos
+            header('Location: /usuario-nao-cadastrado');
+
+            // 4. Mata a execução do script
             exit;
         }
     }
