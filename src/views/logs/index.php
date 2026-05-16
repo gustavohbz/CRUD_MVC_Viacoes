@@ -26,11 +26,40 @@ declare(strict_types=1);
 <body>
 
 <main class="container-content">
+    <?php if (isset($_SESSION['usuario_id'])): ?>
+    <!-- BLOCO PARA QUEM ESTÁ LOGADO -->
 
     <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-        <div style="background: gold; color: black; padding: 10px; text-align: center;">
-            <strong>MODO ADMINISTRADOR ATIVO</strong>
+    <div style="background: gold; color: black; padding: 10px; text-align: center;">
+        <strong>MODO ADMINISTRADOR ATIVO</strong>
+    </div>
+    <?php endif; ?>
+
+    <div style="text-align: right; margin-bottom: 10px; padding: 10px;">
+        <span>Olá, <?= htmlspecialchars($_SESSION['usuario_nome'] ?? 'Usuário') ?>.</span>
+
+        <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
+            <span>Você tem permissão de administrador.</span>
+        <?php else: ?>
+            <span>Você está logado como usuário comum.</span>
+        <?php endif; ?>
+
+        <div class="container-do-header">
+            <a href="/logout" style="color: red; margin-left: 15px; text-decoration: none; font-weight: bold;">Sair / Logout</a>
         </div>
+    </div>
+
+    <?php else: ?>
+    <!-- BLOCO PARA QUEM NÃO ESTÁ LOGADO -->
+    <div style="text-align: right; margin-bottom: 10px; padding: 10px;">
+        <div style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
+            <span>Olá! Para acessar as funções do sistema, por favor,
+                <a href="/login" style="font-weight: bold; color: white; text-decoration: underline;">clique aqui</a> para fazer o login.
+                E por favor não tente editar uma viação<a href = "/viacoes/106/edit"> clicando aqui</a>
+            </span>
+
+        </div>
+    </div>
     <?php endif; ?>
 
     <?php if ($erro): ?>

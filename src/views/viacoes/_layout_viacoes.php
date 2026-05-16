@@ -84,7 +84,7 @@ $flash = View::pullFlash();
                 </div>
                 !-->
                 <div class="btn-redirect">
-                    <a href="/login" style="color: white;">Login de Bugio </a>
+                    <a href="/login" style="color: white;">Login </a>
                 </div>
                 <!--
                 <div class="btn-redirect">
@@ -110,3 +110,4 @@ $flash = View::pullFlash();
     </div>
 </footer>
 </html>
+
