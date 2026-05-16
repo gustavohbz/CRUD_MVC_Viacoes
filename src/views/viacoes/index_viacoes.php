@@ -56,6 +56,8 @@ use App\Models\Viacao;
 <?php endif; ?>
 </div>
 <div class="container-content">
+    <?php if (isset($_SESSION['user_nivel']) && in_array($_SESSION['user_nivel'], [0, 1])): ?>
+    <!--a linha de cima é a parte de que se a sessao de usuario for 1 ou 0 ele aperece a tabela-->
     <table>
         <thead>
         <tr>
@@ -115,5 +117,6 @@ use App\Models\Viacao;
         <?php endforeach; ?>
         </tbody>
     </table>
+    <?php endif; ?>
     <?php endif; ?>
 </div>
