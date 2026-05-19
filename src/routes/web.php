@@ -34,3 +34,6 @@ $router->get('/logs', [\App\Controllers\RegistroAtividadeController::class, 'ind
 $router->post('/login-do-botao', [UsuariosController::class, 'login']);
 $router->get('/rebaixar-acesso', [UsuariosController::class, 'rebaixar']);
 $router->get('/virar-admin', [UsuariosController::class, 'promover']); // Usando o Controller
+
+//features
+$router->get('/viacoes/historico/exportar', [ViacaoController::class, 'exportarCsv']);

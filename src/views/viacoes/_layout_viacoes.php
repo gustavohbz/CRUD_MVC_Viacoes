@@ -104,6 +104,13 @@ $flash = View::pullFlash();
                             Modo Admin</a>
                     </div>
             </div>
+            <div class="quadro-organização">
+                    <div  class="btn-redirect">
+                        <a href="/viacoes/historico/exportar" style="margin-bottom: 15px; color:white;text-decoration: none;">
+                            Exportar para CSV
+                        </a>
+                    </div>
+            </div>
                 <?php endif; ?>
         </nav>
     </div>

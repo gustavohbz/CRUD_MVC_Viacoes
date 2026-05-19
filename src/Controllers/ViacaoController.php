@@ -16,8 +16,7 @@ final class ViacaoController
     public function __construct(
         ?ViacaoService            $viacaoService2 = null,
         ?RegistroAtividadeService $registroAtividadeService = null
-    )
-    {
+    ) {
         $this->viacaoService = $viacaoService2 ?? new ViacaoService();
         $this->registroAtividadeService = $registroAtividadeService ?? new RegistroAtividadeService();
     }
@@ -261,9 +260,56 @@ final class ViacaoController
         }
 
         if (!isset($_SESSION['usuario_id'])) {
-
             header('Location: /usuario-nao-cadastrado');
             exit;
         }
+    }
+
+    // Função para exportar histórico em CSV
+    public function exportarCsv()
+    {
+        $this->autenticar();
+        $historico = $this->registroAtividadeService->all();
+        if (empty($historico)) {
+            header("Location: /viacoes/historico?error=vazio");
+            exit;
+        }
+        // Limpa e desativa qualquer aviso ou espaço em branco gerado antes
+        if (ob_get_length()) {
+            ob_end_clean();
+        }
+        $nomeArquivo = 'Registro_Atividades_' . date('Y-m-d') . '.csv';
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $nomeArquivo . '"');
+        $output = fopen('php://output', 'w');
+        // Adiciona o BOM do UTF-8 para o Excel ler acentos em português corretamente
+        fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+        // Cabeçalho estruturado
+        fputcsv($output, ['ID', 'Usuário ID', 'Tabela', 'Registro ID', 'Viação', 'Ação', 'Detalhes', 'Data'], ';', '"', "\\");
+
+        foreach ($historico as $item) {
+            // Garante tratamento correto caso venha objeto ou array do service
+            $linha = is_object($item) ? (array) $item : $item;
+            // Limpa quebras de linha e ponto e vírgula do JSON de detalhes para não quebrar colunas no Excel
+            $detalhesLimpos = $linha['detalhes'] ?? '';
+            if (is_array($detalhesLimpos)) {
+                $detalhesLimpos = json_encode($detalhesLimpos, JSON_UNESCAPED_UNICODE);
+            }
+            if (is_string($detalhesLimpos)) {
+                $detalhesLimpos = str_replace(["\r", "\n", ";"], [" ", " ", " "], $detalhesLimpos);
+            }
+            fputcsv($output, [
+                $linha['id'] ?? $linha['ID'] ?? '',
+                $linha['usuario_id'] ?? $linha['usuarioId'] ?? '',
+                $linha['tabela'] ?? '',
+                $linha['registro_id'] ?? $linha['registroId'] ?? '',
+                $linha['nome_viacoes'] ?? $linha['nomeViacao'] ?? '',
+                $linha['acao'] ?? $linha['acao'],
+                $detalhesLimpos,
+                $linha['criado_em'] ?? $linha['data'] ?? ''
+            ], ';', '"', "\\");
+        }
+        fclose($output);
+        exit;
     }
 }

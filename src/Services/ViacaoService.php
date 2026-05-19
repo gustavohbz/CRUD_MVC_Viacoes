@@ -130,12 +130,12 @@ final class ViacaoService
         return $sucesso;
     }
 
-//    public function historico(): array
-//    {
-//        // Busca da sua tabela original de logs
-//        $stmt = $this->pdo->query('SELECT * FROM historico ORDER BY id DESC');
-//        return $stmt->fetchAll();
-//    }
+ public function historico(): array
+  {
+      // Busca da sua tabela original de logs
+      $stmt = $this->pdo->query('SELECT * FROM historico ORDER BY id DESC');
+       return $stmt->fetchAll();
+ }
 
     private function logHistorico(string $nome, string $acao): void
     {

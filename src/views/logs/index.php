@@ -159,6 +159,11 @@ declare(strict_types=1);
                 <div class="btn-redirect">
                     <a href="/viacoes/create" style=" color:white;text-decoration: none;">Nova Viação</a>
                 </div>
+                    <div  class="btn-redirect">
+                        <a href="/viacoes/historico/exportar" style="color:white;text-decoration: none;">
+                            Exportar para CSV
+                        </a>
+                    </div>
             <?php endif; ?>
         </nav>
     </div>
