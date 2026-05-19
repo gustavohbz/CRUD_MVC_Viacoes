@@ -50,16 +50,14 @@ declare(strict_types=1);
     </div>
 
     <?php else: ?>
-    <!-- BLOCO PARA QUEM NÃO ESTÁ LOGADO -->
-    <div style="text-align: right; margin-bottom: 10px; padding: 10px;">
-        <div style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
+        <div class="title" style="text-align: right;">
+            <div class="title-do-quadro" style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
             <span>Olá! Para acessar as funções do sistema, por favor,
                 <a href="/login" style="font-weight: bold; color: white; text-decoration: underline;">clique aqui</a> para fazer o login.
-                E por favor não tente editar uma viação<a href = "/viacoes/106/edit"> clicando aqui</a>
+                E por favor não tente editar uma viação<a href="/viacoes/106/edit" style="color: green;text-decoration: none;"> CLICANDO AQUI</a>
             </span>
-
+            </div>
         </div>
-    </div>
     <?php endif; ?>
 
     <?php if ($erro): ?>

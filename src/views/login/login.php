@@ -10,6 +10,12 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
+    <div class="title">
+        <div class="img-qp">
+            <img src="/media/logo_nova_grande.png">
+        </div>
+    </div>
+    <link rel="stylesheet" href="/styles/app_viacoes.css">
 </head>
 <body>
 
@@ -18,20 +24,67 @@ declare(strict_types=1);
         Usuário ou senha incorretos.
     </div>
 <?php endif; ?>
-
-<form action="/login" method="POST" style="display: flex; flex-direction: column; max-width: 300px; margin: 100px auto 0 auto; gap: 10px;">
+<div class="formulario" style="margin-bottom: 15px;margin-top: 1px;">
+    <h1 class="title-do-quadro" style="color:white;">Login</h1>
+    <form class= "formulario" action="/login" method="POST" style="display: grid; max-width: 300px; margin: 15px auto 0 auto; gap: 10px;">
     <input type="email" name="email" required placeholder="E-mail" style="padding: 8px;">
     <input type="password" name="password" required placeholder="Senha" style="padding: 8px;">
     <button type="submit" style="padding: 10px; cursor: pointer;">Entrar</button>
 </form>
+</div>
 
-<!-- O script que faz a mágica da janelinha aparecer -->
+<!-- script js nativo-->
 <?php if (isset($precisaLogarAviso) && $precisaLogarAviso === true): ?>
     <script>
-        alert('Você só está aqui porque não logou.');
+        alert('Você precisa estar logado para realizar essa ação');
     </script>
 <?php endif; ?>
 <!-- gustavo@admin.com - senha_criptografada;
      jorginho@usuario.com - senha_dojorginho-->
 </body>
+<footer>
+    <div class="container-do-nav">
+        <nav class="container-organizacao">
+
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a style="margin-bottom: 14px;">Tasks App Main</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
+                </div>
+            </div>
+
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a>Tabela Viações App</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/viacoes" style=" color:white;text-decoration: none;">Tabela Home</a>
+                </div>
+
+            </div>
+            <div class="quadro-organização">
+                <div class="title-do-quadro">
+                    <a>Históricos</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(Simples)</a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="/logs" style=" color:white;text-decoration: none;">Histórico(Join)
+                    </a>
+                </div>
+            </div>
+
+            <div class="quadro-organização">
+                <a class="title-do-quadro">Redirecionamento à Página QP</a>
+                <div class="btn-redirect">
+                    <a href="/home" style=" color:white;text-decoration: none;">Home QP</a>
+                </div>
+            </div>
+        </nav>
 </html>

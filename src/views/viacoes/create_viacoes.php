@@ -6,7 +6,9 @@ declare(strict_types=1);
 ?>
 <link rel="stylesheet" href="/styles/app_viacoes.css">
 <div class="title">
-    <h1 class="title">Criar Nova Viação</h1>
+    <div class="img-qp">
+        <img src="/media/logo_nova_grande.png">
+    </div>
 </div>
     <?php if ($errors !== []): ?>
         <div class="alert alert--danger" style="color: red; text-align: center; margin-bottom: 15px;">
@@ -23,7 +25,7 @@ declare(strict_types=1);
     <form method="post" action="/viacoes" class="form" enctype="multipart/form-data">
 
         <div class="div-btn">
-            <label for="nome">Nome da Viação</label><br>
+            <label for="nome" style="color:white">Nome da Viação</label><br>
             <input
                     id="nome"
                     type="text"

@@ -29,10 +29,8 @@ class RegistroAtividade
             usuarioId: $row['usuario_id'] !== null ? (int) $row['usuario_id'] : null,
             tabela: (string) $row['tabela'],
             acao: (string) $row['acao'],
-            // A PONTE: Buscamos da linha do banco e passamos para o objeto azul
             nome_viacoes: $row['nome_viacoes'] ?? '-',
             detalhes: $row['detalhes'] !== null ? (string) $row['detalhes'] : null,
-            // Formatando a data para o padrão brasileiro
             data: (new \DateTime($row['data']))
                 ->setTimezone(new \DateTimeZone('America/Sao_Paulo'))
                 ->format('d/m/Y H:i:s'),

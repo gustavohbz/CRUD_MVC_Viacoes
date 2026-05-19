@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers; // Isso diz ao PHP onde a classe "mora"
+namespace App\Controllers;
 
-use App\Models\RegistroAtividade; // Importa o seu Model novo
+use App\Models\RegistroAtividade;
 use App\Services\RegistroAtividadeService;
-use Exception;
+
 
 class RegistroAtividadeController
 {
@@ -14,7 +14,6 @@ class RegistroAtividadeController
 
     public function __construct(?RegistroAtividade $logger = null)
     {
-        // Certifique-se que getPdo() está acessível globalmente ou use o namespace dele
         $this->logger = $logger ?? new RegistroAtividadeService(getPdo());
     }
 

@@ -20,8 +20,6 @@ use App\Models\Viacao;
 <?php else: ?>
 <br>
 <?php if (isset($_SESSION['usuario_id'])): ?>
-    <!-- BLOCO PARA QUEM ESTÁ LOGADO -->
-
     <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
         <div style="background: gold; color: black; padding: 10px; text-align: center;">
             <strong>MODO ADMINISTRADOR ATIVO</strong>
@@ -43,12 +41,11 @@ use App\Models\Viacao;
     </div>
 
 <?php else: ?>
-    <!-- BLOCO PARA QUEM NÃO ESTÁ LOGADO -->
-    <div style="text-align: right; margin-bottom: 10px; padding: 10px;">
-        <div style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
+    <div class="title-do-quadro" style="text-align: right; margin-bottom: 10px; padding: 10px;">
+        <div class="title-do-quadro" style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; border: 1px solid ; display: inline-block;">
             <span>Olá! Para acessar as funções do sistema, por favor,
                 <a href="/login" style="font-weight: bold; color: white; text-decoration: underline;">clique aqui</a> para fazer o login.
-                E por favor não tente editar uma viação<a href = "/viacoes/106/edit"> clicando aqui</a>
+                E por favor não tente editar uma viação<a href="/viacoes/106/edit" style="color: green;text-decoration: none;"> CLICANDO AQUI</a>
             </span>
 
         </div>

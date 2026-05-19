@@ -7,7 +7,7 @@ $uri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $path = parse_url($uri, PHP_URL_PATH);
 $path = is_string($path) ? $path : '/';
 
-// 1. Inicia a sessão corretamente sem forçar dados fakes
+// inicia a sessão corretamente sem forçar dados fakes
 if (!str_starts_with($path, '/api')) {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
