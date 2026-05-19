@@ -11,7 +11,7 @@ class LoginService
     private $loginModel;
 
     public function __construct() {
-        $this->loginModel = new \App\Models\Login(); // Isso está correto.
+        $this->loginModel = new Login();
     }
 
     public function validarAcesso(string $email, string $senha): ?array
@@ -19,7 +19,7 @@ class LoginService
         // Busca o usuário através do Model
         $usuario = $this->loginModel->buscarUsuarioPorEmail($email);
 
-        // O coração da segurança: password_verify
+        // segurança
         if ($usuario && password_verify($senha, $usuario['senha'])) {
             return $usuario;
         }

@@ -14,7 +14,7 @@ class RegistroAtividade
         public string $tabela,
         public string $acao,
         public string $data,
-        public ?string $nome_viacoes = null, // Agora como argumento opcional correto
+        public ?string $nome_viacoes = null,
         public ?string $detalhes = null,
         public ?string $nomeUsuario = null
     ) {

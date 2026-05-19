@@ -31,6 +31,7 @@ declare(strict_types=1);
         alert('Você só está aqui porque não logou.');
     </script>
 <?php endif; ?>
-
+<!-- gustavo@admin.com - senha_criptografada;
+     jorginho@usuario.com - senha_dojorginho-->
 </body>
 </html>

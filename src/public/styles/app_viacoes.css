@@ -162,6 +162,7 @@ th {
 
 .container-organizacao{
     display:flex;
+    text-align: center;
     height: 100%;
 }
 .quadro-organização{
@@ -170,7 +171,6 @@ th {
     display:grid;
     justify-content: center;
     justify-items: center;
-    background-color: #0D2240;
     width: 280px;
     height: 200px;
     align-items: center;
@@ -180,6 +180,7 @@ th {
 .title-do-quadro{
     margin-top: 10px;
     margin-bottom: 22px;
+    text-align: center;
 }
 .btn-redirect{
     padding: 5px 12px;

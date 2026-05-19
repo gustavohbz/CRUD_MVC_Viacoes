@@ -77,14 +77,13 @@ $flash = View::pullFlash();
                 </div>
             </div>
             <div class="quadro-organização">
-                <a>Loginzao Brabo</a>
                 <!--
                 <div class="btn-redirect">
                     <a href="/virar-admin" style="color: yellow;">Admin</a>
                 </div>
                 !-->
                 <div class="btn-redirect">
-                    <a href="/login" style="color: white;">Login </a>
+                    <a href="/login" style="color: white; text-decoration: none" >Login </a>
                 </div>
                 <!--
                 <div class="btn-redirect">

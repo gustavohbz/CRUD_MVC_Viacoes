@@ -38,7 +38,6 @@ final class ViacaoService
         if (!is_array($row)) {
             return null;
         }
-
         return Viacao::fromRow($row);
     }
 
@@ -72,7 +71,6 @@ final class ViacaoService
 
         $id = (int) $this->pdo->lastInsertId();
 
-        // Log interno original
         $this->logHistorico($nome, 'Criada');
 
         return $id;
@@ -107,12 +105,9 @@ final class ViacaoService
             'nome'   => $nome,
             'url'    => $url,
             'cidade' => $cidade,
-            'status' => $status ? 1 : 0, // Garante 1 ou 0 para o banco
+            'status' => $status ? 1 : 0,
             'logo'   => $nomeLogoParaBanco
         ]);
-
-        // Ação corretiva: Se a query foi disparada com sucesso, gravamos o log.
-        // O log deve registrar o estado atual do checkbox para você ver no JSON.
         if ($sucesso) {
             $labelStatus = $status ? ' (Ativo)' : ' (Inativo)';
             $this->logHistorico($nome . $labelStatus, 'Editado');
@@ -121,7 +116,7 @@ final class ViacaoService
         return $sucesso;
     }
 
-    public function delete(int $id): bool // Ajustado para bool
+    public function delete(int $id): bool
     {
         $viacao = $this->find($id);
 
@@ -135,12 +130,12 @@ final class ViacaoService
         return $sucesso;
     }
 
-    public function historico(): array
-    {
-        // Busca da sua tabela original de logs
-        $stmt = $this->pdo->query('SELECT * FROM historico ORDER BY id DESC');
-        return $stmt->fetchAll();
-    }
+//    public function historico(): array
+//    {
+//        // Busca da sua tabela original de logs
+//        $stmt = $this->pdo->query('SELECT * FROM historico ORDER BY id DESC');
+//        return $stmt->fetchAll();
+//    }
 
     private function logHistorico(string $nome, string $acao): void
     {

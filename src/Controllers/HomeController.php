@@ -20,8 +20,6 @@ try {
 // busca dados
 $viacoesAtivas = $this->viacoes->allAtivas();
 $erroConexao = false;
-
-// chama view direto (sem View class)
 require __DIR__ . '/../views/viacoes/home/index.php';
 
 } catch (\Throwable $e) {

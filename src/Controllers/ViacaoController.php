@@ -70,7 +70,7 @@ final class ViacaoController
                 $errors[] = "Ocorreu um erro técnico ao receber a imagem.";
             } else {
                 if ($file['size'] > 2 * 1024 * 1024) {
-                    $errors[] = "TA pesadoooooooooooooooooWAsaaaaaaaaaaaaap";
+                    $errors[] = "Erro de Tamanho";
                 }
 
                 $finfo = new \finfo(FILEINFO_MIME_TYPE);
@@ -195,14 +195,14 @@ final class ViacaoController
             $depois['cidade'] = $cidade !== '' ? $cidade : null;
         }
 
-        if ((bool)$original->status !== $status) {
+        if ($original->status !== $status) {
             $antes['status'] = $original->status ? 'Ativo' : 'Inativo';
             $depois['status'] = $status ? 'Ativo' : 'Inativo';
         }
 
         $sucesso = $this->viacaoService->update($id, $nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
 
-        if ($sucesso && !empty($antes)) {
+        if ($sucesso && !empty($antes)) {//aqui ele guardou no json
             $jsonDetalhes = json_encode([
                 'antes' => $antes,
                 'depois' => $depois
@@ -256,18 +256,13 @@ final class ViacaoController
 
     protected function autenticar(): void
     {
-        // 1. Garante que a sessão está ativa
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
-        // 2. Se NÃO existir o ID do usuário na sessão...
         if (!isset($_SESSION['usuario_id'])) {
 
-            // 3. Redireciona para a rota de aviso que configuramos
             header('Location: /usuario-nao-cadastrado');
-
-            // 4. Mata a execução do script
             exit;
         }
     }

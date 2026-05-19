@@ -29,11 +29,9 @@ final class RegistroAtividadeService
         $registros = [];
         foreach ($rows as $row) {
             $obj = RegistroAtividade::fromRow($row);
-            // CORRIGIDO: Mudado de 'Admin' para 'Sistema' ou 'Desconhecido'
             $obj->nomeUsuario = $row['nome_usuario'] ?? 'Sistema';
             $registros[] = $obj;
         }
-
         return $registros;
     }
 
@@ -44,7 +42,7 @@ final class RegistroAtividadeService
         int $usuarioId,
         string $tabela,
         int $registroId,
-        string $nomeViacao, // <--- Movido para cá (antes do opcional)
+        string $nomeViacao,
         string $acao,
         ?string $detalhes = null
     ): bool {
@@ -58,31 +56,10 @@ final class RegistroAtividadeService
             ':registro_id' => $registroId,
             ':usuario_id'  => $usuarioId,
             ':tabela'      => $tabela,
-            ':nome_viacoes'        => $nomeViacao,
+            ':nome_viacoes'=> $nomeViacao,
             ':acao'        => $acao,
             ':detalhes'    => $detalhes
         ]);
     }
 
-    public function buscarPorRegistro(string $tabela, int $registroId): array
-    {
-        $sql = "SELECT r.*, u.nome AS nome_usuario 
-            FROM registro_atividades r
-            LEFT JOIN usuarios u ON r.usuario_id = u.id
-            WHERE r.tabela = :tabela AND r.registro_id = :registro_id 
-            ORDER BY r.data DESC";
-
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':tabela' => $tabela, ':registro_id' => $registroId]);
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $registros = [];
-        foreach ($rows as $row) {
-            $obj = RegistroAtividade::fromRow($row);
-            $obj->nomeUsuario = $row['nome_usuario'] ?? 'Sistema';
-            $registros[] = $obj;
-        }
-
-        return $registros;
-    }
 }

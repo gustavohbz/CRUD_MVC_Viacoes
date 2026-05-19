@@ -70,6 +70,7 @@ declare(strict_types=1);
         <p style="text-align: center; padding: 20px;">Nenhum registro encontrado para este item.</p>
     <?php else: ?>
         <div class="container-content">
+            <?php if (isset($_SESSION['user_nivel']) && in_array($_SESSION['user_nivel'], [0, 1])): ?>
             <table class="table-logs">
                 <thead>
                 <tr>
@@ -127,6 +128,7 @@ declare(strict_types=1);
                 <?php endforeach; ?>
                 </tbody>
             </table>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 

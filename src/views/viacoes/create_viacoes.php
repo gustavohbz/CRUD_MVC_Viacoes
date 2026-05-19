@@ -10,7 +10,7 @@ declare(strict_types=1);
 </div>
     <?php if ($errors !== []): ?>
         <div class="alert alert--danger" style="color: red; text-align: center; margin-bottom: 15px;">
-            <p><strong>Escuite</strong></p>
+            <p><strong>Pegamo o raky</strong></p>
             <ul style="font-size: 40px">
                 <?php foreach ($errors as $error): ?>
                     <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>

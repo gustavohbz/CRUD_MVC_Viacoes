@@ -8,10 +8,8 @@ class UsuariosController
 {
     private UsuariosService $service;
 
-    // Ajustamos para o service ser opcional no construtor
     public function __construct()
     {
-        // Tente usar a função que o seu projeto usa para pegar o PDO
         $pdo = \getPdo();
         $this->service = new \App\Services\UsuariosService($pdo);
     }
@@ -32,20 +30,9 @@ class UsuariosController
         }
         exit;
     }
+}
 
     /**
      * Altera o nível do admin para comum (GET /rebaixar-acesso)
      */
-    public function rebaixar(): void
-    {
-        $this->service->rebaixarParaComum();
-        header('Location: /viacoes');
-        exit;
-    }
-    public function promover(): void
-    {
-        $this->service->virarAdmin();
-        header('Location: /viacoes');
-        exit;
-    }
-}
+
