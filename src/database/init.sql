@@ -36,7 +36,7 @@ CREATE INDEX idx_logs_composto ON registro_atividades (tabela, registro_id);
 CREATE INDEX idx_logs_usuario ON registro_atividades (usuario_id);
 
 INSERT INTO usuarios(nome, email, senha)
-VALUES ('Gustavo', 'contato@teste.com', '$2y$12$haWkMlmZWYl1tPUAQSfrZuEH5MFrC6cxtrISHDDVVLcTgOM/iNzTG')
+VALUES ('Gustavo', 'contato@teste.com', '$2y$12$haWkMlmZWYl1tPUAQSfrZuEH5MFrC6cxtrISHDDVVLcTgOM/iNzTG'),
         ('Jorginho','contato@dojorginho.com','$2y$12$XZsxx7PCViikRnggAttOV.tWmvVF.YVI4oyyz.gZZxzwXZ4WxyIE.');
 INSERT INTO viacoes (nome, logo, url, cidade, status)
 VALUES ('Viacao de teste', null, 'https://google.com.br', 'Curitibinhas', 1),
@@ -45,5 +45,5 @@ VALUES ('Viacao de teste', null, 'https://google.com.br', 'Curitibinhas', 1),
 
 INSERT INTO registro_atividades (id,usuario_id,tabela,registro_id, acao,data_hora)
 VALUES (1, 1, 'viacoes',1,'CRIADA',NOW()),
-       (2, 1, 'viacoes',2,'EDITADO',NOW()),
+       (2, 2, 'viacoes',2,'EDITADO',NOW()),
        (3, 1, 'viacoes',3,'DELETADO',NOW())
