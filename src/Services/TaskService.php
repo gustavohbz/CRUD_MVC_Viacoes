@@ -66,13 +66,13 @@ final class TaskService
     public function update(int $id, string $title, ?string $description, bool $isDone): void
     {
         $stmt = $this->pdo->prepare(
-            'UPDATE tasks SET title = :title, description = :description, is_done = :is_done WHERE id = :id'
+            'UPDATE tasks SET title = :title, cidade = :cidade, is_done = :is_done WHERE id = :id'
         );
 
         $stmt->execute([
             'id' => $id,
             'title' => $title,
-            'description' => $description,
+            'cidade' => $description,
             'is_done' => $isDone ? 1 : 0,
         ]);
     }

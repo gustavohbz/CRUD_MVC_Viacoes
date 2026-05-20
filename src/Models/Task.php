@@ -8,11 +8,12 @@ namespace App\Models;
 final class Task
 {
     /** Construtor com os campos ja normalizados. */
+    /**aqui que eu denomino quais variaveis serão azuis**/
     public function __construct(
         public int $id,
         public string $title,
         public ?string $description,
-        public bool $isDone,
+        public string $isDone,
         public string $createdAt,
         public ?string $updatedAt,
     ) {
@@ -24,9 +25,9 @@ final class Task
             id: (int) $row['id'],
             title: (string) $row['title'],
             description: $row['description'] !== null ? (string) $row['description'] : null,
-            isDone: ((int) $row['is_done']) === 1,
-            createdAt: (string) $row['created_at'],
-            updatedAt: $row['updated_at'] !== null ? (string) $row['updated_at'] : null,
+            isDone: (string) $row['is_done'],
+            createdAt: (new \DateTime($row['created_at']))->setTimezone(new \DateTimeZone('America/Sao_Paulo'))->format('d/m/Y H:i:s'),
+            updatedAt: $row['update_at'] !== null ? (string) $row['update_at'] : null,
         );
     }
 }
