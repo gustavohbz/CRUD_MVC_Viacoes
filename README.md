@@ -17,10 +17,10 @@ Sistema avançado para gerenciamento e controle de frotas de viações. A aplica
 O ambiente conta com execução automática de scripts de migração contidos em `/docker-entrypoint-initdb.d/`. O arquivo cria as tabelas base estruturadas do sistema (`viacoes_table`, `usuarios` e `registro_atividades`) populando dados de testes iniciais e aplicando **Indexes** estratégicos para acelerar consultas analíticas.
 As tabelas serão populadas com dados de exemplo,e existem usuarios precriados: 
 
-| E-mail            | Senha              |
-|-------------------|--------------------|
-| gustavo@admin.com | senha_criptografada |
-| jorginho@usuario.com | senha_dojorginho   |
+| E-mail                 | Senha              |
+|------------------------|--------------------|
+| contato@teste.com      | senha_criptografada |
+| contato@dojorginho.com | senha_dojorginho   |
 
 
 ### 2. Padrão de Projeto e Responsabilidade Única
