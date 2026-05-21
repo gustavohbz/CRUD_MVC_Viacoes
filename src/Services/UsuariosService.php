@@ -25,8 +25,7 @@ class UsuariosService
 
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_nome'] = $user['nome'];
-            $_SESSION['user_nivel'] = (int)$user['nivel']; // O "pulo do gato" está aqui
-
+            $_SESSION['user_nivel'] = (int)$user['nivel'];
             return true;
         }
         return false;

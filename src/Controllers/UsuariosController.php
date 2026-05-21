@@ -25,7 +25,6 @@ class UsuariosController
         if ($this->service->login($email, $senha)) {
             header('Location: /viacoes');
         } else {
-            // Se falhar, volta para o login com um aviso
             header('Location: /login?erro=1');
         }
         exit;

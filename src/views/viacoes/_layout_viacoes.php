@@ -42,9 +42,6 @@ $flash = View::pullFlash();
                 <div class="btn-redirect">
                     <a href="/viacoes" style=" color:white;text-decoration: none;">Tabela Home</a>
                 </div>
-                <div class="btn-redirect">
-                    <a href="viacoes/create" style=" color:white;text-decoration: none;">Criar Viação </a>
-                </div>
             </div>
             <div class="quadro-organização">
                 <div class="title-do-quadro">
@@ -76,6 +73,7 @@ $flash = View::pullFlash();
                  </div>
 
             </div>!-->
+            <!-- bloco de permissao-->
             <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
             <div class="quadro-organização">
                 <a class="title-do-quadro">Ferramentas</a>
@@ -84,6 +82,9 @@ $flash = View::pullFlash();
                        style="margin-bottom: 15px; color:white;text-decoration: none;">
                         Exportar planilha para .CSV
                     </a>
+                </div>
+                <div class="btn-redirect">
+                    <a href="viacoes/create" style=" color:white;text-decoration: none;">Criar Viação </a>
                 </div>
             </div>
     </div>

@@ -248,12 +248,12 @@ final class ViacaoController
         return $errors;
     }
 
+    //aqui ele puxa a função de autenticação onde é verificado se há algum usuario logado
     protected function autenticar(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-
         if (!isset($_SESSION['usuario_id'])) {
             header('Location: /usuario-nao-cadastrado');
             exit;
@@ -269,7 +269,7 @@ final class ViacaoController
             header("Location: /viacoes/historico?error=vazio");
             exit;
         }
-        // Limpa e desativa qualquer aviso ou espaço em branco gerado antes
+        // Limpa e desativa qualquer aviso ou espaço em branco
         if (ob_get_length()) {
             ob_end_clean();
         }
@@ -279,11 +279,10 @@ final class ViacaoController
         $output = fopen('php://output', 'w');
         // Adiciona o BOM do UTF-8 para o Excel ler acentos em português corretamente
         fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
-        // Cabeçalho estruturado
         fputcsv($output, ['ID', 'Usuário ID', 'Tabela', 'Registro ID', 'Viação', 'Ação', 'Detalhes', 'Data'], ';', '"', "\\");
 
         foreach ($historico as $item) {
-            // Garante tratamento correto caso venha objeto ou array do service
+            // Garante que o tratamento correto caso venha objeto ou array do service
             $linha = is_object($item) ? (array) $item : $item;
             // Limpa quebras de linha e ponto e vírgula do JSON de detalhes para não quebrar colunas no Excel
             $detalhesLimpos = $linha['detalhes'] ?? '';
