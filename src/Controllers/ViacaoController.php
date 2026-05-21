@@ -98,7 +98,6 @@ final class ViacaoController
                 usuarioId: (int)$_SESSION['usuario_id'],
                 tabela: 'viacoes',
                 registroId: $novoId,
-                nomeViacao: $nome,
                 acao: 'CADASTRAR',
                 detalhes: "Nova viação inserida"
             );
@@ -211,7 +210,6 @@ final class ViacaoController
                 usuarioId: (int)$_SESSION['usuario_id'],
                 tabela: 'viacoes',
                 registroId: $id,
-                nomeViacao: $original->nome,
                 acao: 'EDITAR',
                 detalhes: $jsonDetalhes
             );
@@ -228,14 +226,11 @@ final class ViacaoController
         $viacao = $this->viacaoService->find($id);
         if ($viacao === null) return;
 
-        $nomeParaLog = $viacao->nome;
-
         if ($this->viacaoService->delete($id)) {
             $this->registroAtividadeService->registrar(
                 usuarioId: (int)$_SESSION['usuario_id'],
                 tabela: 'viacoes',
                 registroId: $id,
-                nomeViacao: $nomeParaLog,
                 acao: 'EXCLUIR',
                 detalhes: "Viação Removida."
             );

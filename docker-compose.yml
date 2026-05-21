@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: task_app_app
+    container_name: mvc_crud
     ports:
       - "8081:80"
     command: >
@@ -16,28 +16,24 @@ services:
       - ./:/var/www/html
     environment:
       DB_HOST: db
-      DB_NAME: tasks
-      DB_USER: app
-      DB_PASSWORD: app123
-        - TZ=America/Sao_Paulo
+      DB_NAME: viacoes
+      DB_USER: root
+      DB_PASSWORD: root123
     depends_on:
       - db
 
   db:
     image: mysql:8.0
-    container_name: task_app_db
+    container_name: mvc_crud_db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: tasks
-      MYSQL_USER: app
-      MYSQL_PASSWORD: app123
+      MYSQL_DATABASE: viacoes
       MYSQL_ROOT_PASSWORD: root123
-        - TZ=America/Sao_Paul
     ports:
       - "3308:3306"
     volumes:
-      - task_mysql_data:/var/lib/mysql
+      - mvc_mysql_data:/var/lib/mysql
       - ./src/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
 volumes:
-  task_mysql_data:
+  mvc_mysql_data:

@@ -7,6 +7,7 @@ use App\Models\Viacao;
 /** @var list<Viacao> $brands */
 
 ?>
+
 <div class="title">
     <div class="img-qp">
         <img src="/media/logo_nova_grande.png"

@@ -45,19 +45,6 @@ declare(strict_types=1);
 <footer>
     <div class="container-do-nav">
         <nav class="container-organizacao">
-
-            <div class="quadro-organização">
-                <div class="title-do-quadro">
-                    <a style="margin-bottom: 14px;">Tasks App Main</a>
-                </div>
-                <div class="btn-redirect">
-                    <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
-                </div>
-                <div class="btn-redirect">
-                    <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
-                </div>
-            </div>
-
             <div class="quadro-organização">
                 <div class="title-do-quadro">
                     <a>Tabela Viações App</a>
@@ -70,9 +57,6 @@ declare(strict_types=1);
             <div class="quadro-organização">
                 <div class="title-do-quadro">
                     <a>Históricos</a>
-                </div>
-                <div class="btn-redirect">
-                    <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(Simples)</a>
                 </div>
                 <div class="btn-redirect">
                     <a href="/logs" style=" color:white;text-decoration: none;">Histórico(Join)

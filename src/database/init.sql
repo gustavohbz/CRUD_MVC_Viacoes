@@ -5,9 +5,12 @@ CREATE TABLE IF NOT EXISTS usuarios
     id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome         VARCHAR(100)        NOT NULL,
     email        VARCHAR(100) UNIQUE NOT NULL,
+    admin        TINYINT NOT NULL DEFAULT 0,
     senha        VARCHAR(255)        NOT NULL,
     data_criacao DATETIME            NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS viacoes
 (
@@ -19,31 +22,35 @@ CREATE TABLE IF NOT EXISTS viacoes
     status         TINYINT      NOT NULL DEFAULT 0,
     data_criacao   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     data_alteracao DATETIME     NULL     DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS registro_atividades (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT UNSIGNED NOT NULL,
-    tabela VARCHAR(50) NOT NULL,
+CREATE TABLE IF NOT EXISTS registro_atividades
+(
+    id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    usuario_id  INT UNSIGNED NOT NULL,
+    tabela      VARCHAR(50)  NOT NULL,
     registro_id INT UNSIGNED NOT NULL,
-    acao VARCHAR(100) NOT NULL,
-    detalhes TEXT NULL,
-    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    acao        VARCHAR(100) NOT NULL,
+    detalhes    TEXT         NULL,
+    data_hora   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci;
 
 CREATE INDEX idx_logs_composto ON registro_atividades (tabela, registro_id);
-
 CREATE INDEX idx_logs_usuario ON registro_atividades (usuario_id);
 
-INSERT INTO usuarios(nome, email, senha)
-VALUES ('Gustavo', 'contato@teste.com', '$2y$12$haWkMlmZWYl1tPUAQSfrZuEH5MFrC6cxtrISHDDVVLcTgOM/iNzTG'),
-        ('Jorginho','contato@dojorginho.com','$2y$12$XZsxx7PCViikRnggAttOV.tWmvVF.YVI4oyyz.gZZxzwXZ4WxyIE.');
+INSERT INTO usuarios(nome, email, senha,admin)
+VALUES ('Gustavo', 'contato@teste.com', '$2y$12$haWkMlmZWYl1tPUAQSfrZuEH5MFrC6cxtrISHDDVVLcTgOM/iNzTG',1),
+        ('Jorginho','contato@dojorginho.com','$2y$12$XZsxx7PCViikRnggAttOV.tWmvVF.YVI4oyyz.gZZxzwXZ4WxyIE.',0);
 INSERT INTO viacoes (nome, logo, url, cidade, status)
 VALUES ('Viacao de teste', null, 'https://google.com.br', 'Curitibinhas', 1),
        ('Viacao de teste2', null, 'https://google.com.br', 'Curitibinhas', 1),
        ('Viacao de teste3', null, 'https://google.com.br', 'Curitibinhas', 1);
 
-INSERT INTO registro_atividades (id,usuario_id,tabela,registro_id, acao,data_hora)
-VALUES (1, 1, 'viacoes',1,'CRIADA',NOW()),
-       (2, 2, 'viacoes',2,'EDITADO',NOW()),
-       (3, 1, 'viacoes',3,'DELETADO',NOW())
+INSERT INTO registro_atividades (id,usuario_id,tabela,registro_id,acao,detalhes,data_hora)
+VALUES (1, 1, 'viacoes',1,'CADASTRAR','Nova viação inserida',NOW()),
+       (2, 2, 'viacoes',2,'EDITAR','{"antes":{"nome":"Viacao de teste0"},"depois":{"nome":"Viacao de teste2"}}',NOW()),
+       (3, 1, 'viacoes',3,'EXCLUIR','Viação Removida.',NOW())

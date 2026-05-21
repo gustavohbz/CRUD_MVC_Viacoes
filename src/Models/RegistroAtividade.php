@@ -29,11 +29,12 @@ class RegistroAtividade
             usuarioId: $row['usuario_id'] !== null ? (int) $row['usuario_id'] : null,
             tabela: (string) $row['tabela'],
             acao: (string) $row['acao'],
-            nome_viacoes: $row['nome_viacoes'] ?? '-',
-            detalhes: $row['detalhes'] !== null ? (string) $row['detalhes'] : null,
-            data: (new \DateTime($row['data']))
+            data: (new \DateTime($row['data_hora']))
                 ->setTimezone(new \DateTimeZone('America/Sao_Paulo'))
                 ->format('d/m/Y H:i:s'),
+            nome_viacoes: $row['nome_viacao'] ?? '-',
+            detalhes: $row['detalhes'] !== null ? (string) $row['detalhes'] : null,
+            nomeUsuario: $row['nome_usuario'] ?? "Sistema",
         );
     }
 }

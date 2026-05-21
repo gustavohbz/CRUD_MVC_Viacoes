@@ -18,9 +18,10 @@ final class RegistroAtividadeService
 
     public function all(): array
     {
-        $sql = "SELECT r.*, u.nome AS nome_usuario 
+        $sql = "SELECT r.*, u.nome AS nome_usuario, v.nome as nome_viacao
                 FROM registro_atividades r
                 LEFT JOIN usuarios u ON r.usuario_id = u.id
+                LEFT JOIN viacoes v ON r.registro_id = v.id
                 ORDER BY r.id DESC";
 
         $stmt = $this->pdo->query($sql);
@@ -29,7 +30,6 @@ final class RegistroAtividadeService
         $registros = [];
         foreach ($rows as $row) {
             $obj = RegistroAtividade::fromRow($row);
-            $obj->nomeUsuario = $row['nome_usuario'] ?? 'Sistema';
             $registros[] = $obj;
         }
         return $registros;
@@ -42,21 +42,19 @@ final class RegistroAtividadeService
         int $usuarioId,
         string $tabela,
         int $registroId,
-        string $nomeViacao,
         string $acao,
         ?string $detalhes = null
     ): bool {
 
-        $sql = "INSERT INTO registro_atividades (registro_id, usuario_id, tabela,nome_viacoes, acao, detalhes, data) 
-                VALUES (:registro_id, :usuario_id, :tabela,:nome_viacoes, :acao, :detalhes, NOW())";
+        $sql = "INSERT INTO registro_atividades (usuario_id, tabela, registro_id, acao, detalhes, data_hora) 
+        VALUES (:usuario_id, :tabela, :registro_id, :acao, :detalhes, NOW())";
 
         $stmt = $this->pdo->prepare($sql);
 
         return $stmt->execute([
-            ':registro_id' => $registroId,
             ':usuario_id'  => $usuarioId,
             ':tabela'      => $tabela,
-            ':nome_viacoes'=> $nomeViacao,
+            ':registro_id' => $registroId,
             ':acao'        => $acao,
             ':detalhes'    => $detalhes
         ]);

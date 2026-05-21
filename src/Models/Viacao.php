@@ -30,8 +30,8 @@ final class Viacao
             cidade: (string) $row['cidade'],
             status: (int) $row['status'] === 1,
 
-            data_de_alteracao: $row['data_de_alteracao'] !== null
-                ? (new \DateTime($row['data_de_alteracao']))
+            data_de_alteracao: $row['data_alteracao'] !== null
+                ? (new \DateTime($row['data_alteracao']))
                     ->setTimezone(new \DateTimeZone('America/Sao_Paulo'))
                     ->format('d/m/Y H:i:s')
                 : null,

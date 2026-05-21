@@ -96,7 +96,7 @@ declare(strict_types=1);
                         <td class="tdindex"><?= $log->id ?></td>
                         <td class="tdindex"><?= htmlspecialchars($log->tabela) ?></td>
                         <td class="tdindex"><?= $log->registroId ?></td>
-                        <td class="tdindex"><?= htmlspecialchars($log->nome_viacoes ?? '---') ?></td>
+                        <td class="tdindex"><?= htmlspecialchars($log->nome_viacoes ?? 'nome') ?></td>
                         <td class="tdindex">
                             <span class="status-badge <?= $classe ?>"><?= $log->acao ?></span>
                         </td>
@@ -136,16 +136,7 @@ declare(strict_types=1);
     <div class="container-do-nav">
         <nav>
             <div class="btn-redirect">
-                <a href="/tasks" style=" color:white;text-decoration: none;">Task</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/tasks/create" style=" color:white;text-decoration: none;">Adicionar task</a>
-            </div>
-            <div class="btn-redirect">
                 <a href="/viacoes" style=" color:white;text-decoration: none;">Index Viações</a>
-            </div>
-            <div class="btn-redirect">
-                <a href="/viacoes/historico" style=" color:white;text-decoration: none;">Historico(CRUD)</a>
             </div>
             <div class="btn-redirect">
                 <a href="/logs" style=" color:white;text-decoration: none;">Historico(Join)</a>
