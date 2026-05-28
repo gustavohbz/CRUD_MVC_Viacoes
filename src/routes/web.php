@@ -20,6 +20,18 @@ $router->post('/viacoes/{id}/delete', [ViacaoController::class, 'destroy']);
 // ---logs e usuarios ---
 $router->get('/logs', [\App\Controllers\RegistroAtividadeController::class, 'index']);
 
+// --- usuários ---
+
+$router->get('/usuarios', [UsuariosController::class, 'index']);
+
+$router->get('/usuarios/create', [UsuariosController::class, 'create']);
+
+$router->post('/usuarios', [UsuariosController::class, 'store']);
+
+$router->get('/usuarios/{id}/edit', [UsuariosController::class, 'edit']);
+
+$router->post('/usuarios/{id}', [UsuariosController::class, 'update']);
+
 // autenticação e nível de Acesso
 $router->post('/login-do-botao', [UsuariosController::class, 'login']);
 $router->get('/rebaixar-acesso', [UsuariosController::class, 'rebaixar']);

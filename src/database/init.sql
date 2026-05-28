@@ -84,8 +84,8 @@ INSERT INTO usuarios
 VALUES
   (
     'Gustavo',
-    'bruno@gmail.com',
-    '123456',
+    'admin@admin.com',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
     1
   ),
   (
