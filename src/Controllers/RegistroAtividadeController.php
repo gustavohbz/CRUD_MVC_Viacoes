@@ -10,25 +10,25 @@ use App\Services\RegistroAtividadeService;
 
 class RegistroAtividadeController
 {
-    private RegistroAtividadeService $logger;
+  private RegistroAtividadeService $logger;
 
-    public function __construct(?RegistroAtividade $logger = null)
-    {
-        $this->logger = $logger ?? new RegistroAtividadeService(getPdo());
+  public function __construct(?RegistroAtividade $logger = null)
+  {
+    $this->logger = $logger ?? new RegistroAtividadeService(getPdo());
+  }
+
+  public function index(): void
+  {
+    try {
+      $historico = $this->logger->all();
+      $erro = false;
+
+      require __DIR__ . '/../views/logs/index.php';
+    } catch (\Throwable $e) {
+      $historico = [];
+      $erro = true;
+      $mensagemErro = $e->getMessage();
+      require __DIR__ . '/../views/logs/index.php';
     }
-
-    public function index(): void
-    {
-        try {
-            $historico = $this->logger->all();
-            $erro = false;
-
-            require __DIR__ . '/../views/logs/index.php';
-        } catch (\Throwable $e) {
-            $historico = [];
-            $erro = true;
-            $mensagemErro = $e->getMessage();
-            require __DIR__ . '/../views/logs/index.php';
-        }
-    }
+  }
 }

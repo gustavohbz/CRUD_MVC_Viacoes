@@ -2,170 +2,161 @@
 
 declare(strict_types=1);
 
-use App\Models\Usuario;
+use App\Models\Usuarios;
 
-/** @var list<Usuario> $users */
+/** @var list<Usuarios> $users */
+/** @var array $paginacao */
+/** @var array $filtros */
 
 ?>
 
-  <div class="title">
-    <div class="img-qp">
-      <img src="/media/logo_nova_grande.png">
-    </div>
+<div class="title">
+  <div class="img-qp">
+    <img src="/media/logo_nova_grande.png" alt="Logo Quero Passagem">
   </div>
+</div>
 
-<?php if (count($users) === 0): ?>
-  <div class="container">
-    <p>Nenhum usuário cadastrado.</p>
+<?php if (isset($_SESSION['usuario_id'])): ?>
+  <?php if ((int)($_SESSION['user_nivel'] ?? 0) === 1): ?>
+    <div style="background: gold; color: black; padding: 10px; text-align: center; font-weight: bold;">
+      MODO ADMINISTRADOR ATIVO
+    </div>
+  <?php endif; ?>
+  <div style="text-align: right; padding: 10px;">
+    <span>Olá, <?= htmlspecialchars($_SESSION['usuario_nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8') ?>.</span>
+    <a href="/logout" style="color: red; margin-left: 15px; text-decoration: none; font-weight: bold;">Sair / Logout</a>
   </div>
 <?php else: ?>
-
-  <br>
-
-  <?php if (isset($_SESSION['usuario_id'])): ?>
-
-    <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-      <div style="background: gold; color: black; padding: 10px; text-align: center;">
-        <strong>MODO ADMINISTRADOR ATIVO</strong>
-      </div>
-    <?php endif; ?>
-
-    <div style="text-align: right; margin-bottom: 10px; padding: 10px;">
-
-        <span>
-            Olá, <?= htmlspecialchars($_SESSION['usuario_nome'] ?? 'Usuário') ?>.
-        </span>
-
-      <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-        <span>Você tem permissão de administrador.</span>
-      <?php else: ?>
-        <span>Você está logado como usuário comum.</span>
-      <?php endif; ?>
-
-      <div class="container-do-header">
-        <a href="/logout"
-           style="color:red; margin-left:15px; text-decoration:none; font-weight:bold;">
-          Sair / Logout
-        </a>
-      </div>
-
+  <div style="text-align: right; padding: 10px;">
+    <div style="background: #0e2240; color: white; padding: 15px; border-radius: 5px; display: inline-block;">
+      <span>Para acessar o sistema, <a href="/login" style="font-weight: bold; color: white; text-decoration: underline;">faça login</a>.</span>
     </div>
+  </div>
+<?php endif; ?>
 
+<div class="container-content">
+
+  <?php if (!isset($_SESSION['user_nivel']) || !in_array((int)$_SESSION['user_nivel'], [0, 1], true)): ?>
+    <p style="color: white; text-align: center; padding: 20px;">Faça login para ver os usuários.</p>
   <?php else: ?>
 
-    <div class="title-do-quadro"
-         style="text-align:right; margin-bottom:10px; padding:10px;">
+    <?php
+    $queryFiltros = array_filter([
+      'nome'              => $filtros['nome'],
+      'email'             => $filtros['email'],
+      'mostrar_deletados' => $filtros['mostrar_deletados'] ? '1' : '',
+    ]);
+    ?>
 
-      <div class="title-do-quadro"
-           style="background:#0e2240; color:white; padding:15px;
-             border-radius:5px; border:1px solid; display:inline-block;">
-
-            <span>
-                Olá! Para acessar as funções do sistema,
-                <a href="/login"
-                   style="font-weight:bold; color:white; text-decoration:underline;">
-                    clique aqui
-                </a>
-                para fazer login.
-            </span>
-
+    <form method="get" action="/usuarios"
+          style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 15px; padding: 10px; background: #1a3560; border-radius: 8px;">
+      <div>
+        <label style="display: block; margin-bottom: 4px;">Nome</label>
+        <input type="text" name="nome"
+               value="<?= htmlspecialchars($filtros['nome'], ENT_QUOTES, 'UTF-8') ?>"
+               style="padding: 6px; border-radius: 4px; border: none;">
       </div>
-    </div>
+      <div>
+        <label style="display: block; margin-bottom: 4px;">E-mail</label>
+        <input type="text" name="email"
+               value="<?= htmlspecialchars($filtros['email'], ENT_QUOTES, 'UTF-8') ?>"
+               style="padding: 6px; border-radius: 4px; border: none;">
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; padding-bottom: 4px;">
+        <input type="checkbox" name="mostrar_deletados" value="1" id="chk_del_u"
+          <?= !empty($filtros['mostrar_deletados']) ? 'checked' : '' ?>>
+        <label for="chk_del_u" style="margin: 0;">Mostrar deletados</label>
+      </div>
+      <button type="submit" class="botao-enviar" style="margin: 0; padding: 8px 16px;">Filtrar</button>
+      <a href="/usuarios" class="btn-redirect" style="display: inline-flex; align-items: center; height: 36px;">Limpar</a>
 
-  <?php endif; ?>
+      <?php if ((int)($_SESSION['user_nivel'] ?? 0) === 1): ?>
+        <a href="/usuarios/create" class="botao-editar" style="display: inline-flex; align-items: center; height: 36px; margin-left: auto;">
+          + Novo Usuário
+        </a>
+      <?php endif; ?>
+    </form>
 
-  <div class="container-content">
-
-    <?php if (isset($_SESSION['user_nivel']) && in_array($_SESSION['user_nivel'], [0, 1])): ?>
-
+    <?php if (count($users) === 0): ?>
+      <p style="color: white; text-align: center; padding: 20px;">Nenhum usuário encontrado.</p>
+    <?php else: ?>
       <table>
-
         <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nome</th>
-          <th>Email</th>
-          <th>Nível</th>
-          <th>Data de Criação</th>
-          <th>Ações</th>
-        </tr>
-        </thead>
-
-        <tbody>
-
-        <?php foreach ($users as $user): ?>
-
           <tr>
-
-            <td><?= (int)$user->id ?></td>
-
-            <td>
-              <?= htmlspecialchars($user->nome, ENT_QUOTES, 'UTF-8') ?>
-            </td>
-
-            <td>
-              <?= htmlspecialchars($user->email, ENT_QUOTES, 'UTF-8') ?>
-            </td>
-
-            <td>
-              <?= (int)$user->nivel === 1 ? 'Administrador' : 'Usuário' ?>
-            </td>
-
-            <td>
-              <?= htmlspecialchars($user->data_criacao ?? 'N/A', ENT_QUOTES, 'UTF-8') ?>
-            </td>
-
-            <td>
-
-              <div class="div-btn"
-                   style="gap:5px; display:flex; align-items:center;">
-
-                <?php if (isset($_SESSION['user_nivel']) && in_array($_SESSION['user_nivel'], [0, 1])): ?>
-
-                  <a href="/usuarios/<?= (int)$user->id ?>/edit"
-                     class="botao-editar"
-                     style="padding:5px 10px; font-size:14px; width:100px;">
-
-                    Editar
-
-                  </a>
-
-                <?php endif; ?>
-
-                <?php if (isset($_SESSION['user_nivel']) && $_SESSION['user_nivel'] === 1): ?>
-
-                  <form method="post"
-                        action="/usuarios/<?= (int)$user->id ?>/delete"
-                        style="display:inline;"
-                        onsubmit="return confirm('Excluir esse usuário?');">
-
-                    <button type="submit"
-                            class="botao-delete-exclusao"
-                            style="padding:5px 10px; font-size:14px;
-                                            cursor:pointer; width:100px;">
-
-                      Excluir
-
-                    </button>
-
-                  </form>
-
-                <?php endif; ?>
-
-              </div>
-
-            </td>
-
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Nível</th>
+            <th>Criação</th>
+            <th>Ações</th>
           </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($users as $user): ?>
+            <tr style="<?= $user->deletado() ? 'background: #f5f5f5; opacity: 0.75;' : '' ?>">
+              <td><?= (int)$user->id ?></td>
+              <td><?= htmlspecialchars($user->nome ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+              <td><?= htmlspecialchars($user->email ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+              <td>
+                <?php if ($user->deletado()): ?>
+                  <span class="status-badge inativo">DELETADO</span>
+                <?php else: ?>
+                  <span class="status-badge <?= $user->admin === 1 ? 'ativo' : 'inativo' ?>">
+                    <?= $user->admin === 1 ? 'Administrador' : 'Usuário' ?>
+                  </span>
+                <?php endif; ?>
+              </td>
+              <td><?= htmlspecialchars($user->data_criacao, ENT_QUOTES, 'UTF-8') ?></td>
+              <td>
+                <div class="div-btn" style="gap: 4px; display: flex; align-items: center; flex-wrap: wrap; justify-content: center;">
+                  <a href="/usuarios/<?= (int)$user->id ?>" class="btn-redirect"
+                     style="padding: 5px 8px; font-size: 13px; width: 60px;">Ver</a>
 
-        <?php endforeach; ?>
+                  <?php if ($user->deletado()): ?>
+                    <form method="post" action="/usuarios/<?= (int)$user->id ?>/restore" style="display: inline;">
+                      <button type="submit" class="botao-editar"
+                              style="padding: 5px 8px; font-size: 13px; width: 80px; cursor: pointer;">
+                        Restaurar
+                      </button>
+                    </form>
+                  <?php else: ?>
+                    <a href="/usuarios/<?= (int)$user->id ?>/edit" class="botao-editar"
+                       style="padding: 5px 8px; font-size: 13px; width: 60px;">Editar</a>
 
+                    <?php if ((int)($_SESSION['user_nivel'] ?? 0) === 1): ?>
+                      <form method="post" action="/usuarios/<?= (int)$user->id ?>/delete" style="display: inline;"
+                            onsubmit="return confirm('Excluir este usuário?');">
+                        <button type="submit" class="botao-delete-exclusao"
+                                style="padding: 5px 8px; font-size: 13px; width: 60px; cursor: pointer;">
+                          Excluir
+                        </button>
+                      </form>
+                    <?php endif; ?>
+                  <?php endif; ?>
+                </div>
+              </td>
+            </tr>
+          <?php endforeach; ?>
         </tbody>
-
       </table>
 
+      <?php if ($paginacao['total_paginas'] > 1): ?>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px;">
+          <?php if ($paginacao['pagina_atual'] > 1): ?>
+            <a href="?<?= http_build_query(array_merge($queryFiltros, ['pagina' => $paginacao['pagina_atual'] - 1])) ?>"
+               class="btn-redirect">← Anterior</a>
+          <?php endif; ?>
+          <span style="color: white;">
+            Página <?= $paginacao['pagina_atual'] ?> de <?= $paginacao['total_paginas'] ?>
+            (<?= $paginacao['total'] ?> registros)
+          </span>
+          <?php if ($paginacao['pagina_atual'] < $paginacao['total_paginas']): ?>
+            <a href="?<?= http_build_query(array_merge($queryFiltros, ['pagina' => $paginacao['pagina_atual'] + 1])) ?>"
+               class="btn-redirect">Próxima →</a>
+          <?php endif; ?>
+        </div>
+      <?php endif; ?>
     <?php endif; ?>
 
-  </div>
-
-<?php endif; ?>
+  <?php endif; ?>
+</div>

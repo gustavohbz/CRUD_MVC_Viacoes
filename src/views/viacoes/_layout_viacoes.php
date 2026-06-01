@@ -55,7 +55,7 @@ $flash = View::pullFlash();
         </div>
 
         <div class="btn-redirect">
-          <a href="/usuários" style="color:white;text-decoration:none;">
+          <a href="/usuarios" style="color:white;text-decoration:none;">
             Tabela Usuários
           </a>
         </div>
@@ -96,7 +96,7 @@ $flash = View::pullFlash();
                style="margin-bottom:15px;color:white;text-decoration:none;">
               Exportar CSV
             </a>
-          </div>
+          <div/>
 
           <div class="btn-redirect">
             <a href="/viacoes/create"

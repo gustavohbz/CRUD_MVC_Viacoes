@@ -35,6 +35,22 @@ final class RegistroAtividadeService
     return $registros;
   }
 
+  public function findByRegistro(string $tabela, int $registroId): array
+  {
+    $sql = "SELECT r.*, u.nome AS nome_usuario, v.nome AS nome_viacao
+            FROM registro_atividades r
+            LEFT JOIN usuarios u ON r.usuario_id = u.id
+            LEFT JOIN viacoes v ON r.registro_id = v.id AND r.tabela = 'viacoes'
+            WHERE r.tabela = :tabela AND r.registro_id = :registro_id
+            ORDER BY r.id DESC";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['tabela' => $tabela, 'registro_id' => $registroId]);
+    return array_map(
+      fn($row) => RegistroAtividade::fromRow($row),
+      $stmt->fetchAll(PDO::FETCH_ASSOC)
+    );
+  }
+
   /**
    * GRAVAR: Salva a ação no banco com o nome da viação isolado.
    */
