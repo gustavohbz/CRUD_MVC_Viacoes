@@ -35,7 +35,7 @@ final class ViacaoController
       'mostrar_deletados' => !empty($_GET['mostrar_deletados']),
     ];
 
-    $dadosPaginados = $this->viacaoService->allPaginado($filtros, $pagina, 15);
+    $dadosPaginados = $this->viacaoService->allPaginado($filtros, $pagina, 5);
 
     View::render('viacoes/index_viacoes', [
       'title_da_pagina' => 'Viações',

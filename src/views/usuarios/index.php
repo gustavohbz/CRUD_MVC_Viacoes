@@ -144,7 +144,7 @@ use App\Models\Usuarios;
         <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px;">
           <?php if ($paginacao['pagina_atual'] > 1): ?>
             <a href="?<?= http_build_query(array_merge($queryFiltros, ['pagina' => $paginacao['pagina_atual'] - 1])) ?>"
-               class="btn-redirect">← Anterior</a>
+               class="btn-redirect">Anterior</a>
           <?php endif; ?>
           <span style="color: white;">
             Página <?= $paginacao['pagina_atual'] ?> de <?= $paginacao['total_paginas'] ?>
@@ -152,7 +152,7 @@ use App\Models\Usuarios;
           </span>
           <?php if ($paginacao['pagina_atual'] < $paginacao['total_paginas']): ?>
             <a href="?<?= http_build_query(array_merge($queryFiltros, ['pagina' => $paginacao['pagina_atual'] + 1])) ?>"
-               class="btn-redirect">Próxima →</a>
+               class="btn-redirect">Próxima</a>
           <?php endif; ?>
         </div>
       <?php endif; ?>

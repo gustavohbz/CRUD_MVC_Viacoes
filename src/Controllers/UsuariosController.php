@@ -47,7 +47,7 @@ class UsuariosController
       'mostrar_deletados' => !empty($_GET['mostrar_deletados']),
     ];
 
-    $dadosPaginados = $this->service->allPaginado($filtros, $pagina, 15);
+    $dadosPaginados = $this->service->allPaginado($filtros, $pagina, 5);
 
     View::render('usuarios/index', [
       'title_da_pagina' => 'Usuários',
