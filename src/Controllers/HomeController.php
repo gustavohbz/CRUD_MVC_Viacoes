@@ -7,28 +7,28 @@ use App\Services\ViacaoService;
 
 final class HomeController
 {
-private ViacaoService $viacoes;
+  private ViacaoService $viacoes;
 
-public function __construct(?ViacaoService $viacoes = null)
-{
-$this->viacoes = $viacoes ?? new ViacaoService();
-}
+  public function __construct(?ViacaoService $viacoes = null)
+  {
+    $this->viacoes = $viacoes ?? new ViacaoService();
+  }
 
-public function index(): void
-{
-try {
+  public function index(): void
+  {
+    try {
 // busca dados
-$viacoesAtivas = $this->viacoes->allAtivas();
-$erroConexao = false;
-require __DIR__ . '/../views/viacoes/home/index.php';
+      $viacoesAtivas = $this->viacoes->allAtivas();
+      $erroConexao = false;
+      require __DIR__ . '/../views/viacoes/home/index.php';
 
-} catch (\Throwable $e) {
+    } catch (\Throwable $e) {
 
 // fallback caso dê erro no banco
-$viacoesAtivas = [];
-$erroConexao = true;
+      $viacoesAtivas = [];
+      $erroConexao = true;
 
-require __DIR__ . '/../views/viacoes/home/index.php';
-}
-}
+      require __DIR__ . '/../views/viacoes/home/index.php';
+    }
+  }
 }

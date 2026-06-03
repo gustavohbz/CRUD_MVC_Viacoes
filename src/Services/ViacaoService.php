@@ -9,143 +9,140 @@ use PDO;
 
 final class ViacaoService
 {
-    private PDO $pdo;
+  private PDO $pdo;
 
-    public function __construct(?PDO $pdo = null)
-    {
-        $this->pdo = $pdo ?? \getPdo();
+  public function __construct(?PDO $pdo = null)
+  {
+    $this->pdo = $pdo ?? \getPdo();
+  }
+
+  public function allPaginado(array $filtros, int $pagina, int $porPagina): array
+  {
+    $conditions = [];
+    $params     = [];
+
+    if (empty($filtros['mostrar_deletados'])) {
+      $conditions[] = 'deleted_at IS NULL';
+    }
+    if (!empty($filtros['nome'])) {
+      $conditions[] = 'nome LIKE :nome';
+      $params['nome'] = '%' . $filtros['nome'] . '%';
+    }
+    if (!empty($filtros['cidade'])) {
+      $conditions[] = 'cidade LIKE :cidade';
+      $params['cidade'] = '%' . $filtros['cidade'] . '%';
+    }
+    if ($filtros['status'] !== '') {
+      $conditions[] = 'status = :status';
+      $params['status'] = (int)$filtros['status'];
     }
 
-    public function all(): array
-    {
-        $stmt = $this->pdo->query('SELECT * FROM viacoes ORDER BY id DESC');
-        $rows = $stmt->fetchAll();
+    $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
-        $nomeViacoes = [];
-        foreach ($rows as $row) {
-            $nomeViacoes[] = Viacao::fromRow($row);
-        }
+    $countStmt = $this->pdo->prepare("SELECT COUNT(*) FROM viacoes $where");
+    $countStmt->execute($params);
+    $total = (int)$countStmt->fetchColumn();
 
-        return $nomeViacoes;
+    $offset = ($pagina - 1) * $porPagina;
+    $stmt = $this->pdo->prepare("SELECT * FROM viacoes $where ORDER BY id DESC LIMIT :limit OFFSET :offset");
+    foreach ($params as $k => $v) {
+      $stmt->bindValue(":$k", $v);
+    }
+    $stmt->bindValue(':limit', $porPagina, PDO::PARAM_INT);
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return [
+      'items'         => array_map(fn($r) => Viacao::fromRow($r), $stmt->fetchAll()),
+      'total'         => $total,
+      'pagina_atual'  => $pagina,
+      'total_paginas' => max(1, (int)ceil($total / $porPagina)),
+      'por_pagina'    => $porPagina,
+    ];
+  }
+
+  public function find(int $id): ?Viacao
+  {
+    $stmt = $this->pdo->prepare('SELECT * FROM viacoes WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $row = $stmt->fetch();
+    return is_array($row) ? Viacao::fromRow($row) : null;
+  }
+
+  public function findById(int $id): ?Viacao
+  {
+    return $this->find($id);
+  }
+
+  public function create(array $dados): int
+  {
+    $logo = null;
+    if (!empty($_FILES['logo']['name'])) {
+      $logo = $this->uploadFile($_FILES['logo']);
     }
 
-    public function find(int $id): ?Viacao
-    {
-        $stmt = $this->pdo->prepare('SELECT * FROM viacoes WHERE id = :id');
-        $stmt->execute(['id' => $id]);
+    $stmt = $this->pdo->prepare(
+      'INSERT INTO viacoes (nome, url, cidade, status, logo) VALUES (:nome, :url, :cidade, :status, :logo)'
+    );
+    $stmt->execute([
+      'nome'   => $dados['nome'],
+      'url'    => $dados['url'] ?? '',
+      'cidade' => $dados['cidade'] ?? null,
+      'status' => (int)($dados['status'] ?? 0),
+      'logo'   => $logo,
+    ]);
+    return (int)$this->pdo->lastInsertId();
+  }
 
-        $row = $stmt->fetch();
-        if (!is_array($row)) {
-            return null;
-        }
-        return Viacao::fromRow($row);
+  public function update(int $id, array $dados): bool
+  {
+    $original = $this->find($id);
+    $logoAtual = $original?->logo;
+
+    if (!empty($_POST['remover_logo'])) {
+      $logoAtual = null;
+    } elseif (!empty($_FILES['logo']['name'])) {
+      $logoAtual = $this->uploadFile($_FILES['logo']);
     }
 
-    public function create(
-        string $nome,
-        string $url,
-        ?string $cidade,
-        bool $status,
-        ?array $file = null
-    ): int {
-        $logo = null;
+    $stmt = $this->pdo->prepare(
+      'UPDATE viacoes SET nome=:nome, url=:url, cidade=:cidade, status=:status, logo=:logo WHERE id=:id'
+    );
+    return $stmt->execute([
+      'id'     => $id,
+      'nome'   => $dados['nome'],
+      'url'    => $dados['url'] ?? '',
+      'cidade' => $dados['cidade'] ?? null,
+      'status' => (int)($dados['status'] ?? 0),
+      'logo'   => $logoAtual,
+    ]);
+  }
 
-        if ($file && isset($file['name']) && $file['name'] !== '') {
-            $logo = $this->uploadFile($file);
-        }
+  public function delete(int $id): bool
+  {
+    $stmt = $this->pdo->prepare('UPDATE viacoes SET deleted_at = NOW() WHERE id=:id AND deleted_at IS NULL');
+    return $stmt->execute(['id' => $id]);
+  }
 
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO viacoes 
-            (nome, url, cidade, status, logo)
-            VALUES
-            (:nome, :url, :cidade, :status, :logo)'
-        );
+  public function restore(int $id): bool
+  {
+    $stmt = $this->pdo->prepare('UPDATE viacoes SET deleted_at = NULL WHERE id=:id');
+    return $stmt->execute(['id' => $id]);
+  }
 
-        $stmt->execute([
-            'nome'   => $nome,
-            'url'    => $url,
-            'cidade' => $cidade,
-            'status' => $status ? 1 : 0,
-            'logo'   => $logo
-        ]);
+  public function allAtivas(): array
+  {
+    $stmt = $this->pdo->query(
+      'SELECT * FROM viacoes WHERE status=1 AND deleted_at IS NULL ORDER BY id ASC LIMIT 10'
+    );
+    return array_map(fn($r) => Viacao::fromRow($r), $stmt->fetchAll());
+  }
 
-        $id = (int) $this->pdo->lastInsertId();
-
-        return $id;
-    }
-
-    public function update(
-        int $id,
-        string $nome,
-        string $url,
-        ?string $cidade,
-        bool $status,
-        ?array $logo = null,
-        bool $removerLogo = false
-    ): bool {
-        $original = $this->find($id);
-        $nomeLogoParaBanco = $original ? $original->logo : null;
-
-        if ($removerLogo) {
-            $nomeLogoParaBanco = null;
-        } elseif ($logo !== null && isset($logo['tmp_name']) && $logo['name'] !== '') {
-            $nomeLogoParaBanco = $this->uploadFile($logo);
-        }
-
-        $stmt = $this->pdo->prepare(
-            'UPDATE viacoes 
-                SET nome = :nome, url = :url, cidade = :cidade, status = :status, logo = :logo
-                WHERE id = :id'
-        );
-
-        $sucesso = $stmt->execute([
-            'id'     => $id,
-            'nome'   => $nome,
-            'url'    => $url,
-            'cidade' => $cidade,
-            'status' => $status ? 1 : 0,
-            'logo'   => $nomeLogoParaBanco
-        ]);
-
-        return $sucesso;
-    }
-
-    public function delete(int $id): bool
-    {
-        $stmt = $this->pdo->prepare('DELETE FROM viacoes WHERE id = :id');
-        $sucesso = $stmt->execute(['id' => $id]);
-        return $sucesso;
-    }
-    private function uploadFile(array $file): string
-    {
-        // Forçar extensão minúscula para evitar BO no Linux
-        $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-
-        // Hash MD5 + Uniqid para garantir que o nome seja único e seguro
-        $nomenovo = md5(uniqid((string)rand(), true)) . '.' . $extension;
-
-        // Ajuste de caminho: verifique se a pasta existe
-        $path = __DIR__ . '/../public/uploads/' . $nomenovo;
-
-        if (move_uploaded_file($file['tmp_name'], $path)) {
-            return $nomenovo;
-        }
-
-        return ''; // Caso o upload falhe
-    }
-    public function allAtivas(): array
-    {
-        $stmt = $this->pdo->query(
-            'SELECT * FROM viacoes WHERE status = 1 ORDER BY id ASC LIMIT 10'
-        );
-
-        $rows = $stmt->fetchAll();
-
-        $brands = [];
-        foreach ($rows as $row) {
-            $brands[] = Viacao::fromRow($row);
-        }
-
-        return $brands;
-    }
+  private function uploadFile(array $file): string
+  {
+    $ext  = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $nome = md5(uniqid((string)rand(), true)) . '.' . $ext;
+    $path = __DIR__ . '/../public/uploads/' . $nome;
+    return move_uploaded_file($file['tmp_name'], $path) ? $nome : '';
+  }
 }

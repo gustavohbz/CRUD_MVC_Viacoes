@@ -30,7 +30,7 @@ services:
       MYSQL_DATABASE: viacoes
       MYSQL_ROOT_PASSWORD: root123
     ports:
-      - "3308:3306"
+      - "3310:3306"
     volumes:
       - mvc_mysql_data:/var/lib/mysql
       - ./src/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro

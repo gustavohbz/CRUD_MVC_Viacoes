@@ -10,300 +10,285 @@ use App\Services\ViacaoService;
 
 final class ViacaoController
 {
-    private ViacaoService $viacaoService;
-    private RegistroAtividadeService $registroAtividadeService;
+  private ViacaoService $viacaoService;
+  private RegistroAtividadeService $registroAtividadeService;
 
-    public function __construct(
-        ?ViacaoService            $viacaoService2 = null,
-        ?RegistroAtividadeService $registroAtividadeService = null
-    ) {
-        $this->viacaoService = $viacaoService2 ?? new ViacaoService();
-        $this->registroAtividadeService = $registroAtividadeService ?? new RegistroAtividadeService();
+  public function __construct(
+    ?ViacaoService $viacaoService = null,
+    ?RegistroAtividadeService $registroAtividadeService = null
+  ) {
+    if (session_status() === PHP_SESSION_NONE) {
+      session_start();
+    }
+    $this->viacaoService            = $viacaoService ?? new ViacaoService();
+    $this->registroAtividadeService = $registroAtividadeService ?? new RegistroAtividadeService(\getPdo());
+  }
+
+  /** GET /viacoes */
+  public function index(): void
+  {
+    $pagina  = max(1, (int)($_GET['pagina'] ?? 1));
+    $filtros = [
+      'nome'              => trim($_GET['nome'] ?? ''),
+      'cidade'            => trim($_GET['cidade'] ?? ''),
+      'status'            => $_GET['status'] ?? '',
+      'mostrar_deletados' => !empty($_GET['mostrar_deletados']),
+    ];
+
+    $dadosPaginados = $this->viacaoService->allPaginado($filtros, $pagina, 5);
+
+    View::render('viacoes/index_viacoes', [
+      'title_da_pagina' => 'Viações',
+      'brands'          => $dadosPaginados['items'],
+      'paginacao'       => $dadosPaginados,
+      'filtros'         => $filtros,
+    ], 'viacoes/_layout_viacoes');
+  }
+
+  /** GET /viacoes/historico */
+  public function historico(): void
+  {
+    $historico = $this->registroAtividadeService->all();
+
+    View::render('viacoes/historico_alteracoes', [
+      'title_da_pagina' => 'Histórico de Alterações',
+      'historico'       => $historico,
+    ], 'viacoes/_layout_viacoes');
+  }
+
+  /** GET /viacoes/{id} */
+  public function show(int $id): void
+  {
+    $viacao = $this->viacaoService->findById($id);
+
+    if (!$viacao) {
+      header('Location: /viacoes');
+      exit;
     }
 
-    public function index(): void
-    {
-        $conteudoviacoes = $this->viacaoService->all();
-        View::render('viacoes/index_viacoes', [
-            'title_da_pagina' => 'Viações',
-            'brands' => $conteudoviacoes,
-        ], 'viacoes/_layout_viacoes');
+    $historico = $this->registroAtividadeService->findByRegistro('viacoes', $id);
+
+    View::render('viacoes/show_viacao', [
+      'title_da_pagina' => 'Visualizar Viação',
+      'brand'           => $viacao,
+      'historico'       => $historico,
+    ], 'viacoes/_layout_viacoes');
+  }
+
+  /** GET /viacoes/create */
+  public function create(): void
+  {
+    View::render('viacoes/create_viacoes', [
+      'title_da_pagina' => 'Criar Viação',
+      'old'             => [],
+      'errors'          => [],
+    ], 'viacoes/_layout_viacoes');
+  }
+
+  /** POST /viacoes */
+  public function store(): void
+  {
+    $dados = [
+      'nome'   => trim($_POST['nome'] ?? ''),
+      'cidade' => trim($_POST['cidade'] ?? ''),
+      'url'    => trim($_POST['url'] ?? ''),
+      'status' => (int)($_POST['status'] ?? 0),
+    ];
+
+    $errors = [];
+    if (empty($dados['nome'])) {
+      $errors[] = 'O nome da viação é obrigatório.';
     }
 
-    public function historico(): void
-    {
-        $historico = $this->registroAtividadeService->all();
-        View::render('viacoes/historico_alteracoes', [
-            'title_da_pagina' => 'Histórico de Alterações',
-            'historico' => $historico,
-            'erro' => false,
-            'mensagemErro' => null
-        ], 'viacoes/_layout_viacoes');
+    if ($errors !== []) {
+      View::render('viacoes/create_viacoes', [
+        'title_da_pagina' => 'Criar Viação',
+        'old'             => $dados,
+        'errors'          => $errors,
+      ], 'viacoes/_layout_viacoes');
+      return;
     }
 
-    public function create(): void
-    {
-        $this->autenticar(); // PROTEGIDO
+    $idInserido = $this->viacaoService->create($dados);
 
-        View::render('viacoes/create_viacoes', [
-            'title' => 'Adicionar Viação',
-            'errors' => [],
-            'old' => ['nome' => '', 'cidade' => '', 'url' => '', 'status' => '0'],
-        ], 'viacoes/_layout_viacoes');
+    if ($idInserido && isset($_SESSION['usuario_id'])) {
+      $this->registroAtividadeService->registrar(
+        usuarioId:  (int)$_SESSION['usuario_id'],
+        tabela:     'viacoes',
+        registroId: $idInserido,
+        acao:       'CRIAR',
+        detalhes:   "Viação '{$dados['nome']}' cadastrada."
+      );
     }
 
-    public function store(): void
-    {
-        $this->autenticar(); // PROTEGIDO
+    View::flash('success', "Viação '{$dados['nome']}' criada com sucesso.");
+    header('Location: /viacoes');
+    exit;
+  }
 
-        $nome = trim((string)($_POST['nome'] ?? ''));
-        $url = trim((string)($_POST['url'] ?? ''));
-        $cidade = trim((string)($_POST['cidade'] ?? ''));
-        $status = isset($_POST['status']);
-        $file = $_FILES['logo'] ?? null;
+  /** GET /viacoes/{id}/edit */
+  public function edit(int $id): void
+  {
+    $viacao = $this->viacaoService->findById($id);
 
-        $errors = $this->validate($nome);
-
-        if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-            if ($file['error'] !== UPLOAD_ERR_OK) {
-                $errors[] = "Ocorreu um erro técnico ao receber a imagem.";
-            } else {
-                if ($file['size'] > 2 * 1024 * 1024) {
-                    $errors[] = "Erro de Tamanho";
-                }
-
-                $finfo = new \finfo(FILEINFO_MIME_TYPE);
-                $mimeType = $finfo->file($file['tmp_name']);
-                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'text/xml'];
-
-                if (!in_array($mimeType, $allowedTypes)) {
-                    $errors[] = "Ké rakía o cába é?";
-                }
-            }
-        }
-
-        if ($errors !== []) {
-            View::render('viacoes/create_viacoes', [
-                'title' => 'Adicionar Viação',
-                'errors' => $errors,
-                'old' => compact('nome', 'url', 'cidade', 'status'),
-            ], 'viacoes/_layout_viacoes');
-            return;
-        }
-
-        $novoId = $this->viacaoService->create($nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
-
-        if ($novoId) {
-            $this->registroAtividadeService->registrar(
-                usuarioId: (int)$_SESSION['usuario_id'],
-                tabela: 'viacoes',
-                registroId: $novoId,
-                acao: 'CADASTRAR',
-                detalhes: "Nova viação inserida"
-            );
-        }
-
-        header('Location: /viacoes');
-        exit;
+    if (!$viacao) {
+      header('Location: /viacoes');
+      exit;
     }
 
-    public function edit(int $id): void
-    {
-        $this->autenticar(); // PROTEGIDO
+    View::render('viacoes/edit_viacoes', [
+      'title_da_pagina' => 'Editar Viação',
+      'marca'           => $viacao,
+      'old'             => [
+        'nome'   => $viacao->nome,
+        'url'    => $viacao->url ?? '',
+        'cidade' => $viacao->cidade ?? '',
+        'status' => $viacao->status,
+      ],
+      'errors'          => [],
+    ], 'viacoes/_layout_viacoes');
+  }
 
-        $conteudoviacoes = $this->viacaoService->find($id);
-        if ($conteudoviacoes === null) {
-            http_response_code(404);
-            return;
-        }
+  /** POST /viacoes/{id} */
+  public function update(int $id): void
+  {
+    $antigo = $this->viacaoService->findById($id);
 
-        View::render('viacoes/edit_viacoes', [
-            'title' => 'Editar Viação',
-            'marca' => $conteudoviacoes,
-            'errors' => [],
-            'old' => [
-                'nome' => $conteudoviacoes->nome,
-                'cidade' => $conteudoviacoes->cidade,
-                'url' => $conteudoviacoes->url,
-                'status' => $conteudoviacoes->status,
-            ],
-        ], 'viacoes/_layout_viacoes');
+    $dados = [
+      'nome'   => trim($_POST['nome'] ?? ''),
+      'cidade' => trim($_POST['cidade'] ?? ''),
+      'url'    => trim($_POST['url'] ?? ''),
+      'status' => (int)($_POST['status'] ?? 0),
+    ];
+
+    $errors = [];
+    if (empty($dados['nome'])) {
+      $errors[] = 'O nome da viação é obrigatório.';
     }
 
-    public function update(int $id): void
-    {
-        $this->autenticar(); //chamada do teste de autenticação
-
-        $original = $this->viacaoService->find($id);
-        if (!$original) {
-            header('Location: /viacoes');
-            exit;
-        }
-
-        $nome = trim((string)($_POST['nome'] ?? ''));
-        $url = trim((string)($_POST['url'] ?? ''));
-        $cidade = trim((string)($_POST['cidade'] ?? ''));
-        $status = isset($_POST['status']);
-        $file = $_FILES['logo'] ?? null;
-
-        $errors = $this->validate($nome);
-
-        if ($file && isset($file['tmp_name']) && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-            if ($file['error'] !== UPLOAD_ERR_OK) {
-                $errors[] = "Tá achando que espaço dá em árvore? Tamanho máximo é de 2MB.";
-            } else {
-                if ($file['size'] > 2 * 1024 * 1024) {
-                    $errors[] = "Tá achando que espaço dá em árvore? Tamanho máximo é de 2MB.";
-                }
-
-                $finfo = new \finfo(FILEINFO_MIME_TYPE);
-                $mimeType = $finfo->file((string)$file['tmp_name']);
-                $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
-
-                if (!in_array($mimeType, $allowedTypes)) {
-                    $errors[] = "Ké rakia o caba é, boy? Tá na maldade.";
-                }
-            }
-        }
-
-        if ($errors !== []) {
-            View::render('viacoes/edit_viacoes', [
-                'title' => 'Editar Viação',
-                'errors' => $errors,
-                'marca' => $original,
-            ], 'viacoes/_layout_viacoes');
-            return;
-        }
-
-        $antes = [];
-        $depois = [];
-
-        if ($original->nome !== $nome) {
-            $antes['nome'] = $original->nome;
-            $depois['nome'] = $nome;
-        }
-
-        if ($original->url !== $url) {
-            $antes['url'] = $original->url;
-            $depois['url'] = $url;
-        }
-
-        if ($original->cidade !== ($cidade !== '' ? $cidade : null)) {
-            $antes['cidade'] = $original->cidade;
-            $depois['cidade'] = $cidade !== '' ? $cidade : null;
-        }
-
-        if ($original->status !== $status) {
-            $antes['status'] = $original->status ? 'Ativo' : 'Inativo';
-            $depois['status'] = $status ? 'Ativo' : 'Inativo';
-        }
-
-        $sucesso = $this->viacaoService->update($id, $nome, $url, $cidade !== '' ? $cidade : null, $status, $file);
-
-        if ($sucesso && !empty($antes)) {//aqui ele guardou no json
-            $jsonDetalhes = json_encode([
-                'antes' => $antes,
-                'depois' => $depois
-            ], JSON_UNESCAPED_UNICODE);
-
-            $this->registroAtividadeService->registrar(
-                usuarioId: (int)$_SESSION['usuario_id'],
-                tabela: 'viacoes',
-                registroId: $id,
-                acao: 'EDITAR',
-                detalhes: $jsonDetalhes
-            );
-        }
-
-        header('Location: /viacoes');
-        exit;
+    if ($errors !== [] && $antigo) {
+      View::render('viacoes/edit_viacoes', [
+        'title_da_pagina' => 'Editar Viação',
+        'marca'           => $antigo,
+        'old'             => $dados,
+        'errors'          => $errors,
+      ], 'viacoes/_layout_viacoes');
+      return;
     }
 
-    public function destroy(int $id): void
-    {
-        $this->autenticar();
+    $sucesso = $this->viacaoService->update($id, $dados);
 
-        $viacao = $this->viacaoService->find($id);
-        if ($viacao === null) return;
+    if ($sucesso && $antigo && isset($_SESSION['usuario_id'])) {
+      $alteracoes = [];
+      if ($antigo->nome !== $dados['nome']) {
+        $alteracoes[] = "Nome: '{$antigo->nome}' -> '{$dados['nome']}'";
+      }
+      if (($antigo->cidade ?? '') !== $dados['cidade']) {
+        $alteracoes[] = "Cidade: '{$antigo->cidade}' -> '{$dados['cidade']}'";
+      }
+      if (($antigo->url ?? '') !== $dados['url']) {
+        $alteracoes[] = "URL: '{$antigo->url}' -> '{$dados['url']}'";
+      }
+      if ($antigo->status !== ($dados['status'] === 1)) {
+        $alteracoes[] = "Status: '" . ($antigo->status ? 'Ativo' : 'Inativo') . "' -> '" . ($dados['status'] === 1 ? 'Ativo' : 'Inativo') . "'";
+      }
 
-        if ($this->viacaoService->delete($id)) {
-            $this->registroAtividadeService->registrar(
-                usuarioId: (int)$_SESSION['usuario_id'],
-                tabela: 'viacoes',
-                registroId: $id,
-                acao: 'EXCLUIR',
-                detalhes: "Viação Removida."
-            );
-        }
+      $detalhes = !empty($alteracoes)
+        ? 'Campos alterados: ' . implode(', ', $alteracoes)
+        : 'Nenhuma alteração de valores.';
 
-        header('Location: /viacoes');
-        exit;
+      $this->registroAtividadeService->registrar(
+        usuarioId:  (int)$_SESSION['usuario_id'],
+        tabela:     'viacoes',
+        registroId: $id,
+        acao:       'EDITAR',
+        detalhes:   $detalhes
+      );
     }
 
-    private function validate(string $nome): array
-    {
-        $errors = [];
-        if ($nome === '') $errors[] = 'O nome da Viação é obrigatório.';
-        if (strlen($nome) > 150) $errors[] = 'O nome da Viação deve ter no máximo 150 caracteres.';
-        return $errors;
+    View::flash('success', 'Viação atualizada com sucesso.');
+    header('Location: /viacoes');
+    exit;
+  }
+
+  /** POST /viacoes/{id}/delete */
+  public function destroy(int $id): void
+  {
+    $sucesso = $this->viacaoService->delete($id);
+
+    if ($sucesso && isset($_SESSION['usuario_id'])) {
+      $this->registroAtividadeService->registrar(
+        usuarioId:  (int)$_SESSION['usuario_id'],
+        tabela:     'viacoes',
+        registroId: $id,
+        acao:       'EXCLUIR',
+        detalhes:   'Viação movida para a lixeira (soft delete).'
+      );
     }
 
-    //aqui ele puxa a função de autenticação onde é verificado se há algum usuario logado
-    protected function autenticar(): void
-    {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-        if (!isset($_SESSION['usuario_id'])) {
-            header('Location: /usuario-nao-cadastrado');
-            exit;
-        }
+    View::flash('success', 'Viação excluída.');
+    header('Location: /viacoes');
+    exit;
+  }
+
+  /** POST /viacoes/{id}/restore */
+  public function restore(int $id): void
+  {
+    $sucesso = $this->viacaoService->restore($id);
+
+    if ($sucesso && isset($_SESSION['usuario_id'])) {
+      $this->registroAtividadeService->registrar(
+        usuarioId:  (int)$_SESSION['usuario_id'],
+        tabela:     'viacoes',
+        registroId: $id,
+        acao:       'RESTAURAR',
+        detalhes:   'Viação restaurada.'
+      );
     }
 
-    // Função para exportar histórico em CSV
-    public function exportarCsv()
-    {
-        $this->autenticar();
-        $historico = $this->registroAtividadeService->all();
-        if (empty($historico)) {
-            header("Location: /viacoes/historico?error=vazio");
-            exit;
-        }
-        // Limpa e desativa qualquer aviso ou espaço em branco
-        if (ob_get_length()) {
-            ob_end_clean();
-        }
-        $nomeArquivo = 'Registro_Atividades_' . date('Y-m-d') . '.csv';
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="' . $nomeArquivo . '"');
-        $output = fopen('php://output', 'w');
-        // Adiciona o BOM do UTF-8 para o Excel ler acentos em português corretamente
-        fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
-        fputcsv($output, ['ID', 'Usuário ID', 'Tabela', 'Registro ID', 'Viação', 'Ação', 'Detalhes', 'Data'], ';', '"', "\\");
+    View::flash('success', 'Viação restaurada com sucesso.');
+    header('Location: /viacoes');
+    exit;
+  }
 
-        foreach ($historico as $item) {
-            // Garante que o tratamento correto caso venha objeto ou array do service
-            $linha = is_object($item) ? (array) $item : $item;
-            // Limpa quebras de linha e ponto e vírgula do JSON de detalhes para não quebrar colunas no Excel
-            $detalhesLimpos = $linha['detalhes'] ?? '';
-            if (is_array($detalhesLimpos)) {
-                $detalhesLimpos = json_encode($detalhesLimpos, JSON_UNESCAPED_UNICODE);
-            }
-            if (is_string($detalhesLimpos)) {
-                $detalhesLimpos = str_replace(["\r", "\n", ";"], [" ", " ", " "], $detalhesLimpos);
-            }
-            fputcsv($output, [
-                $linha['id'] ?? $linha['ID'] ?? '',
-                $linha['usuario_id'] ?? $linha['usuarioId'] ?? '',
-                $linha['tabela'] ?? '',
-                $linha['registro_id'] ?? $linha['registroId'] ?? '',
-                $linha['nome_viacoes'] ?? $linha['nomeViacao'] ?? '',
-                $linha['acao'] ?? $linha['acao'],
-                $detalhesLimpos,
-                $linha['criado_em'] ?? $linha['data'] ?? ''
-            ], ';', '"', "\\");
-        }
-        fclose($output);
-        exit;
+  /** GET /viacoes/historico/exportar */
+  public function exportarCsv(): void
+  {
+    $historico = $this->registroAtividadeService->all();
+
+    if (empty($historico)) {
+      header('Location: /viacoes/historico?erro=vazio');
+      exit;
     }
+
+    if (ob_get_length()) {
+      ob_end_clean();
+    }
+
+    $nomeArquivo = 'Registro_Atividades_' . date('Y-m-d') . '.csv';
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="' . $nomeArquivo . '"');
+
+    $output = fopen('php://output', 'w');
+    fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+    fputcsv($output, ['ID', 'Usuário ID', 'Tabela', 'Registro ID', 'Registro', 'Ação', 'Detalhes', 'Data'], ';');
+
+    foreach ($historico as $item) {
+      $detalhes = str_replace(["\r", "\n", ";"], ' ', $item->detalhes ?? '');
+      fputcsv($output, [
+        $item->id,
+        $item->usuarioId ?? 'Sistema',
+        $item->tabela,
+        $item->registroId,
+        $item->nome_viacoes ?? '-',
+        $item->acao,
+        $detalhes,
+        $item->data,
+      ], ';');
+    }
+
+    fclose($output);
+    exit;
+  }
 }
