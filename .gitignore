@@ -20,3 +20,7 @@
 
 # Docker overrides
 /docker-compose.override.yml
+
+# Uploads de usuários
+/src/public/uploads/*
+!/src/public/uploads/.htaccess
